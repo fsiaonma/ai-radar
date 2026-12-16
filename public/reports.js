@@ -12,12 +12,14 @@ const reports = (() => {
   const rankText = (n) => String(n).padStart(2, '0');
   const external = 'target="_blank" rel="noopener noreferrer"';
   const github = '<img width="20" height="20" class="mono" alt="" src="logos/github.svg">';
-  const options = (list, active) =>
-    list
+  function picker(id, label, list, active) {
+    const options = list
       .map(
-        ([v, label]) => `<option value="${esc(v)}"${active === v ? ' selected' : ''}>${esc(label)}</option>`,
+        ([v, text]) => `<option value="${esc(v)}"${active === v ? ' selected' : ''}>${esc(text)}</option>`,
       )
       .join('');
+    return `<span class="report-picker"><select class="report-select" id="${id}" aria-label="${esc(label)}">${options}</select>${icon('down', 18)}</span>`;
+  }
   const urlOK = (url) => {
     try {
       const u = new URL(url);
@@ -118,7 +120,7 @@ const reports = (() => {
     return `<div class="sectiontitle report-title">
         <h1>AI 行业日报</h1>
         <div class="report-actions">
-          <select class="report-select" id="edition" aria-label="选择日报日期">${options(fullList, issue === editions[0] ? '' : day)}</select>
+          ${picker('edition', '选择日报日期', fullList, issue === editions[0] ? '' : day)}
           <a href="${file}" download class="download-issue" aria-label="下载 Markdown 日报" title="下载 Markdown 日报">${icon('download', 17)}<span>下载日报</span></a>
         </div>
       </div>
@@ -223,7 +225,7 @@ const reports = (() => {
     return `<div class="sectiontitle report-title">
         <h1>${github}GitHub 开源热榜</h1>
         <div class="report-actions">
-          <select class="report-select" id="observation" aria-label="选择采集时间">${options(times, selected)}</select>
+          ${picker('observation', '选择采集时间', times, selected)}
           <a class="source-chart" href="https://github.com/trending?since=daily" ${external}>原榜 ${icon('external', 15)}</a>
         </div>
       </div>
@@ -235,8 +237,8 @@ const reports = (() => {
             <button data-projects="all" aria-pressed="${projectType === 'all'}">全部项目 <span>${items.length}</span></button>
             <button data-projects="ai" aria-pressed="${projectType === 'ai'}" title="按项目名和简介中的 AI 关键词筛选">AI 相关 <span>${items.filter((i) => i.ai).length}</span></button>
           </div>
-          <select class="report-select" aria-label="编程语言" id="projectLang">${options([['', '全部语言'], ...languages.map((l) => [l, l])], language)}</select>
-          <select class="report-select" aria-label="项目排序" id="projectSort">${options(sortOptions, sortBy)}</select>
+          ${picker('projectLang', '编程语言', [['', '全部语言'], ...languages.map((l) => [l, l])], language)}
+          ${picker('projectSort', '项目排序', sortOptions, sortBy)}
         </div>
         <div class="project-row repo-labels" aria-hidden="true"><span>排名</span><span>开源项目</span><span>累计星标</span><span>今日新增</span><span>较上次</span></div>
         ${subset.map((i) => project(i, max, !!previousAt)).join('') || '<div class="empty"><p>本期没有符合筛选条件的项目。</p><button class="pill" data-projects="reset">清除筛选</button></div>'}

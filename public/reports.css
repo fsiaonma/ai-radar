@@ -54,8 +54,42 @@ nav a span {
   gap: 6px;
   max-width: 100%;
 }
+.report-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--body);
+}
 .report-select {
-  padding-right: 10px;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  padding-inline: 13px 36px;
+  font-weight: 500;
+  line-height: normal;
+  text-overflow: ellipsis;
+  transition: border-color .15s, box-shadow .15s;
+}
+.report-picker > svg {
+  position: absolute;
+  right: 10px;
+  pointer-events: none;
+  stroke-width: 2;
+}
+.report-actions .report-picker {
+  min-width: 170px;
+  font-variant-numeric: tabular-nums;
+}
+.report-select:focus-visible {
+  outline: 2px solid transparent;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--wash);
+}
+.report-picker:hover > svg,
+.report-picker:focus-within > svg {
+  color: var(--accent);
 }
 .download-issue {
   background: var(--accent);
@@ -580,9 +614,19 @@ nav a span {
     width: 100%;
     margin-bottom: 2px;
   }
-  .repo-options .report-select {
+  .report-select {
+    padding-inline: 10px 29px;
+  }
+  .report-actions .report-picker {
+    min-width: 152px;
+  }
+  .report-picker > svg {
+    right: 6px;
+    width: 16px;
+    height: 16px;
+  }
+  .repo-options .report-picker {
     flex: 1;
-    min-width: 0;
   }
   .repo-options {
     padding-block: 14px;
