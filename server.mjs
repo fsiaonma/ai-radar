@@ -12,10 +12,13 @@ const types = {
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
   '.png': 'image/png',
+  '.md': 'text/markdown; charset=utf-8',
 };
 let busy = false;
 let snapshot = await build({ offline: true });
-let next = Math.min(Date.parse(snapshot.lastAttempt || 0) + interval, Date.now() + interval);
+let next = snapshot.trending?.lastSuccess
+  ? Math.min(Date.parse(snapshot.lastAttempt || 0) + interval, Date.now() + interval)
+  : Date.now();
 let timer;
 async function sync() {
   if (busy) return;
@@ -66,7 +69,11 @@ const server = createServer(async (req, res) => {
     return send(200, { busy, next, lastAttempt: snapshot.lastAttempt, lastSuccess: snapshot.lastSuccess });
   if (path === '/api/news') return send(200, snapshot);
   const file = path === '/' ? '/index.html' : path;
-  if (!/^\/(?:[a-z0-9_-]+\.(?:html|js|css|svg)|(?:logos|art)\/[a-z0-9_-]+\.(?:svg|png|webp))$/i.test(file))
+  if (
+    !/^\/(?:[a-z0-9_-]+\.(?:html|js|css|svg)|(?:logos|art)\/[a-z0-9_-]+\.(?:svg|png|webp)|news\/(?:index|\d{4}-\d{2}\/ai-news-\d{4}-\d{2}-\d{2})\.md)$/i.test(
+      file,
+    )
+  )
     return send(404, { error: '页面不存在' });
   try {
     send(200, await readFile(join(publicDir, file)), types[extname(file)]);

@@ -6,23 +6,26 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { makePages, validate } from '../scripts/pages.mjs';
 import { archive } from '../scripts/archive.mjs';
+import { updateTrending } from '../lib/trending.mjs';
 
 const clock = Date.parse('2026-12-16T00:00:00+08:00');
 const git = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
-const feed = (n) => async () => ({
-  items: n
-    ? [
-        {
-          title: 'Item ' + n,
-          url: 'https://example.com/item/' + n,
-          sourceId: 'deepseek',
-          publishedAt: '2026-12-14',
-          summary: '内容 <script> 标签',
-        },
-      ]
-    : [],
-  status: [{ id: 'deepseek', ok: !!n, count: n ? 1 : 0 }],
-});
+const feed =
+  (n, publishedAt = '2026-12-14') =>
+  async () => ({
+    items: n
+      ? [
+          {
+            title: 'Item ' + n,
+            url: 'https://example.com/item/' + n,
+            sourceId: 'deepseek',
+            publishedAt,
+            summary: '内容 <script> 标签',
+          },
+        ]
+      : [],
+    status: [{ id: 'deepseek', ok: !!n, count: n ? 1 : 0 }],
+  });
 async function fixture(t) {
   const root = await mkdtemp(join(tmpdir(), 'radar-pages-'));
   t.after(() => rm(root, { force: true, recursive: true }));
@@ -69,6 +72,63 @@ test('separate runners recover data, preserve IDs, and skip duplicate commits', 
   assert.equal(git(third.runner, 'ls-remote', '--refs', 'origin', 'refs/heads/main'), '');
 });
 
+test('fresh runners persist the Beijing morning issue and hourly charts even with unchanged news', async (t) => {
+  const runner = await fixture(t);
+  const collector = feed(1, '2026-12-15');
+  const legacy = await runner('legacy');
+  archive('restore', legacy.runner);
+  // Simulate the existing data branch before reports or charts were introduced.
+  await writeFile(
+    join(legacy.dir, 'cache.json'),
+    JSON.stringify({ ...(await collector()), received: 1, lastSuccess: new Date(clock).toISOString() }),
+  );
+  archive('save', legacy.runner);
+
+  const checks = [];
+  async function run(at, stars) {
+    const opts = await runner(at.replace(':', '-'));
+    archive('restore', opts.runner);
+    const now = Date.parse('2026-12-16T' + at + ':00+08:00');
+    const fetchImpl = async () => {
+      checks.push(at);
+      if (stars === null) return new Response(null, { status: 503 });
+      return new Response(
+        '<article><h2><a href="/team/demo">demo</a></h2>' +
+          `<a href="/team/demo/stargazers">${stars}</a><span>5 stars today</span></article>`,
+      );
+    };
+    const trendingCollector =
+      stars === undefined ? null : (options) => updateTrending({ ...options, fetchImpl });
+    const state = await makePages({ ...opts, now, collector, trendingCollector });
+    archive('save', opts.runner);
+    return { ...state, out: opts.out };
+  }
+
+  const early = await run('07:47', 100);
+  assert.deepEqual(early.daily, []);
+  // Only the new issue changes on this run. The next runner must restore its original generation time.
+  const morning = await run('08:00');
+  assert.deepEqual(
+    morning.daily.map((i) => i.date),
+    ['2026-12-15'],
+  );
+  const file = join(morning.out, 'news/2026-12/ai-news-2026-12-15.md');
+  assert.match(await readFile(file, 'utf8'), /Item 1/);
+  const next = await run('08:17', 103);
+  assert.deepEqual(next.daily, morning.daily);
+  assert.equal(next.trending.items[0].delta, 3);
+  assert.deepEqual(next.trendHistory, [early.trending]);
+  const sameHour = await run('08:47', 999);
+  assert.deepEqual(sameHour.trending, next.trending);
+  const failed = await run('09:17', null);
+  assert.match(failed.trending.error, /503/);
+  assert.deepEqual(failed.trending.items, next.trending.items);
+  const retry = await run('09:47', 104);
+  assert.equal(retry.trending.items[0].delta, 1);
+  assert.deepEqual(retry.trendHistory, [next.trending, early.trending]);
+  assert.deepEqual(checks, ['07:47', '08:17', '09:17', '09:47']);
+});
+
 test('all feeds failed or empty records leave previous deployment unchanged', async (t) => {
   const fixtureRunner = await fixture(t);
   const opts = await fixtureRunner('failure');
@@ -82,6 +142,9 @@ test('all feeds failed or empty records leave previous deployment unchanged', as
     'latest.json',
     'logos',
     'mark.svg',
+    'news',
+    'reports.css',
+    'reports.js',
     'snapshot.js',
     'style.css',
   ]);

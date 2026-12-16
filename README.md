@@ -1,6 +1,6 @@
 # AI Radar
 
-[打开在线站点](https://fsiaonma.github.io/ai-radar/) · [查看采集和发布记录](https://github.com/fsiaonma/ai-radar/actions/workflows/update-news.yml) · [下载最新资讯 JSON](https://fsiaonma.github.io/ai-radar/latest.json)
+[资讯首页](https://fsiaonma.github.io/ai-radar/) · [AI 行业日报](https://fsiaonma.github.io/ai-radar/#daily) · [GitHub 开源热榜](https://fsiaonma.github.io/ai-radar/#trending) · [采集和发布记录](https://github.com/fsiaonma/ai-radar/actions/workflows/update-news.yml) · [最新数据 JSON](https://fsiaonma.github.io/ai-radar/latest.json)
 
 面向程序员的中文 AI 资讯站。包含可直接阅读的资讯快照与本机采集服务。它与原来的 AI 日报项目相互独立，页脚链接回原站的历史日报与 Agent 教程。
 
@@ -8,7 +8,13 @@
 
 [部署与验证指南](DEPLOY.md) · [GitHub Actions 工作流](.github/workflows/update-news.yml)
 
-启用后，GitHub Actions 在每小时第 17 和 47 分钟计划采集，去重后将变化保存在独立的 `radar-data` 分支，校验成功再发布静态站。任务在云端运行，本机可以关机。在线阅读器提供检查更新、搜索、收藏、关注和技术雷达。定时运行可能延迟。
+GitHub Actions 计划在每小时第 17 和 47 分钟采集资讯，去重后将变化保存在独立的 `radar-data` 分支，校验成功再发布静态站。任务在云端运行，本机可以关机。在线阅读器提供检查更新、搜索、收藏、关注和技术雷达。定时运行可能延迟，日报和热榜共用这条工作流。
+
+## 日报和热榜
+
+- **AI 行业日报** 在北京时间每天 08:00 后的首轮成功采集中，按前一日的北京时间自然日生成。首次从现有数据回填最近 7 天，以主题、来源多样性和推荐分选出最多 8 条，保留 30 期。日期表示资讯所属日。点击标题看原文，选择日期可回看和下载当期 Markdown。已出刊的内容保持不变。没有合适条目时不生成空白日报。规则自动选编，不调用付费接口，缺少中文解读时沿用原文。
+- **开源热榜** 每个自然小时首次运行读取 [GitHub Trending 日榜](https://github.com/trending?since=daily)，最多保留最近 24 小时的 24 次成功记录。上次采集失败时保留原榜并在下一轮重试，缺失的小时不补造数据。排名与今日新增星标取自 GitHub，较上次的变化为两次成功采集时的总星标差，首次出现时显示「—」。AI 筛选基于项目名和简介关键词，可能有误差。
+- 通过 `#daily/YYYY-MM-DD` 可以直达某一期，静态文件存放于 `news/YYYY-MM/ai-news-YYYY-MM-DD.md`。[Markdown 索引](https://fsiaonma.github.io/ai-radar/news/index.md)包含所有可下载的期数。最新 JSON 里的 `daily`、`trending` 和 `trendHistory` 分别对应日报、最近一次榜单和先前采集的榜单。
 
 ## 打开本机网站
 

@@ -26,6 +26,9 @@ const paths = {
   clock: 'M12 7v5l4 2M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
   stack: 'm12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5',
   sort: 'M4 6h10M4 12h7M4 18h5M18 5v14m-3-3 3 3 3-3',
+  newspaper: 'M5 19H4a2 2 0 0 1-2-2V8h4m0-5h16v14a2 2 0 0 1-2 2H4a2 2 0 0 0 2-2V3Zm4 4h8m-8 4h8m-8 4h4',
+  download: 'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  star: 'm12 2 3.1 6.5 7.1 1-5.1 5 .9 7-6-3.3-6.3 3.3 1.2-7-5.1-5 7.1-1Z',
 };
 function icon(k, n = 18) {
   return (
@@ -123,11 +126,7 @@ function logo(id, name) {
     (/^https:\/\/github.com\//.test(data.sources.find((s) => s.id === id)?.url) ? 'github' : '');
   if (file)
     return (
-      '<img class="logo ' +
-      (file.includes('color') ? '' : 'mono') +
-      '" alt="" src="logos/' +
-      file +
-      '.svg">'
+      '<img class="logo ' + (file.includes('color') ? '' : 'mono') + '" alt="" src="logos/' + file + '.svg">'
     );
   return (
     '<span class="letter" style="--tone:' +
@@ -302,8 +301,7 @@ function tabs() {
     '<div class="tabs">' +
     categories
       .map(
-        (c) =>
-          '<button data-cat="' + c + '" class="' + (c === cat ? 'active' : '') + '">' + c + '</button>',
+        (c) => '<button data-cat="' + c + '" class="' + (c === cat ? 'active' : '') + '">' + c + '</button>',
       )
       .join('') +
     '</div>'
@@ -576,7 +574,9 @@ function status() {
 }
 function side() {
   return (
-    '<aside><section class="panel"><div class="listhead"><h2>' +
+    '<aside>' +
+    (route === 'home' && !queryActive() ? reports.preview() : '') +
+    '<section class="panel"><div class="listhead"><h2>' +
     icon('trending', 21) +
     '热门话题</h2><span>近 7 日</span></div>' +
     topics(7).slice(0, 6).map(topic).join('') +
@@ -719,16 +719,20 @@ function screen() {
     (online ? icon('refresh', 14) : '') +
     '</button>';
   root.innerHTML =
-    route === 'radar'
-      ? radar()
-      : route === 'sources'
-        ? sources()
-        : (h ? highlights().replace('<div class="switch">', sync + '<div class="switch">') : '') +
-          changes +
-          '<div class="layout">' +
-          feed() +
-          side() +
-          '</div>';
+    route === 'daily'
+      ? reports.daily()
+      : route === 'trending'
+        ? reports.trending()
+        : route === 'radar'
+          ? radar()
+          : route === 'sources'
+            ? sources()
+            : (h ? highlights().replace('<div class="switch">', sync + '<div class="switch">') : '') +
+              changes +
+              '<div class="layout">' +
+              feed() +
+              side() +
+              '</div>';
   const tab = root.querySelector('.tabs .active');
   if (tab)
     tab.parentElement.scrollLeft = Math.max(
@@ -737,8 +741,7 @@ function screen() {
     );
   const sel = $('filter');
   if (sel)
-    sel.style.width =
-      Math.min(155, Math.max(53, sel.options[sel.selectedIndex].text.length * 13 + 5)) + 'px';
+    sel.style.width = Math.min(155, Math.max(53, sel.options[sel.selectedIndex].text.length * 13 + 5)) + 'px';
 }
 function detail(i) {
   if (!i) return;
@@ -855,7 +858,8 @@ function navigate() {
   } catch {}
   search.value = section === 'find' ? value : '';
   if (section === 'find' && [7, 30, 90].includes(Number(days))) period = Number(days);
-  route = ['home', 'sources', 'saved', 'radar'].includes(section) ? section : 'home';
+  route = ['home', 'sources', 'saved', 'radar', 'daily', 'trending'].includes(section) ? section : 'home';
+  reports.navigate(route, value);
   if (section === 'source' && data.sources.some((s) => s.id === value)) {
     filter = value;
     sort = '最新';
@@ -883,6 +887,12 @@ document.addEventListener('click', (e) => {
     return;
   }
   const d = target.dataset;
+  if (d.projects) {
+    reports.filter(d.projects);
+    screen();
+    root.querySelector('[data-projects="' + d.projects + '"]')?.focus({ preventScroll: true });
+    return;
+  }
   if ('close' in d) {
     reader.close();
     return;
@@ -964,6 +974,16 @@ document.addEventListener('click', (e) => {
   if (article) detail(find(article.dataset.id));
 });
 root.addEventListener('change', (e) => {
+  if (e.target.id === 'edition' || e.target.id === 'observation') {
+    jump('#' + route + (e.target.value ? '/' + encodeURIComponent(e.target.value) : ''));
+    return;
+  }
+  if (e.target.id === 'projectSort' || e.target.id === 'projectLang') {
+    reports.select(e.target.id, e.target.value);
+    screen();
+    $(e.target.id)?.focus({ preventScroll: true });
+    return;
+  }
   if (e.target.id === 'filter') {
     filter = e.target.value;
     limit = 12;
@@ -1017,6 +1037,7 @@ function validSnapshot(next) {
   const records = (a) => Array.isArray(a) && a.length > 0;
   return (
     timestamp(next?.lastAttempt) &&
+    reports.valid(next) &&
     timestamp(next.lastSuccess) &&
     count(next.received) &&
     records(next.sources) &&

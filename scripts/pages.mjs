@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build, publicDir, defaultData } from '../lib/store.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
+const assets = ['app.js', 'style.css', 'reports.js', 'reports.css', 'index.html', 'mark.svg', 'art', 'logos'];
 export async function validate(dir) {
   const object = JSON.parse(await readFile(join(dir, 'latest.json'), 'utf8'));
   const raw = await readFile(join(dir, 'snapshot.js'), 'utf8');
@@ -31,7 +32,20 @@ export async function validate(dir) {
     }
   }
   if (!ids.size || !object.lastSuccess || !object.sources.length) throw new Error('快照为空。');
-  for (const file of ['index.html', 'app.js', 'style.css', 'mark.svg', 'logos/LICENSE', 'art/sea.webp'])
+  for (const edition of object.daily) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(edition.date) || !edition.stories.length) throw new Error('日报异常');
+    const path = join(dir, 'news', edition.date.slice(0, 7), 'ai-news-' + edition.date + '.md');
+    if (!(await stat(path)).size) throw new Error('缺少日报文件');
+  }
+  for (const chart of [object.trending, ...object.trendHistory]) {
+    if (!chart) continue;
+    if (chart.lastSuccess && !chart.items.length) throw new Error('热榜为空');
+    for (const item of chart.items) {
+      if (item.url !== 'https://github.com/' + item.name || !Number.isSafeInteger(item.stars))
+        throw new Error('热榜项目数据无效');
+    }
+  }
+  for (const file of [...assets, 'logos/LICENSE', 'art/sea.webp'])
     if (!(await stat(join(dir, file))).size) throw new Error(file + ' 为空');
   return object;
 }
@@ -49,6 +63,7 @@ export async function makePages({
   out = join(root, 'dist'),
   seed = defaultData,
   collector,
+  trendingCollector,
   now = Date.now(),
 } = {}) {
   await mkdir(dir, { recursive: true });
@@ -69,11 +84,21 @@ export async function makePages({
   await rm(stage, { recursive: true, force: true });
   await mkdir(stage);
   // No private working state, environment, API, or server files are included.
-  for (const file of ['app.js', 'style.css', 'index.html', 'mark.svg', 'art', 'logos'])
-    await cp(join(publicDir, file), join(stage, file), { recursive: true });
-  const state = await build({ offline, dir, out: stage, env: {}, collector, now });
+  for (const file of assets) await cp(join(publicDir, file), join(stage, file), { recursive: true });
+  const state = await build({
+    offline,
+    dir,
+    seedDir: seed,
+    out: stage,
+    env: {},
+    collector,
+    trendingCollector,
+    now,
+  });
   const ok = state.sources.filter((s) => s.ok);
   const failed = state.sources.filter((s) => !s.ok);
+  const issue = state.daily[0];
+  const chart = state.trending;
   const message =
     '本轮采集 ' +
     state.received +
@@ -83,7 +108,26 @@ export async function makePages({
     state.sources.length +
     '，去重后资料库 ' +
     state.items.length +
-    ' 条。';
+    ' 条。\n\n' +
+    (issue
+      ? 'AI 行业日报 · ' +
+        issue.date +
+        ' · 精选 ' +
+        issue.stories.length +
+        ' 条，已存 ' +
+        state.daily.length +
+        ' 期。'
+      : '暂无符合日期的日报。') +
+    '\n\nGitHub 热榜 · ' +
+    (chart?.error
+      ? '获取失败，保留上次数据。'
+      : chart?.lastSuccess
+        ? (chart.checkedAt === state.lastAttempt ? '本轮更新' : '沿用本小时记录') +
+          ' · ' +
+          chart.items.length +
+          ' 个项目，采集于 ' +
+          chart.lastSuccess
+        : '暂无记录。');
   console.log(message);
   if (
     process.env.GITHUB_STEP_SUMMARY &&

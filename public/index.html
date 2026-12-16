@@ -11,7 +11,9 @@
     <title>AI Radar · 开发者的 AI 资讯站</title>
     <link rel="icon" href="mark.svg" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="reports.css" />
     <script defer src="snapshot.js"></script>
+    <script defer src="reports.js"></script>
     <script defer src="app.js"></script>
   </head>
   <body>
@@ -19,8 +21,12 @@
       <div class="wrap top">
         <a href="#home" aria-label="AI Radar 首页" class="brand"><img src="mark.svg" alt="" />AI Radar</a>
         <nav aria-label="主导航">
-          <a href="#home">资讯首页</a><a href="#radar">技术雷达</a><a href="#sources">信息源</a
-          ><a href="#saved">我的收藏</a>
+          <a href="#home" aria-label="资讯首页"><span>资讯</span>首页</a>
+          <a href="#daily" aria-label="行业日报"><span>行业</span>日报</a>
+          <a href="#trending" aria-label="开源热榜"><span>开源</span>热榜</a>
+          <a href="#radar" aria-label="技术雷达"><span>技术</span>雷达</a>
+          <a href="#sources">信息源</a>
+          <a href="#saved" aria-label="我的收藏"><span>我的</span>收藏</a>
         </nav>
         <div class="tools">
           <label class="search"

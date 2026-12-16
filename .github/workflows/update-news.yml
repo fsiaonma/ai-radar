@@ -3,7 +3,10 @@ run-name: "AI Radar · ${{ github.event_name }} · collect and publish"
 
 on:
   schedule:
-    - cron: '17,47 * * * *'
+    # Hourly project observation, with the second news run available for retries.
+    # The first successful run after 00:00 UTC also creates the Beijing morning digest.
+    - cron: '17 * * * *'
+    - cron: '47 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -33,7 +36,7 @@ jobs:
         run: npm test
       - name: Restore the last successful archive
         run: node scripts/archive.mjs restore
-      - name: Collect feeds and validate the public site
+      - name: Collect news, update hourly GitHub trends and publish a daily digest after 08:00 Beijing time
         run: npm run pages
       - name: Persist changes on the separate radar-data branch
         run: node scripts/archive.mjs save

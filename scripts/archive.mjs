@@ -1,4 +1,4 @@
-// Store only the rolling feed database. No working tree is checked out from the data branch.
+// Store the rolling feed database, editions and hourly charts in one atomic revision.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -69,9 +69,12 @@ export function archive(command, dir = process.cwd()) {
     const outcomes = (x) => x.status.map((s) => [s.id, s.ok, s.count, s.error]);
     if (
       JSON.stringify(old.items) === JSON.stringify(state.items) &&
+      JSON.stringify(old.daily) === JSON.stringify(state.daily) &&
+      JSON.stringify(old.trending) === JSON.stringify(state.trending) &&
+      JSON.stringify(old.trendHistory) === JSON.stringify(state.trendHistory) &&
       JSON.stringify(outcomes(old)) === JSON.stringify(outcomes(state))
     ) {
-      console.log('条目及来源状态无变化，跳过数据提交。');
+      console.log('资讯、日报、热榜与来源状态均无变化，跳过数据提交。');
       return;
     }
   }
