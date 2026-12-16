@@ -1,5 +1,7 @@
 # AI Radar
 
+[打开在线站点](https://fsiaonma.github.io/ai-radar/) · [查看采集和发布记录](https://github.com/fsiaonma/ai-radar/actions/workflows/update-news.yml) · [下载最新资讯 JSON](https://fsiaonma.github.io/ai-radar/latest.json)
+
 面向程序员的中文 AI 资讯站。包含可直接阅读的资讯快照与本机采集服务。它与原来的 AI 日报项目相互独立，页脚链接回原站的历史日报与 Agent 教程。
 
 ## GitHub Pages 云端模式
