@@ -1,0 +1,19 @@
+{
+  "name": "ai-radar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI Radar · 面向开发者的 AI 资讯阅读器",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
+    "collect": "node update.mjs",
+    "build": "node update.mjs --offline",
+    "test": "node --test test/*.test.mjs",
+    "pages": "node scripts/pages.mjs",
+    "pages:offline": "node scripts/pages.mjs --offline"
+  }
+}

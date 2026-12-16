@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="面向开发者的 AI 资讯阅读器。关注编程工具、模型、开源项目与 AI 研究，查看原文与使用建议。"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title>AI Radar · 开发者的 AI 资讯站</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="snapshot.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a href="#home" aria-label="AI Radar 首页" class="brand"><img src="mark.svg" alt="" />AI Radar</a>
+        <nav aria-label="主导航">
+          <a href="#home">资讯首页</a><a href="#radar">技术雷达</a><a href="#sources">信息源</a
+          ><a href="#saved">我的收藏</a>
+        </nav>
+        <div class="tools">
+          <label class="search"
+            ><span id="lens"></span
+            ><input
+              id="query"
+              type="search"
+              placeholder="搜索资讯、产品…"
+              autocomplete="off"
+              aria-label="搜索资讯、产品"
+            /><kbd>/</kbd></label
+          >
+          <button id="theme" class="iconbtn" aria-label="切换深色模式"></button>
+        </div>
+      </div>
+    </header>
+    <main id="root" class="wrap"></main>
+    <dialog id="reader" aria-labelledby="article-title"></dialog>
+    <div id="toast" role="status"></div>
+    <footer class="wrap">
+      <span>AI Radar</span><a href="#sources">采集状态</a
+      ><a href="https://z-team-z.github.io/ai-news/news/" target="_blank" rel="noopener noreferrer"
+        >历史日报 ↗</a
+      ><a href="https://z-team-z.github.io/ai-news/course/" target="_blank" rel="noopener noreferrer"
+        >Agent 教程 ↗</a
+      >
+      <small>北京时间 · 收藏和关注保存在本机</small>
+    </footer>
+    <noscript>请启用 JavaScript 查看资讯。</noscript>
+  </body>
+</html>

@@ -1,0 +1,114 @@
+// A failed run must not replace the last working Pages deployment.
+import { cp, copyFile, mkdir, readFile, writeFile, appendFile, stat, rename, rm } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { build, publicDir, defaultData } from '../lib/store.mjs';
+const root = fileURLToPath(new URL('../', import.meta.url));
+export async function validate(dir) {
+  const object = JSON.parse(await readFile(join(dir, 'latest.json'), 'utf8'));
+  const raw = await readFile(join(dir, 'snapshot.js'), 'utf8');
+  if (
+    !raw.startsWith('window.RADAR=') ||
+    raw.includes('<') ||
+    JSON.stringify(object) !== JSON.stringify(JSON.parse(raw.slice(13, -2)))
+  )
+    throw new Error('两种快照不一致');
+  const ids = new Set();
+  for (const i of object.items) {
+    if (
+      !/^[0-9a-f]{18}$/.test(i.id) ||
+      ids.has(i.id) ||
+      !i.title ||
+      !Number.isFinite(Date.parse(i.publishedAt)) ||
+      !i.sources.length
+    )
+      throw new Error('发现损坏或重复的条目。');
+    ids.add(i.id);
+    for (const { url } of [i, ...i.sources]) {
+      const u = new URL(url);
+      if (!['http:', 'https:'].includes(u.protocol) || u.username || u.password)
+        throw new Error('资讯地址无效。');
+    }
+  }
+  if (!ids.size || !object.lastSuccess || !object.sources.length) throw new Error('快照为空。');
+  for (const file of ['index.html', 'app.js', 'style.css', 'mark.svg', 'logos/LICENSE', 'art/sea.webp'])
+    if (!(await stat(join(dir, file))).size) throw new Error(file + ' 为空');
+  return object;
+}
+
+async function optionalCopy(src, dst) {
+  try {
+    await copyFile(src, dst);
+  } catch (e) {
+    if (e.code !== 'ENOENT') throw e;
+  }
+}
+export async function makePages({
+  offline = false,
+  dir = join(root, '.radar'),
+  out = join(root, 'dist'),
+  seed = defaultData,
+  collector,
+  now = Date.now(),
+} = {}) {
+  await mkdir(dir, { recursive: true });
+  await copyFile(join(seed, 'curated.json'), join(dir, 'curated.json'));
+  try {
+    await stat(join(dir, 'cache.json'));
+  } catch (e) {
+    if (e.code !== 'ENOENT') throw e;
+    if (offline) await optionalCopy(join(seed, 'cache.json'), join(dir, 'cache.json'));
+    try {
+      await stat(join(dir, 'cache.json'));
+    } catch (err) {
+      if (err.code !== 'ENOENT') throw err;
+      await optionalCopy(join(seed, 'seed.json'), join(dir, 'cache.json'));
+    }
+  }
+  const stage = join(dir, 'site');
+  await rm(stage, { recursive: true, force: true });
+  await mkdir(stage);
+  // No private working state, environment, API, or server files are included.
+  for (const file of ['app.js', 'style.css', 'index.html', 'mark.svg', 'art', 'logos'])
+    await cp(join(publicDir, file), join(stage, file), { recursive: true });
+  const state = await build({ offline, dir, out: stage, env: {}, collector, now });
+  const ok = state.sources.filter((s) => s.ok);
+  const failed = state.sources.filter((s) => !s.ok);
+  const message =
+    '本轮采集 ' +
+    state.received +
+    ' 条，成功来源 ' +
+    ok.length +
+    '/' +
+    state.sources.length +
+    '，去重后资料库 ' +
+    state.items.length +
+    ' 条。';
+  console.log(message);
+  if (
+    process.env.GITHUB_STEP_SUMMARY &&
+    process.argv[1] &&
+    import.meta.url === pathToFileURL(process.argv[1]).href
+  ) {
+    await appendFile(
+      process.env.GITHUB_STEP_SUMMARY,
+      '## AI Radar\n\n' +
+        message +
+        '\n\n' +
+        (failed.length
+          ? '未成功的来源包括 ' + failed.map((s) => s.name).join('、') + '。'
+          : '所有来源响应成功。') +
+        '\n',
+    );
+  }
+  if (!offline && (!ok.length || !state.received || state.lastSuccess !== state.lastAttempt))
+    throw new Error('本轮未取得有效记录，保留线上版本。');
+  if (failed.length) console.warn('部分来源未响应，沿用可用历史数据。', failed.map((s) => s.id).join(', '));
+  await writeFile(join(stage, 'latest.json'), JSON.stringify(state));
+  await validate(stage);
+  await rm(out, { recursive: true, force: true });
+  await rename(stage, out);
+  return state;
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+  await makePages({ offline: process.argv.includes('--offline') });

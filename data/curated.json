@@ -1,0 +1,546 @@
+[
+  {
+    "sourceId": "qwen",
+    "sourceName": "Qwen Code",
+    "title": "Qwen Code 0.30.1 上线监控墙，集中查看并行会话",
+    "summary": "Qwen Code 0.30.1 为 Web Shell 加入多会话监控墙，并展示子会话工作树与 PR 的依赖关系。用户也能通过向导批量清理工作树。",
+    "impact": "同时分派多个开发任务时，可以更快找到卡住的会话和必须先合并的 PR。",
+    "action": "挑两个有依赖的改动试跑，确认监控墙标出的合并顺序。",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.1",
+    "publishedAt": "2026-12-15",
+    "category": "编程工具",
+    "kind": "官方",
+    "tags": [
+      "Qwen Code",
+      "并行开发",
+      "Git"
+    ]
+  },
+  {
+    "sourceId": "gradium",
+    "sourceName": "Gradium",
+    "title": "Phonon 开源三款离线语音模型，最小仅 11.5 MB",
+    "summary": "Gradium 发布三款轻量英语语音合成模型。最小版本的量化文件为 11.5 MB，内置九种声音，可在浏览器和移动设备本地运行。",
+    "impact": "网页朗读和离线助手可以在设备上合成英语语音，无需把文本发回服务器。",
+    "action": "在低端手机上测量首次加载时间、开口延迟，以及日期和金额的读音。",
+    "url": "https://huggingface.co/blog/phonon-small",
+    "publishedAt": "2026-12-15",
+    "category": "开源项目",
+    "kind": "开源",
+    "tags": [
+      "Phonon",
+      "端侧 AI",
+      "语音合成"
+    ]
+  },
+  {
+    "sourceId": "openai",
+    "sourceName": "OpenAI",
+    "title": "OpenAI 企业样本中，人均 AI 用量差距扩大到 8.1 倍",
+    "summary": "按每名活跃用户的输出 Token 计算，位居前 10% 的企业与居中的企业之间，用量之比从 5 月的 4.9 倍升至 11 月的 8.1 倍。",
+    "impact": "报告衡量的是企业客户使用量，不能据此推断同等比例的生产率差距。",
+    "action": "评估团队引入 AI 的效果时，同时记录任务周期、交付质量和返工次数。",
+    "url": "https://openai.com/index/enterprise-ai-in-2027/",
+    "publishedAt": "2026-12-15",
+    "category": "行业动态",
+    "kind": "官方",
+    "tags": [
+      "企业应用",
+      "AI 用量",
+      "开发效率"
+    ]
+  },
+  {
+    "sourceId": "claude-code",
+    "sourceName": "Claude Code",
+    "title": "Claude Code 2.1.347 支持用历史 PR 回测代码审查规则",
+    "summary": "Claude Code 为付费用户推出测试版 /eval-builder，可用过去的 PR 回测 /code-review，判断修改 REVIEW.md 后审查效果是否改善。",
+    "impact": "团队能先验证新规则能否抓住已知问题，再决定是否将它推广到日常审查。",
+    "action": "选取有缺陷和无缺陷的两组历史 PR，对比规则修改前后的漏报和误报。",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.347",
+    "publishedAt": "2026-12-14",
+    "category": "编程工具",
+    "kind": "官方",
+    "tags": [
+      "Claude Code",
+      "代码审查",
+      "评测"
+    ]
+  },
+  {
+    "sourceId": "deepseek",
+    "sourceName": "DeepSeek",
+    "title": "DeepSeek V4.1 Flash 更新，强化并行工具调用与电脑操作",
+    "summary": "DeepSeek 将网页端、App 和 API 同步切换到 1214 版，调用方式保持不变。官方称新版能并行调用工具，减少长任务中等待结果的时间。",
+    "impact": "已有项目即使不修改配置，也可能观察到不同的工具调用次序和任务耗时。",
+    "action": "重跑多步骤任务，比较成功率、工具调用顺序和端到端耗时。",
+    "url": "https://api-docs.deepseek.com/zh-cn/news/news261214/",
+    "publishedAt": "2026-12-14",
+    "category": "模型与 API",
+    "kind": "官方",
+    "tags": [
+      "DeepSeek",
+      "工具调用",
+      "电脑操作"
+    ]
+  },
+  {
+    "sourceId": "ibm-research",
+    "sourceName": "IBM Research",
+    "title": "IBM 让模型生成自检程序，只重试未通过的步骤",
+    "summary": "IBM Research 展示了 ProgInf。模型先把要求写成 Python 程序，用代码或模型逐项检查结果，遇到错误时只重试相关调用，并留下执行记录。",
+    "impact": "生成多段内容或复杂表格时，局部修正可以保留已经通过校验的结果。",
+    "action": "从字数上限和合计金额两类规则开始，比较局部重试与整篇重生成的成本。",
+    "url": "https://huggingface.co/blog/ibm-research/programmatic-inference",
+    "publishedAt": "2026-12-14",
+    "category": "研究",
+    "kind": "研究",
+    "tags": [
+      "IBM",
+      "Agent",
+      "自动校验"
+    ]
+  },
+  {
+    "sourceId": "openai",
+    "sourceName": "OpenAI",
+    "title": "OpenAI 推出 Skydive，支持用语音操控 Mac 应用",
+    "summary": "Skydive 面向全球 Business Premium 和部分地区的 Pro 用户逐步开放。在 Mac 版 ChatGPT 里，用户能用语音或文字指挥操作，随时调整任务。",
+    "impact": "跨应用演示和界面操作可以边执行边纠正，当前发布范围限于 macOS。",
+    "action": "先在演示项目中测试跨应用复制和窗口切换，记录需要人工接管的步骤。",
+    "url": "https://openai.com/index/meet-skydive/",
+    "publishedAt": "2026-12-14",
+    "category": "行业动态",
+    "kind": "官方",
+    "tags": [
+      "ChatGPT",
+      "macOS",
+      "电脑操作"
+    ]
+  },
+  {
+    "sourceId": "openai",
+    "sourceName": "OpenAI",
+    "title": "ChatGPT 合并聊天与工作入口，部分套餐与 Codex 共享额度",
+    "summary": "Plus、Pro 和 Business 用户将陆续在同一对话中使用工作工具，并与 Codex 共享额度。Instant 纯文字回复不计入，高级推理和生成图片会计入。",
+    "impact": "日常对话一旦切换到高级推理，就可能影响当天留给编程任务的额度。",
+    "action": "打开设置中的用量页面，核对当前余额和重置时间，再安排长时间编码任务。",
+    "url": "https://learn.chatgpt.com/docs/whats-new/chat-and-work",
+    "publishedAt": "2026-12-14",
+    "category": "行业动态",
+    "kind": "官方",
+    "tags": [
+      "ChatGPT",
+      "Codex",
+      "使用额度"
+    ]
+  },
+  {
+    "sourceId": "rockerleo",
+    "sourceName": "Rockerleo",
+    "title": "Partial Credit 区分引用能否完整支撑一句话",
+    "summary": "研究者用 Qwen3 训练了引用核验模型。它将结果分为支持、部分支持和不支持，并返回证据句编号。作者在 WiCE 的 358 条测试样本上进行了对比。",
+    "impact": "来源可能只证实事件发生，未证实日期或数字。单看有没有引用很容易漏掉这种偏差。",
+    "action": "抽查一批带数字的摘要，标出哪些细节缺乏依据，再与模型结果比对。",
+    "url": "https://huggingface.co/blog/Rockerleo/partial-credit",
+    "publishedAt": "2026-12-13",
+    "category": "研究",
+    "kind": "研究",
+    "tags": [
+      "Qwen3",
+      "事实核验",
+      "RAG"
+    ]
+  },
+  {
+    "sourceId": "github-copilot",
+    "sourceName": "GitHub Copilot",
+    "title": "Copilot 开放决策模型预览，单次可判断 32 个问题",
+    "summary": "Copilot SDK 的 decisions.ask 可让最多 32 个问题共用一份上下文，并返回各选项的概率。命令行也可调用决策模型，输出脚本可读的 JSONL。",
+    "impact": "自动化流程中的工单分类、工具选择等步骤可以单独调用，便于逐项评估。",
+    "action": "用带标签的历史工单检验分类准确率，为低置信度结果保留人工处理。",
+    "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+    "publishedAt": "2026-12-12",
+    "category": "编程工具",
+    "kind": "官方",
+    "tags": [
+      "GitHub Copilot",
+      "SDK",
+      "任务路由"
+    ]
+  },
+  {
+    "sourceId": "google-ai",
+    "sourceName": "Google AI",
+    "title": "Gemini 4 将调整缓存写入价格，2027 年 1 月生效",
+    "summary": "自 2027 年 1 月 12 日起，Gemini 4 的缓存写入将按所在服务层级基础输入价的 1.25 倍收费。缓存读取价格为基础价的 5%，默认至少保留 5 分钟。",
+    "impact": "长上下文是否更省钱，取决于相同前缀多久会再次命中，以及每次写入能复用多少次。",
+    "action": "按实际请求日志重算成本，分别统计一次性请求与高频复用请求。",
+    "url": "https://aistudio.google.com/docs/changelog#12-11-2026",
+    "publishedAt": "2026-12-11",
+    "category": "模型与 API",
+    "kind": "官方",
+    "tags": [
+      "Gemini",
+      "缓存",
+      "API 价格"
+    ]
+  },
+  {
+    "sourceId": "openai",
+    "sourceName": "OpenAI",
+    "title": "GPT-6.3 Astra 支持直接理解音频和视频",
+    "summary": "ChatGPT 和 Codex 正在推出音视频理解功能，开发者也可通过 Responses API 和 Agents API 调用。新模型的 Token 单价与上一代持平。",
+    "impact": "处理界面录屏时，可以让模型结合画面变化和解说一起定位故障。",
+    "action": "准备几段标好故障时间点的录屏，对比直接分析视频与只分析字幕的准确率。",
+    "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "publishedAt": "2026-12-11",
+    "category": "模型与 API",
+    "kind": "官方",
+    "tags": [
+      "GPT-6.3",
+      "多模态",
+      "视频理解"
+    ]
+  },
+  {
+    "sourceId": "codex",
+    "sourceName": "Codex",
+    "title": "Codex CLI 0.177.0 切换任务时保留实时输出与草稿",
+    "summary": "Codex CLI 0.177.0 改进了会话切换，支持在主对话、侧边对话和任务之间保留输出及编辑状态。云端还能通过 /plugins 检索已安装的插件。",
+    "impact": "等待一项测试完成时，可以切到另一条对话处理问题，再回来查看原任务。",
+    "action": "用两条会话并行运行测试和文档整理，确认切换后终端输出与草稿仍在。",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0",
+    "publishedAt": "2026-12-11",
+    "category": "编程工具",
+    "kind": "官方",
+    "tags": [
+      "Codex",
+      "CLI",
+      "多任务"
+    ]
+  },
+  {
+    "sourceId": "huggingface",
+    "sourceName": "Hugging Face",
+    "title": "多智能体何时值得沟通？实验比较共享线索和独立投票",
+    "summary": "Hugging Face 对比了不同协作方式和已有研究。线索分散时，交换证据可能提高答题表现。所有成员看到相同材料时，多轮讨论未必胜过独立投票。",
+    "impact": "为多智能体系统设计任务时，信息如何分配会影响沟通的收益。",
+    "action": "用相同的 Token 预算，对比独立回答、共享证据与多轮讨论三种方案。",
+    "url": "https://huggingface.co/blog/training-swarms-part-2",
+    "publishedAt": "2026-12-11",
+    "category": "研究",
+    "kind": "研究",
+    "tags": [
+      "多智能体",
+      "评测",
+      "协作"
+    ]
+  },
+  {
+    "sourceId": "google-ai",
+    "sourceName": "Google AI",
+    "title": "Google 发布实时与批量转写模型，可自定义千个术语",
+    "summary": "Gemini Transcribe Live 1 面向实时音频流，Transcribe 1 处理长录音。两款模型都支持自定义千个术语，已接入 Gemini API。",
+    "impact": "技术播客和会议字幕可以预先提供项目名、缩写和人名，减少后期校对工作。",
+    "action": "用一段含中英文术语的录音做对照，比较添加词表前后的专有名词错误率。",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+    "publishedAt": "2026-12-10",
+    "category": "模型与 API",
+    "kind": "官方",
+    "tags": [
+      "Gemini",
+      "语音转写",
+      "实时音频"
+    ]
+  },
+  {
+    "sourceId": "cursor",
+    "sourceName": "Cursor",
+    "title": "Cursor 云端 Agent 支持多人接力处理同一任务",
+    "summary": "在 Slack、Teams 或 GitHub PR 发起任务后，队友可补充上下文、调整执行方向。共享环境中的 Agent 使用团队服务账号，并按当前指挥者的身份处理授权和计费。",
+    "impact": "开发与测试人员可以在同一条讨论中协作，减少重建上下文的操作。",
+    "action": "用测试仓库走一遍跨成员接力流程，核对任务记录中的身份和费用归属。",
+    "url": "https://cursor.com/changelog/multiplayer-slack",
+    "publishedAt": "2026-12-07",
+    "category": "编程工具",
+    "kind": "官方",
+    "tags": [
+      "Cursor",
+      "云端 Agent",
+      "团队协作"
+    ]
+  },
+  {
+    "sourceId": "github-copilot",
+    "sourceName": "GitHub Copilot",
+    "title": "Copilot 云端会话支持操作桌面，测试结果可录成视频",
+    "summary": "GitHub Copilot 能在云端沙盒里启动桌面应用、操作预装浏览器，并用截图和录屏展示交互过程。支持云端会话的 VS Code 和 GitHub 移动端等都能发起任务。",
+    "impact": "审查界面变更时，可以先看交互录像，再决定是否需要本地复现。",
+    "action": "挑一条有明确验收标准的表单流程，让 Copilot 录下提交前后的状态。",
+    "url": "https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/",
+    "publishedAt": "2026-12-15T15:42:40.000Z",
+    "category": "编程工具",
+    "kind": "官方",
+    "tags": [
+      "GitHub Copilot",
+      "云端开发",
+      "界面测试"
+    ]
+  },
+  {
+    "sourceId": "github-copilot",
+    "sourceName": "GitHub Copilot",
+    "title": "Agent Merge 可在云端自动处理 PR 审查意见",
+    "summary": "GitHub 扩展了云端 Agent Merge 的处理范围。团队可指定让 Copilot 自动处理哪些问题，也可通过组织策略为多个仓库统一开启，进度会显示在 PR 时间线上。",
+    "impact": "团队可以先让 Agent 接手重复的审查修改，再由原审查人判断结果能否合并。",
+    "action": "从单个低风险仓库试用，记录自动修改后仍需人工返工的意见类型。",
+    "url": "https://blog.github.com/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/",
+    "publishedAt": "2026-12-15T15:42:40.000Z",
+    "category": "编程工具",
+    "kind": "官方",
+    "tags": [
+      "GitHub Copilot",
+      "代码审查",
+      "PR"
+    ]
+  },
+  {
+    "sourceId": "github-copilot",
+    "sourceName": "GitHub Copilot",
+    "title": "Copilot 自动化支持跨仓库复制，可把测试结果附到 PR",
+    "summary": "Copilot Automations 可复制到其他仓库，也能通过链接分享。自动化流程可把复现步骤、浏览器测试视频等附在 Issue 或 PR 下。分享链接只保存生成当时的版本。",
+    "impact": "同一套测试流程能在多个项目间复用，原流程后续修改不会同步到旧链接。",
+    "action": "先把一个已有流程复制到测试仓库，核对触发条件、分支和可用工具。",
+    "url": "https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools/",
+    "publishedAt": "2026-12-15T15:42:40.000Z",
+    "category": "编程工具",
+    "kind": "官方",
+    "tags": [
+      "GitHub Copilot",
+      "自动化",
+      "测试"
+    ]
+  },
+  {
+    "sourceId": "google-ai",
+    "sourceName": "Google AI",
+    "title": "Google 分析 6,000 万次 AI 交互，工作用途集中于少数任务",
+    "summary": "Google 的 ATLAS 2.0 覆盖 151 个国家。在统计的两千多种工作活动中，约 12% 的活动占了近四分之三的工作类 AI 使用，常见任务包括写文档和分析数据。",
+    "impact": "这组数据描述了特定产品中的使用分布，无法直接换算为岗位替代比例。",
+    "action": "按任务统计团队一周内的 AI 用途，再找出频率高、返工多的环节。",
+    "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+    "publishedAt": "2026-12-15T14:00:00.000Z",
+    "category": "行业动态",
+    "kind": "官方",
+    "tags": [
+      "Google",
+      "工作方式",
+      "AI 应用"
+    ]
+  },
+  {
+    "sourceId": "huggingface",
+    "sourceName": "Hugging Face",
+    "title": "Ash 在 8 GB Jetson 上驱动机械臂，训练示范来自仿真",
+    "summary": "Multiverse Computing 团队展示了 SO-101 机械臂收笔和递物两项任务。模型使用仿真生成的示范学习，实际运行时依靠两路相机图像和文字指令，在设备本地推理。",
+    "impact": "这两段演示展示了从仿真迁移到实体设备的可能性，尚不能说明在陌生环境里的成功率。",
+    "action": "评估类似方案时，分别记录不同物体位置、光照和相机角度下的完成率。",
+    "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+    "publishedAt": "2026-12-15T15:47:52.000Z",
+    "category": "研究",
+    "kind": "研究",
+    "tags": [
+      "机器人",
+      "端侧 AI",
+      "仿真"
+    ]
+  },
+  {
+    "sourceId": "huggingface",
+    "sourceName": "Hugging Face",
+    "title": "IBM 用合成数据补足表格模型对缺失值的判断能力",
+    "summary": "IBM Research 介绍了 RAD-TFM 框架。研究者先定位表格预测模型的薄弱点，再生成针对性训练样本，帮助模型识别哪些数据缺失模式本身包含预测信息。",
+    "impact": "同样是空白单元格，随机漏填和特定条件下跳过填写可能有不同意义。",
+    "action": "用真实留出集分别测试随机缺失和有规律缺失的样本，检查两组误差。",
+    "url": "https://huggingface.co/blog/ibm-research/rad-tfm",
+    "publishedAt": "2026-12-15T15:13:08.000Z",
+    "category": "研究",
+    "kind": "研究",
+    "tags": [
+      "IBM",
+      "表格模型",
+      "合成数据"
+    ]
+  },
+  {
+    "sourceId": "aws-ml",
+    "sourceName": "AWS 机器学习",
+    "title": "AWS 总结企业推广 Quick 的做法，建议按任务衡量收益",
+    "summary": "AWS 汇总多家企业从试点到规模化部署 Quick 的经验，建议在上线前记录任务表现，后续定期结合使用数据、用户反馈和支持工单，判断哪些场景值得继续推广。",
+    "impact": "仅看活跃人数容易忽略任务本身有没有变快，以及返工是否增多。",
+    "action": "选一项可重复的任务，先记录人工耗时和错误率，试用后再用同样标准复测。",
+    "url": "https://aws.amazon.com/blogs/machine-learning/from-pilot-to-production-what-it-takes-to-deploy-aws-quick-at-enterprise-scale/",
+    "publishedAt": "2026-12-14T20:02:11.000Z",
+    "category": "行业动态",
+    "kind": "官方",
+    "tags": [
+      "AWS Quick",
+      "企业应用",
+      "效率评估"
+    ]
+  },
+  {
+    "sourceId": "aws-ml",
+    "sourceName": "AWS 机器学习",
+    "title": "Amazon Bedrock 预览智能路由，可先估算模型切换成本",
+    "summary": "AWS 介绍了限量预览中的智能路由，按任务复杂度、质量目标和成本选择模型。团队可用影子模式观察现有请求会被分配给哪些模型，查看预估节省金额。",
+    "impact": "在正式切换流量前，团队就能找出可能适合低价模型的高频请求。",
+    "action": "先用有标准答案的任务检查路由选择，再把预估节省额与质量变化一起评估。",
+    "url": "https://aws.amazon.com/blogs/machine-learning/reinvent-2026-recap-control-ai-costs-and-govern-agent-fleets-with-amazon-bedrock-agentcore-and-strands/",
+    "publishedAt": "2026-12-14T18:44:07.000Z",
+    "category": "模型与 API",
+    "kind": "官方",
+    "tags": [
+      "AWS",
+      "模型路由",
+      "推理成本"
+    ]
+  },
+  {
+    "sourceId": "techcrunch",
+    "sourceName": "TechCrunch AI",
+    "title": "Claude 支持用自然语言创建 iOS 和 Android 桌面小组件",
+    "summary": "据 TechCrunch 报道，Claude 用户可用文字描述小组件并将它添加到手机主屏幕。小组件可使用已连接的应用数据，功能面向 Pro、Max 和 Ultra 用户。",
+    "impact": "个人待办、项目状态等轻量信息可以在手机桌面查看，实际可用性还取决于设备系统版本。",
+    "action": "先用公开数据做一个简易看板，观察内容刷新频率和断网时的显示状态。",
+    "url": "https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android/",
+    "publishedAt": "2026-12-15T12:24:20.000Z",
+    "category": "行业动态",
+    "kind": "媒体",
+    "tags": [
+      "Claude",
+      "移动端",
+      "小组件"
+    ]
+  },
+  {
+    "sourceId": "qbitai",
+    "sourceName": "量子位",
+    "title": "首届 CANN 挑战赛吸引逾两万名学生参与算子优化",
+    "summary": "量子位报道，来自 524 所高校的学生累计提交超过 30 万次。冠军选手用多个 Agent 分别优化不同测试用例，并根据连续多轮测评结果决定是否继续尝试。",
+    "impact": "性能优化任务有明确的评测指标，适合比较不同智能体的尝试是否真正带来收益。",
+    "action": "选一个可重复运行的基准测试，为每轮优化设置耗时、正确性和停止条件。",
+    "url": "https://www.qbitai.com/2026/12/517230.html",
+    "publishedAt": "2026-12-14T08:29:25.000Z",
+    "category": "行业动态",
+    "kind": "媒体",
+    "tags": [
+      "昇腾",
+      "CANN",
+      "性能优化"
+    ]
+  },
+  {
+    "sourceId": "qbitai",
+    "sourceName": "量子位",
+    "title": "即梦推出桌面端，可联动 ComfyUI、Blender 和剪映",
+    "summary": "据量子位报道，即梦桌面端支持将本地文件夹和百度网盘素材拖入画布，接入 ComfyUI、Blender 等工具，还能将生成的草稿交给剪映继续编辑。",
+    "impact": "短片团队可尝试减少在素材管理、生成和剪辑工具间的手工搬运。",
+    "action": "拿一个已有短片项目检查草稿同步后，素材路径、镜头顺序和时间线能否正确保留。",
+    "url": "https://www.qbitai.com/2026/12/517024.html",
+    "publishedAt": "2026-12-14T04:36:32.000Z",
+    "category": "行业动态",
+    "kind": "媒体",
+    "tags": [
+      "即梦",
+      "视频创作",
+      "ComfyUI"
+    ]
+  },
+  {
+    "sourceId": "langchain",
+    "sourceName": "LangChain",
+    "title": "LangChain 1.7.0 弃用 Agent 的 v3 事件流钩子",
+    "summary": "LangChain 在 1.7.0 中将 Agent 的 v3 事件流钩子标为弃用，并修正了个人信息处理中间件的执行顺序，让输出在流式发送或写入存储之前完成脱敏。",
+    "impact": "如果应用依赖事件回调呈现执行进度，升级后应同时检查事件显示与最终保存的结果。",
+    "action": "用虚构的个人信息跑一次流式请求，对照界面输出和持久化记录。",
+    "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.7.0",
+    "publishedAt": "2026-12-15T00:01:27.000Z",
+    "category": "开源项目",
+    "kind": "开源",
+    "tags": [
+      "LangChain",
+      "流式输出",
+      "Python"
+    ]
+  },
+  {
+    "sourceId": "langgraph",
+    "sourceName": "LangGraph",
+    "title": "LangGraph 检查点组件 4.4.0 停止支持 Python 3.10",
+    "summary": "langgraph-checkpoint 4.4.0 扩展了检查点保存接口，加入对会话记录的存储支持，并移除 Python 3.10 支持。使用自定义存储的项目也需留意接口变化。",
+    "impact": "仍在 Python 3.10 上运行工作流的项目，升级前需要检查运行环境兼容性。",
+    "action": "先在测试环境重建依赖，验证旧会话能否恢复，以及新增记录能否正常落盘。",
+    "url": "https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.0",
+    "publishedAt": "2026-12-14T22:29:11.000Z",
+    "category": "开源项目",
+    "kind": "开源",
+    "tags": [
+      "LangGraph",
+      "Python",
+      "会话存储"
+    ]
+  },
+  {
+    "sourceId": "dify",
+    "sourceName": "Dify",
+    "title": "Dify 1.21.0 支持限制单个工具调用次数，试行接入外部 Agent",
+    "summary": "Dify 新增单个工具的调用次数限制，并支持将应用和 Agent 日志导出为 CSV。选择开启外部 Agent 功能的部署还可以在工作流中调度符合 A2A 协议的服务。",
+    "impact": "可以单独约束容易反复触发的工具，再从导出记录检查哪些工作流耗费最多调用。",
+    "action": "先核对升级说明中的不兼容项，再在测试环境验证达到工具调用上限时的回退行为。",
+    "url": "https://github.com/langgenius/dify/releases/tag/1.21.0",
+    "publishedAt": "2026-12-11",
+    "category": "开源项目",
+    "kind": "开源",
+    "tags": [
+      "Dify",
+      "A2A",
+      "工具调用"
+    ]
+  },
+  {
+    "sourceId": "n8n",
+    "sourceName": "n8n",
+    "title": "n8n 3.7.0 修正多轮工具调用计数，新增工作流发布状态接口",
+    "summary": "新版 AI Agent 节点会累计各轮工具调用的追踪计数。助手在用户连接 MCP 服务器后可继续工作，新版公共 API 也能查询工作流的发布状态。",
+    "impact": "排查自动化成本时，可以把多轮执行数据和实际发布的工作流状态放在一起核对。",
+    "action": "挑一条会连续调用多个工具的流程，检查追踪记录与实际执行次数是否吻合。",
+    "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.0",
+    "publishedAt": "2026-12-15",
+    "category": "开源项目",
+    "kind": "开源",
+    "tags": [
+      "n8n",
+      "MCP",
+      "自动化"
+    ]
+  },
+  {
+    "sourceId": "anthropic-sdk",
+    "sourceName": "Anthropic Python SDK",
+    "title": "Anthropic Python SDK 2.21.0 为费用报告加入会话标签",
+    "summary": "新版 SDK 支持在用量和成本报告中查看聊天与会话标签。Webhook 事件也新增了 session_id 等明确资源类型的字段，原有通用 data.id 字段标为弃用。",
+    "impact": "团队可以按会话标签拆分费用，依赖通用 ID 解析事件的代码则需安排迁移。",
+    "action": "检查事件处理代码读取的字段，用旧版和新版样本各做一次兼容性测试。",
+    "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.21.0",
+    "publishedAt": "2026-12-14T20:12:18.000Z",
+    "category": "开源项目",
+    "kind": "开源",
+    "tags": [
+      "Anthropic",
+      "Python SDK",
+      "费用分析"
+    ]
+  }
+]

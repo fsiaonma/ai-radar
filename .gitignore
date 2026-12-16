@@ -1,0 +1,11 @@
+.DS_Store
+.env
+.env.*
+*.tmp
+node_modules/
+data/summaries.json
+dist/
+.radar/
+public/latest.json
+data/cache.json
+public/snapshot.js

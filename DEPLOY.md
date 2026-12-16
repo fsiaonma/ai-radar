@@ -1,0 +1,42 @@
+# 部署 AI Radar
+
+工作流为独立的 GitHub 项目站点设计。新建公开仓库意味着网站、源码和资讯归档均可公开访问。勿放入令牌、私有订阅地址、个人资料或内部文档。原来的日报项目无需任何改动。
+
+## 首次启用
+
+1. 在有仓库管理权限的个人或组织账号下创建一个名为 `ai-radar` 的空仓库，默认分支为 `main`。不勾选 README 等初始化文件。
+2. 将完整源码推到新仓库。保留隐藏目录 `.github`，工作流位于 [update-news.yml](.github/workflows/update-news.yml)。如果从 ZIP 开始，可在解压后含有 `package.json` 的目录使用下方命令。把 `OWNER` 替换为仓库所有者。
+3. 在仓库设置中的 **Pages → Build and deployment → Source** 选择 **GitHub Actions**。检查组织策略允许使用 GitHub 官方 Actions、写入数据分支和部署 Pages。不要选用从分支直接发布 HTML 的模式。
+4. 在 **Actions → AI Radar** 查看首次运行。如果首次推送时尚未启用 Pages，启用后再使用 **Run workflow** 选择 `main`。成功后打开部署任务提供的地址，通常为 `https://OWNER.github.io/ai-radar/`。
+5. 在「信息源」页确认最近成功时间和来源计数。网页的「检查更新」读取云端已经发布的数据。仓库管理员可在 Actions 手动发起新的一轮采集。
+
+```sh
+git init -b main
+git add .github .gitignore README.md DEPLOY.md package.json data/curated.json data/seed.json lib public scripts server.mjs update.mjs test '启动 AI Radar.command'
+git commit -m "Set up AI Radar and scheduled Pages deployment"
+git remote add origin git@github.com:OWNER/ai-radar.git
+git push -u origin main
+```
+
+如果打开的是已经初始化并包含首次提交的工作目录，只需从添加远程仓库开始。不要把原有日报仓库设置为发布目标。
+
+## 自动运行
+
+- 每小时第 17 和第 47 分钟计划执行，推送到 `main` 或手动触发也会运行。定时任务在突发高负载时可能延迟或未执行。公开仓库若 60 天没有活动，GitHub 可能停用定时工作流，需要在 Actions 中重新启用。
+- 工作流使用 Node.js 22 和 GitHub 自动提供的仓库令牌。没有第三方运行时依赖，无需设置模型密钥。本阶段不调用付费 AI。中文精选保存在 `data/curated.json`，普通来源持续更新原始标题与摘录。
+- 每轮先运行测试。首次采集从 `data/seed.json` 加载初始资料。之后从独立的 `radar-data` 分支恢复唯一文件 `cache.json`。只在文章或采集状态有变化时追加提交。此分支不触发主分支部署工作流。
+- 部分来源失败时保留旧记录。若全部失败、没有任何有效输入、归档无法恢复或成品校验失败，则工作流失败，上一版站点继续可用。可先查看 Actions 运行摘要与失败步骤。数据分支只允许正常向前提交，不覆盖已有其他文件的分支。
+- 线上只发布 `dist/` 中的静态文件，不对外开放采集 API。浏览器在打开时和页面可见期间约每五分钟读取同一目录的 `latest.json`。读取失败会保留现有快照。关注和收藏由每个浏览器单独保存。
+- 资料库以近 90 天、每源最近记录和总量 5000 条为保留策略。Git 历史仍包含之前发布过的采集记录。
+
+## 本地验证
+
+```sh
+npm test
+npm run pages:offline
+npm run pages
+```
+
+`pages:offline` 用已有归档生成静态站。后者真实访问公开来源，写入本地 `.radar/` 和 `dist/`，不会推送 Git。使用本机 Node 服务时运行 `npm start`。Git 克隆后第一次直接打开 HTML 前先运行 `npm run build` 生成本机快照。
+
+参考 [GitHub Pages 发布方式](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)、[自定义工作流](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) 和 [定时任务限制](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)。
