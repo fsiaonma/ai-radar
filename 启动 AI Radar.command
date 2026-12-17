@@ -10,8 +10,8 @@ if ! command -v node >/dev/null || [[ "$(node -p 'Number(process.versions.node.s
 fi
 export PORT="${PORT:-4187}"
 if ! curl --silent --max-time 2 --fail "http://127.0.0.1:$PORT/api/status" | grep -q lastAttempt; then
-  if [[ ! -f node_modules/@fsiaonma/elpis/dist/job/job.js ]] || ! npm run build:modules; then
-    echo "请按 README 完成 Elpis 和 AI Radar 的首次安装。已打开最近快照。"
+  if ! node -e 'process.exitCode = typeof require("@fsiaonma/elpis").jobStart === "function" ? 0 : 1' 2>/dev/null || ! npm run build:modules; then
+    echo "请在 AI Radar 目录运行 npm ci 安装依赖，并检查构建结果。已打开最近快照。"
     open public/index.html
     exit 1
   fi

@@ -10,11 +10,7 @@
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "types": ["node"],
-    "paths": {
-      "@nestjs/common": ["./node_modules/@fsiaonma/elpis/node_modules/@nestjs/common", "./node_modules/@nestjs/common"],
-      "@nestjs/core": ["./node_modules/@fsiaonma/elpis/node_modules/@nestjs/core", "./node_modules/@nestjs/core"]
-    }
+    "types": ["node"]
   },
   "include": ["app/**/*.ts"]
 }

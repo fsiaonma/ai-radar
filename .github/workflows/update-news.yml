@@ -22,37 +22,18 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    defaults:
-      run:
-        working-directory: ai-radar
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
-          path: ai-radar
           persist-credentials: true
-      # The local file:../elpis dependency resolves identically in CI and on a developer's machine.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: fsiaonma/elpis
-          ref: c9a9ffa008c8bbe6f5b66511fbfe6af4a94c51aa
-          path: elpis
-          persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: |
-            elpis/package-lock.json
-            ai-radar/package-lock.json
-      - name: Build the pinned Elpis Job runtime
-        working-directory: elpis
-        run: |
-          npm ci --ignore-scripts --no-audit --no-fund
-          npm run build
-      - name: Install AI Radar and link the adjacent Elpis checkout
+      - name: Install dependencies from the npm lockfile
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Test parsers, deduplication and snapshots
         run: npm test
@@ -67,7 +48,7 @@ jobs:
       - name: Package static files only
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: ai-radar/site
+          path: site
           retention-days: 1
 
   deploy:
