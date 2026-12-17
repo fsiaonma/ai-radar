@@ -129,3 +129,22 @@ test('an aborted run or unfinished plan cannot publish a guide', async () => {
     await assert.rejects(analyzeIssue({ issue, orchestrator: aborted }), /未通过校验/);
   }
 });
+
+test('a complete JSON fence is accepted without accepting surrounding prose or unsafe fields', async () => {
+  const { watch, ...expected } = advice;
+  const fenced = (item) => '```json\n' + modelReply(item) + '\n```';
+  const analyze = (output) =>
+    analyzeIssue({
+      issue,
+      orchestrator: { run: async () => ({ ...answer, output }) },
+    });
+  for (const empty of [null, '  ']) {
+    const { generatedAt, ...guide } = await analyze(fenced({ ...expected, watch: empty }));
+    assert.deepEqual(guide, expected);
+  }
+  await assert.rejects(analyze('额外内容' + fenced(advice)), { code: 'GUIDE_JSON' });
+  await assert.rejects(analyze(fenced(advice) + fenced(advice)), { code: 'GUIDE_JSON' });
+  await assert.rejects(analyze(fenced({ ...advice, refs: ['aaa', 'other'] })), { code: 'GUIDE_REFS' });
+  await assert.rejects(analyze(fenced({ ...advice, summary: '版本 99' })), { code: 'GUIDE_NUMBERS' });
+  await assert.rejects(analyze(fenced({ ...advice, summary: '危险<script>' })), { code: 'GUIDE_FORMAT' });
+});

@@ -8,8 +8,8 @@ type Issue = {
   analysis?: { actions: readonly { action: string }[] };
 };
 
-function check(ok: unknown): asserts ok {
-  if (!ok) throw new Error('日报解读未通过校验');
+function check(ok: unknown, code = 'GUIDE_FORMAT'): asserts ok {
+  if (!ok) throw Object.assign(new Error('日报解读未通过校验'), { code });
 }
 
 function fields(value: unknown, allowed: string[]): asserts value is Record<string, unknown> {
@@ -21,7 +21,8 @@ function text(value: unknown, limit: number): string {
   check(typeof value === 'string' && /\p{Script=Han}/u.test(value));
   check(!/[<>\p{Cc}\p{Cf}]|https?:|javascript:|data:|mailto:|file:|www\.|\/\/|\]\s*\(|```/iu.test(value));
   const clean = value.trim().replace(/\s+/gu, ' ');
-  check([...clean].length <= limit && !/\bS[0-9]+\b/u.test(clean));
+  check([...clean].length <= limit, 'GUIDE_LENGTH');
+  check(!/\bS[0-9]+\b/u.test(clean));
   return clean;
 }
 
@@ -51,16 +52,22 @@ export function validateAnalysis(raw: unknown, issue: Issue) {
   const stories = evidence(issue);
   if (typeof raw === 'string') {
     check(raw.length <= 6000);
+    // Only unwrap a single complete Markdown block. Never extract JSON from surrounding prose.
+    const input = raw.trim();
+    const fenced = /^```(?:json)?[ \t]*\r?\n([\s\S]*?)\r?\n```$/i.exec(input);
     try {
-      raw = JSON.parse(raw);
+      raw = JSON.parse(fenced?.[1] ?? input);
     } catch {
       // SyntaxError may include untrusted output. Avoid copying it to logs.
-      throw new Error('日报解读不是有效的 JSON');
+      throw Object.assign(new Error('日报解读不是有效的 JSON'), { code: 'GUIDE_JSON' });
     }
   }
   function references(ids: unknown, min = 1): string[] {
-    check(Array.isArray(ids) && ids.length >= min && ids.length <= stories.length);
-    check(new Set(ids).size === ids.length && ids.every((id) => stories.some((s) => s.id === id)));
+    check(Array.isArray(ids) && ids.length >= min && ids.length <= stories.length, 'GUIDE_REFS');
+    check(
+      new Set(ids).size === ids.length && ids.every((id) => stories.some((s) => s.id === id)),
+      'GUIDE_REFS',
+    );
     return [...ids];
   }
   // Do not allow unsupported versions, response codes or other numeric claims.
@@ -69,7 +76,10 @@ export function validateAnalysis(raw: unknown, issue: Issue) {
     const known = new Set(
       stories.filter((s) => ids.includes(s.id)).flatMap((s) => numbers(s.title + ' ' + s.summary)),
     );
-    check(numbers(value).every((n) => known.has(n)));
+    check(
+      numbers(value).every((n) => known.has(n)),
+      'GUIDE_NUMBERS',
+    );
   }
   fields(raw, ['summary', 'refs', 'actions', 'watch']);
   const summary = text(raw.summary, 180);
@@ -88,7 +98,10 @@ export function validateAnalysis(raw: unknown, issue: Issue) {
     return action;
   });
   check(new Set(actions.map((item) => item.action)).size === actions.length);
-  const watch = raw.watch === undefined ? undefined : text(raw.watch, 100);
+  const watch =
+    raw.watch == null || (typeof raw.watch === 'string' && !raw.watch.trim())
+      ? undefined
+      : text(raw.watch, 100);
   if (watch)
     checkNumbers(
       watch,
@@ -127,7 +140,10 @@ export async function analyzeIssue({ issue, history = [], orchestrator, signal }
   );
   signal?.throwIfAborted();
   // The orchestrator also returns text when it stops early (e.g. a guardrail).
-  check(result.steps.some((step) => step.type === 'final' && step.node !== 'observe'));
+  check(
+    result.steps.some((step) => step.type === 'final' && step.node !== 'observe'),
+    'GUIDE_UNFINISHED',
+  );
   const guide = validateAnalysis(result.output, { date: issue.date, stories: numbered });
   const byId = new Map(numbered.map((story, i) => [story.id, stories[i].id]));
   const restore = (refs: string[]) => refs.map((id) => byId.get(id)!);

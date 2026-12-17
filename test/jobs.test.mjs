@@ -117,3 +117,26 @@ test('invalid model output leaves the base edition intact and retries once acros
   assert.equal(calls, 2);
   assert.deepEqual((await load(options.dir)).guideFailures, { date: '2026-12-16', count: 2 });
 });
+
+test('GitHub receives a safe failure annotation without API error text or model output', async (t) => {
+  const previous = process.env.GITHUB_ACTIONS;
+  process.env.GITHUB_ACTIONS = 'true';
+  t.after(() => {
+    if (previous === undefined) delete process.env.GITHUB_ACTIONS;
+    else process.env.GITHUB_ACTIONS = previous;
+  });
+  const calls = [];
+  t.mock.method(console, 'warn', (...args) => calls.push(args.join(' ')));
+  let attempts = 0;
+  const options = await fixture(t, async () => {
+    if (++attempts === 1) throw Object.assign(new Error('private provider message'), { status: 401 });
+    return { role: 'assistant', content: 'private model response' };
+  });
+  await runRadar(options);
+  await runRadar(options);
+  const annotations = calls.filter((line) => line.startsWith('::warning title=程序员指南::'));
+  assert.equal(annotations.length, 2);
+  assert.match(annotations[0], /HTTP 401/);
+  assert.match(annotations[1], /JSON/);
+  assert.doesNotMatch(annotations.join(' '), /private/);
+});
