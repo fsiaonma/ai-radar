@@ -6,10 +6,10 @@ AI Radar 是基于 [Elpis](https://github.com/fsiaonma/elpis) 的中文 AI 资�
 
 ## 首次运行
 
-需要 Node.js 22.12 或更高版本。当前分支使用 Elpis 新增的 Job 入口。请让两个仓库在同一父目录下，名称分别为 `elpis` 和 `ai-radar`。在包含 AI Radar 的父目录执行以下命令。已有 Elpis 仓库时，先确认其包含 [Job 实现](https://github.com/fsiaonma/elpis/commit/c9a9ffa008c8bbe6f5b66511fbfe6af4a94c51aa)，跳过克隆步骤。
+需要 Node.js 22.12 或更高版本。本站使用 Elpis 的 Job 入口。请让两个仓库在同一父目录下，名称分别为 `elpis` 和 `ai-radar`。在包含 AI Radar 的父目录执行以下命令。已有 Elpis 仓库时，先确认其包含 [Job 实现](https://github.com/fsiaonma/elpis/commit/c9a9ffa008c8bbe6f5b66511fbfe6af4a94c51aa)，跳过克隆步骤。
 
 ```sh
-git clone -b feat/headless-jobs https://github.com/fsiaonma/elpis.git elpis
+git clone -b main https://github.com/fsiaonma/elpis.git elpis
 cd elpis
 npm ci --ignore-scripts
 npm run build
