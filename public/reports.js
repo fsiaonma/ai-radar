@@ -12,6 +12,9 @@ const reports = (() => {
   const rankText = (n) => String(n).padStart(2, '0');
   const external = 'target="_blank" rel="noopener noreferrer"';
   const github = '<img width="20" height="20" class="mono" alt="" src="logos/github.svg">';
+  const elpis = 'fsiaonma/elpis';
+  const isElpis = (repo) => repo.name.toLowerCase() === elpis;
+  const pin = '<span class="repo-pin">置顶</span>';
   function picker(id, label, list, active) {
     const options = list
       .map(
@@ -75,8 +78,9 @@ const reports = (() => {
   }
   function preview() {
     const edition = data.daily?.[0];
-    const hot = data.trending?.items.slice(0, 3) || [];
-    if (!edition && !hot.length) return '';
+    const items = data.trending?.items || [];
+    const featured = items.find(isElpis);
+    const hot = items.filter((item) => !isElpis(item)).slice(0, 3);
     return `<section class="panel report-preview">
       ${
         edition
@@ -85,18 +89,16 @@ const reports = (() => {
         <strong>${esc(edition.headline)}${icon('arrow', 17)}</strong></a>`
           : ''
       }
-      ${
-        hot.length
-          ? `<div class="preview-repos"><div class="listhead"><h2>${github}开源热榜</h2><span>今日新增星标</span></div>
+      <div class="preview-repos"><div class="listhead"><h2>${github}开源热榜</h2>${items.length ? '<span>今日新增星标</span>' : ''}</div>
+        <a href="https://github.com/${elpis}" ${external} class="mini-repo mini-pinned">
+          ${pin}<strong>${elpis}</strong>${featured ? `<span>+${number(featured.todayStars)}</span>` : icon('external', 15)}</a>
         ${hot
           .map(
             (i) => `<a href="${esc(i.url)}" ${external} class="mini-repo" title="${esc(i.name)}">
           <b>${rankText(i.rank)}</b><strong>${esc(i.name.split('/')[1])}</strong><span>+${number(i.todayStars)}</span></a>`,
           )
           .join('')}
-        <a class="full" href="#trending">查看 GitHub 热榜 ${icon('arrow', 15)}</a></div>`
-          : ''
-      }
+        <a class="full" href="#trending">查看 GitHub 热榜 ${icon('arrow', 15)}</a></div>
     </section>`;
   }
   function blank(title, hint, link, label) {
@@ -211,13 +213,24 @@ const reports = (() => {
   function change(n) {
     return n == null ? '—' : (n > 0 ? '+' : '') + number(n);
   }
-  function project(i, max, hasPrior) {
+  // The recommendation has no GitHub rank or metrics unless it was in this observation.
+  function elpisPick() {
+    return `<div class="project-row repo-pinned repo-pick">
+      <div class="repo-index">${pin}</div>
+      <div class="repo-content">
+        <h2><a href="https://github.com/${elpis}" ${external}><span>fsiaonma / </span>elpis ${icon('external', 15)}</a></h2>
+        <p>用 NestJS、Vue 3 和 LangGraph 构建中后台与 AI Agent。AI Radar 的采集和日报由 Elpis 驱动。</p>
+      </div>
+      <a class="source-chart" href="https://fsiaonma.github.io/elpis/" ${external}>项目文档 ${icon('external', 15)}</a>
+    </div>`;
+  }
+  function project(i, max, hasPrior, pinned = false) {
     const move = i.previousRank == null ? null : i.previousRank - i.rank;
     const alt =
       move == null ? (hasPrior ? '新上榜' : '') : move ? (move > 0 ? '↑' : '↓') + Math.abs(move) : '';
     const [owner, repo] = i.name.split('/');
-    return `<article class="project-row">
-      <div class="repo-index"><b>${rankText(i.rank)}</b>${alt ? `<small class="${move < 0 ? 'down' : ''}">${alt}</small>` : ''}</div>
+    return `<article class="project-row${pinned ? ' repo-pinned' : ''}">
+      <div class="repo-index">${pinned ? pin : ''}<b>${rankText(i.rank)}</b>${alt ? `<small class="${move < 0 ? 'down' : ''}">${alt}</small>` : ''}</div>
       <div class="repo-content">
         <h2><a href="${esc(i.url)}" ${external}><span>${esc(owner)} / </span>${esc(repo)} ${icon('external', 15)}</a></h2>
         ${i.description ? `<p>${esc(i.description)}</p>` : ''}
@@ -237,7 +250,7 @@ const reports = (() => {
     if (!chart)
       return snapshots.length
         ? blank('这次采集记录已过期', '这里可以回看最近 24 小时的榜单。', '#trending', '返回最新热榜')
-        : blank(
+        : `<section class="project-panel">${elpisPick()}</section>` + blank(
             'GitHub 开源热榜',
             liveChart?.error
               ? '本轮暂时无法获取榜单。下轮采集会重试。'
@@ -254,7 +267,11 @@ const reports = (() => {
     );
     if (sortBy !== 'rank')
       subset.sort((a, b) => (b[sortBy] ?? -Infinity) - (a[sortBy] ?? -Infinity) || a.rank - b.rank);
+    const showPin = !selected && projectType === 'all' && !language && sortBy === 'rank';
     const max = Math.max(1, ...items.map((i) => i.todayStars));
+    const featured = showPin ? subset.find(isElpis) : undefined;
+    const ordered = featured ? [featured, ...subset.filter((item) => item !== featured)] : subset;
+    const rows = ordered.map((item) => project(item, max, !!previousAt, item === featured)).join('');
     const times = snapshots.map((s, i) => [
       i ? s.lastSuccess : '',
       stamp(s.lastSuccess) + (i ? '' : ' · 最新'),
@@ -285,7 +302,8 @@ const reports = (() => {
           ${picker('projectSort', '项目排序', sortOptions, sortBy)}
         </div>
         <div class="project-row repo-labels" aria-hidden="true"><span>排名</span><span>开源项目</span><span>累计星标</span><span>今日新增</span><span>较上次</span></div>
-        ${subset.map((i) => project(i, max, !!previousAt)).join('') || '<div class="empty"><p>本期没有符合筛选条件的项目。</p><button class="pill" data-projects="reset">清除筛选</button></div>'}
+        ${showPin && !featured ? elpisPick() : ''}
+        ${rows || '<div class="empty"><p>本期没有符合筛选条件的项目。</p><button class="pill" data-projects="reset">清除筛选</button></div>'}
       </section>
       <p class="repo-note">排名和今日新增星标取自 GitHub 日榜。AI 相关项目由关键词识别。没有可比记录时显示「—」。</p>`;
   }

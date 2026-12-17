@@ -132,7 +132,7 @@ nav a span {
 .preview-issue strong svg,
 .preview-issue:hover strong,
 .mini-repo:hover,
-.mini-repo span,
+.mini-repo span:last-child,
 .issue-archive a:hover,
 .brief-text a:hover,
 .repo-content a:hover {
@@ -155,10 +155,30 @@ nav a span {
   text-overflow: ellipsis;
   overflow: hidden;
 }
-.mini-repo span {
+.mini-repo span:last-child {
   margin-left: auto;
   font-size: 13px;
   font-weight: 630;
+}
+.repo-pin {
+  display: inline-block;
+  justify-self: center;
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 16px;
+  margin: 0;
+  white-space: nowrap;
+}
+.mini-pinned {
+  gap: 8px;
+}
+.mini-pinned > svg {
+  color: var(--accent);
+  margin-left: auto;
 }
 .edition-paper,
 .project-panel {
@@ -441,6 +461,21 @@ footer {
   padding: 22px 32px 22px 24px;
   font-variant-numeric: tabular-nums;
 }
+.repo-pinned {
+  background: linear-gradient(105deg, var(--wash), var(--bg) 80%);
+}
+.repo-pinned .repo-index {
+  padding-top: 3px;
+}
+.repo-pick .repo-content {
+  grid-column: 2 / 4;
+}
+.repo-pinned .source-chart {
+  display: inline-flex;
+  align-items: center;
+  grid-column: 4 / -1;
+  justify-self: end;
+}
 .repo-labels {
   padding-block: 11px;
   background: var(--paper);
@@ -621,6 +656,15 @@ footer {
   }
   .repo-content {
     grid-column: 2/-1;
+  }
+  .repo-pick .repo-content {
+    grid-column: 2 / -1;
+  }
+  .repo-pinned .source-chart {
+    grid-column: 2 / -1;
+    justify-self: start;
+    height: 31px;
+    font-size: 12px;
   }
   .repo-labels,
   .star-total svg,
