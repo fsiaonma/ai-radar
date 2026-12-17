@@ -2,18 +2,26 @@
   "name": "ai-radar",
   "version": "1.0.0",
   "private": true,
-  "type": "module",
-  "description": "AI Radar · 面向开发者的 AI 资讯阅读器",
-  "engines": {
-    "node": ">=22"
-  },
+  "type": "commonjs",
+  "description": "AI Radar · 基于 Elpis 的开发者资讯站与日报 Agent",
+  "engines": { "node": ">=22.12" },
   "scripts": {
-    "start": "node server.mjs",
-    "dev": "node server.mjs",
-    "collect": "node update.mjs",
-    "build": "node update.mjs --offline",
-    "test": "node --test test/*.test.mjs",
-    "pages": "node scripts/pages.mjs",
-    "pages:offline": "node scripts/pages.mjs --offline"
+    "build:modules": "tsc -p tsconfig.json",
+    "start": "npm run build:modules && node server.mjs",
+    "dev": "npm start",
+    "collect": "npm run build:modules && node update.mjs",
+    "daily": "npm run build:modules && node update.mjs --daily",
+    "trending": "npm run build:modules && node update.mjs --trending",
+    "build": "npm run build:modules && node update.mjs --offline",
+    "test": "npm run build:modules && node --test test/*.test.mjs",
+    "pages": "npm run build:modules && node scripts/pages.mjs",
+    "pages:offline": "npm run build:modules && node scripts/pages.mjs --offline"
+  },
+  "dependencies": {
+    "@fsiaonma/elpis": "file:../elpis"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.2",
+    "typescript": "6.0.3"
   }
 }

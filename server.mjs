@@ -1,7 +1,8 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { join, extname } from 'node:path';
-import { build, publicDir } from './lib/store.mjs';
+import { publicDir } from './lib/store.mjs';
+import { runRadar } from './lib/run.mjs';
 const port = Number(process.env.PORT || 4187);
 const host = '127.0.0.1';
 const interval = 30 * 60000;
@@ -15,7 +16,7 @@ const types = {
   '.md': 'text/markdown; charset=utf-8',
 };
 let busy = false;
-let snapshot = await build({ offline: true });
+let snapshot = await runRadar({ offline: true });
 let next = snapshot.trending?.lastSuccess
   ? Math.min(Date.parse(snapshot.lastAttempt || 0) + interval, Date.now() + interval)
   : Date.now();
@@ -24,7 +25,7 @@ async function sync() {
   if (busy) return;
   busy = true;
   try {
-    snapshot = await build();
+    snapshot = await runRadar();
     console.log(
       new Date().toLocaleString('zh-CN'),
       '更新完成，采集',

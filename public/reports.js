@@ -102,6 +102,49 @@ const reports = (() => {
   function blank(title, hint, link, label) {
     return `<section class="panel empty"><h1>${title}</h1><p>${hint}</p><a class="original" href="${link}">${label} ${icon('arrow', 16)}</a></section>`;
   }
+  function developerGuide({ analysis, stories }) {
+    if (!analysis?.summary || !validTime(analysis.generatedAt) || !Array.isArray(analysis.actions)) return '';
+    // Resolve citations exclusively against this edition, never against model-provided URLs.
+    const sources = new Map(stories.map((story, i) => [story.id, { story, number: rankText(i + 1) }]));
+    const cited = (refs) => Array.isArray(refs) && refs.length && refs.every((id) => sources.has(id));
+    const { actions, refs, summary, watch } = analysis;
+    if (
+      sources.size !== stories.length ||
+      !stories.every((story) => urlOK(story.url)) ||
+      !cited(refs) ||
+      !actions.length ||
+      actions.length > 3 ||
+      !actions.every((item) => item?.audience && item.action && item.verify && cited(item.refs))
+    )
+      return '';
+    const links = (ids) =>
+      ids
+        .map((id) => {
+          const { story, number } = sources.get(id);
+          const title = esc(story.title);
+          return `<a class="guide-ref" href="${esc(story.url)}" ${external} title="${title}" aria-label="原文 ${number} ${title}">原文 ${number}${icon('external', 13)}</a>`;
+        })
+        .join(' ');
+    return `<section class="dev-guide" aria-labelledby="guide-title">
+      <div class="guide-heading"><h2 id="guide-title">${icon('sparkle', 20)}程序员指南</h2>
+        <span>AI 解读 · ${stamp(analysis.generatedAt)}</span>
+      </div>
+      <p class="guide-note">解读基于资讯摘录，具体版本和适用范围请核对原文。</p>
+      <p class="guide-summary">${esc(summary)} ${links(refs)}</p>
+      ${actions
+        .map(
+          (item) => `<div class="guide-action">
+        <h3>${esc(item.audience)}</h3>
+        <div>
+          <p>${esc(item.action)} ${links(item.refs)}</p>
+          <p class="guide-verify"><strong>验收标准</strong> ${esc(item.verify)}</p>
+        </div>
+      </div>`,
+        )
+        .join('')}
+      ${watch ? `<p class="guide-watch"><strong>暂时观望</strong> ${esc(watch)}</p>` : ''}
+    </section>`;
+  }
   function daily() {
     const editions = data.daily || [];
     const issue = selected ? editions.find((e) => e.date === selected) : editions[0];
@@ -131,6 +174,7 @@ const reports = (() => {
             <div class="edition-count">从 ${issue.sourceCount} 个来源的 ${number(issue.total)} 条资讯中精选 ${stories.length} 条</div>
             <p>${esc(issue.overview)}</p>
           </div>
+          ${developerGuide(issue)}
           <div class="edition-stories">
             ${stories
               .map(

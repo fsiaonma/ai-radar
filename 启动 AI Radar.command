@@ -3,13 +3,18 @@ cd "$(dirname "$0")" || exit 1
 if ! command -v node >/dev/null && [[ -s "$HOME/.nvm/nvm.sh" ]]; then
   source "$HOME/.nvm/nvm.sh"
 fi
-if ! command -v node >/dev/null || [[ "$(node -p 'Number(process.versions.node.split(".")[0]) >= 22')" != "true" ]]; then
-  echo "请安装 Node.js 22 或更新版本。已为你打开最近快照。"
+if ! command -v node >/dev/null || [[ "$(node -p 'Number(process.versions.node.split(".")[0]) > 22 || (Number(process.versions.node.split(".")[0]) === 22 && Number(process.versions.node.split(".")[1]) >= 12)')" != "true" ]]; then
+  echo "请安装 Node.js 22.12 或更新版本。已为你打开最近快照。"
   open public/index.html
   exit 1
 fi
 export PORT="${PORT:-4187}"
 if ! curl --silent --max-time 2 --fail "http://127.0.0.1:$PORT/api/status" | grep -q lastAttempt; then
+  if [[ ! -f node_modules/@fsiaonma/elpis/dist/job/job.js ]] || ! npm run build:modules; then
+    echo "请按 README 完成 Elpis 和 AI Radar 的首次安装。已打开最近快照。"
+    open public/index.html
+    exit 1
+  fi
   node server.mjs &
   pid=$!
   trap 'kill "$pid" 2>/dev/null' EXIT

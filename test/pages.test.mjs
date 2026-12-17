@@ -8,6 +8,9 @@ import { makePages, validate } from '../scripts/pages.mjs';
 import { archive } from '../scripts/archive.mjs';
 import { updateTrending } from '../lib/trending.mjs';
 
+// Fixture runs must never consume credentials from the developer's shell.
+delete process.env.RADAR_DAILY_API_KEY;
+
 const clock = Date.parse('2026-12-16T00:00:00+08:00');
 const git = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
 const feed =
@@ -41,7 +44,7 @@ async function fixture(t) {
       runner,
       dir: join(runner, '.radar'),
       seed: join(root, 'src'),
-      out: join(runner, 'dist'),
+      out: join(runner, 'site'),
       now: clock,
     };
   };

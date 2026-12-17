@@ -1,0 +1,116 @@
+import assert from 'node:assert/strict';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import test from 'node:test';
+import { runInNewContext } from 'node:vm';
+import { writeDailyFiles } from '../lib/daily-files.mjs';
+
+const code = await readFile(new URL('../public/reports.js', import.meta.url), 'utf8');
+const stories = ['构建工具', '自动化测试'].map((name, i) => ({
+  id: String(i + 1).padStart(18, '0'),
+  url: `https://example.org/posts/${i + 1}`,
+  sourceName: '开发日志',
+  sourceId: 'release',
+  category: '编程工具',
+  title: name,
+  summary: `${name}支持浏览器。`,
+}));
+const issue = {
+  date: '2026-12-15',
+  generatedAt: '2026-12-16T00:17:00Z',
+  headline: stories[0].title,
+  overview: '两款工具发布更新。',
+  total: 12,
+  sourceCount: 6,
+  stories,
+};
+const analysis = {
+  summary: '可以将构建和回归测试放在同一环境。',
+  refs: stories.map((s) => s.id).reverse(),
+  actions: [
+    {
+      audience: '前端工程师',
+      action: '在测试仓库运行一次浏览器回归测试。',
+      verify: '失败记录包含浏览器日志。',
+      refs: [stories[1].id],
+    },
+  ],
+  watch: '暂缓迁移其他仓库。',
+  generatedAt: '2026-12-16T00:18:00Z',
+};
+
+async function render(t, guide, edition = issue) {
+  const daily = [{ ...edition, analysis: guide }];
+  const out = await mkdtemp(join(tmpdir(), 'radar-reader-'));
+  t.after(() => rm(out, { force: true, recursive: true }));
+  await writeDailyFiles(out, daily);
+  const markdown = await readFile(join(out, 'news/2026-12/ai-news-2026-12-15.md'), 'utf8');
+  const placeholder = () => '';
+  const html = runInNewContext(`${code}\nreports.daily()`, {
+    URL,
+    data: { daily },
+    esc: (value) => String(value).replaceAll('<', '&lt;').replaceAll('>', '&gt;'),
+    icon: placeholder,
+    stamp: placeholder,
+    find: placeholder,
+    source: placeholder,
+  });
+  return { markdown, html };
+}
+
+test('reader and Markdown display the same advice, matching citation IDs to original story numbers', async (t) => {
+  const { markdown, html } = await render(t, analysis);
+  for (const text of [html, markdown]) {
+    for (const label of [
+      '程序员指南',
+      '具体版本和适用范围请核对原文',
+      '验收标准',
+      '暂时观望',
+      analysis.summary,
+      analysis.watch,
+      analysis.actions[0].audience,
+      analysis.actions[0].action,
+      analysis.actions[0].verify,
+      issue.overview,
+      ...stories.map((s) => s.title),
+    ]) {
+      assert.ok(text.includes(label), label);
+    }
+    assert.ok(text.indexOf('原文 02') < text.indexOf('原文 01'));
+    assert.equal(text.split(stories[1].url).length - 1, 3);
+  }
+  assert.match(markdown, /\[原文 02\]\(https:\/\/example.org\/posts\/2\)/);
+  assert.match(markdown, /AI 解读 · 2026-12-16 08:18/);
+  assert.equal(markdown.match(/^## \d+\./gm).length, stories.length);
+  assert.match(html, /href="https:\/\/example.org\/posts\/2" [^>]*>原文 02/);
+});
+
+test('the base issue remains readable if an analysis is missing or cites another edition', async (t) => {
+  const base = await render(t);
+  assert.doesNotMatch(base.markdown + base.html, /程序员指南/);
+  assert.deepEqual(await render(t, { ...analysis, refs: ['unknown'] }), base);
+  assert.deepEqual(await render(t, { ...analysis, actions: [{ ...analysis.actions[0], refs: [] }] }), base);
+});
+
+test('ambiguous story IDs cannot redirect a guide citation to another article', async (t) => {
+  const duplicate = { ...issue, stories: [...stories, { ...stories[0], url: 'https://example.org/other' }] };
+  const { html, markdown } = await render(t, analysis, duplicate);
+  assert.doesNotMatch(html + markdown, /程序员指南/);
+  assert.match(html, /构建工具/);
+});
+
+test('Agent text cannot inject HTML or Markdown into a published guide', async (t) => {
+  const payload = '<script>alert(1)</script>\n\n![image](https://invalid.example/)';
+  const { html, markdown } = await render(t, {
+    ...analysis,
+    summary: payload,
+    watch: payload,
+    actions: [{ ...analysis.actions[0], audience: payload, action: payload, verify: payload }],
+  });
+  for (const text of [html, markdown]) {
+    assert.doesNotMatch(text, /<script>/);
+    assert.equal(text.match(/&lt;script&gt;/g).length, 5);
+  }
+  assert.doesNotMatch(markdown, /!\[image\]/);
+});

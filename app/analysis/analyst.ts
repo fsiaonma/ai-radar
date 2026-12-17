@@ -1,0 +1,140 @@
+import type { LangGraphOrchestratorService } from '@fsiaonma/elpis/nest';
+import analyst from '../agents/industry-analyst.agent';
+
+type Story = { id: string; title: string; summary?: string; sourceName?: string };
+type Issue = {
+  date: string;
+  stories: readonly Story[];
+  analysis?: { actions: readonly { action: string }[] };
+};
+
+function check(ok: unknown): asserts ok {
+  if (!ok) throw new Error('日报解读未通过校验');
+}
+
+function fields(value: unknown, allowed: string[]): asserts value is Record<string, unknown> {
+  check(value && typeof value === 'object' && !Array.isArray(value));
+  check(Object.keys(value).every((key) => allowed.includes(key)));
+}
+
+function text(value: unknown, limit: number): string {
+  check(typeof value === 'string' && /\p{Script=Han}/u.test(value));
+  check(!/[<>\p{Cc}\p{Cf}]|https?:|javascript:|data:|mailto:|file:|www\.|\/\/|\]\s*\(|```/iu.test(value));
+  const clean = value.trim().replace(/\s+/gu, ' ');
+  check([...clean].length <= limit && !/\bS[0-9]+\b/u.test(clean));
+  return clean;
+}
+
+// Send only public excerpts. Never pass links, caches or arbitrary source fields to the model.
+function excerpt(value: string | undefined, limit: number) {
+  const clean = (value || '')
+    .replace(/https?:\/\/\S+|www\.\S+|<[^>]*>/gi, ' ')
+    .replace(/[\s\p{Cc}\p{Cf}]+/gu, ' ')
+    .trim();
+  return [...clean].slice(0, limit).join('');
+}
+
+function evidence(issue: Issue) {
+  check(/^\d{4}-\d{2}-\d{2}$/.test(issue.date) && issue.stories.length > 0 && issue.stories.length <= 8);
+  const stories = issue.stories.map(({ id, title, summary, sourceName }) => ({
+    id,
+    title: excerpt(title, 240),
+    summary: excerpt(summary, 400),
+    sourceName: excerpt(sourceName, 64),
+  }));
+  check(stories.every((s) => typeof s.id === 'string' && /^[\w-]{1,64}$/.test(s.id) && s.title));
+  check(new Set(stories.map((s) => s.id)).size === stories.length);
+  return stories;
+}
+
+export function validateAnalysis(raw: unknown, issue: Issue) {
+  const stories = evidence(issue);
+  if (typeof raw === 'string') {
+    check(raw.length <= 6000);
+    try {
+      raw = JSON.parse(raw);
+    } catch {
+      // SyntaxError may include untrusted output. Avoid copying it to logs.
+      throw new Error('日报解读不是有效的 JSON');
+    }
+  }
+  function references(ids: unknown, min = 1): string[] {
+    check(Array.isArray(ids) && ids.length >= min && ids.length <= stories.length);
+    check(new Set(ids).size === ids.length && ids.every((id) => stories.some((s) => s.id === id)));
+    return [...ids];
+  }
+  // Do not allow unsupported versions, response codes or other numeric claims.
+  function checkNumbers(value: string, ids: string[]) {
+    const numbers = (s: string) => s.normalize('NFKC').match(/\d+(?:\.\d+)*/g) ?? [];
+    const known = new Set(
+      stories.filter((s) => ids.includes(s.id)).flatMap((s) => numbers(s.title + ' ' + s.summary)),
+    );
+    check(numbers(value).every((n) => known.has(n)));
+  }
+  fields(raw, ['summary', 'refs', 'actions', 'watch']);
+  const summary = text(raw.summary, 180);
+  const refs = references(raw.refs, Math.min(2, stories.length));
+  checkNumbers(summary, refs);
+  check(Array.isArray(raw.actions) && raw.actions.length >= 1 && raw.actions.length <= 3);
+  const actions = raw.actions.map((item) => {
+    fields(item, ['audience', 'action', 'verify', 'refs']);
+    const action = {
+      audience: text(item.audience, 48),
+      action: text(item.action, 160),
+      verify: text(item.verify, 120),
+      refs: references(item.refs),
+    };
+    checkNumbers([action.audience, action.action, action.verify].join(' '), action.refs);
+    return action;
+  });
+  check(new Set(actions.map((item) => item.action)).size === actions.length);
+  const watch = raw.watch === undefined ? undefined : text(raw.watch, 100);
+  if (watch)
+    checkNumbers(
+      watch,
+      stories.map((s) => s.id),
+    );
+  return { summary, refs, actions, ...(watch ? { watch } : {}) };
+}
+
+type Request = {
+  issue: Issue;
+  history?: readonly Issue[];
+  orchestrator: Pick<LangGraphOrchestratorService, 'run'>;
+  signal?: AbortSignal;
+};
+
+export async function analyzeIssue({ issue, history = [], orchestrator, signal }: Request) {
+  signal?.throwIfAborted();
+  const stories = evidence(issue);
+  // Each run has a fresh thread. Older editions are available only through a read-only Skill.
+  const radarHistory = history
+    .filter((old) => /^\d{4}-\d{2}-\d{2}$/.test(old.date) && old.date < issue.date)
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 7)
+    .map((old) => ({
+      date: old.date,
+      titles: old.stories.slice(0, 8).map((s) => excerpt(s.title, 80)),
+      firstAction: excerpt(old.analysis?.actions?.[0]?.action, 160),
+    }));
+  // Short local IDs are easier to copy than truncated article hashes. Only the
+  // validated mapping below is allowed to turn them back into published IDs.
+  const numbered = stories.map((story, i) => ({ ...story, id: 'S' + (i + 1) }));
+  const result = await orchestrator.run(
+    analyst.name,
+    { date: issue.date, stories: numbered, historyAvailable: radarHistory.length > 0 },
+    { context: { radarHistory }, signal },
+  );
+  signal?.throwIfAborted();
+  // The orchestrator also returns text when it stops early (e.g. a guardrail).
+  check(result.steps.some((step) => step.type === 'final' && step.node !== 'observe'));
+  const guide = validateAnalysis(result.output, { date: issue.date, stories: numbered });
+  const byId = new Map(numbered.map((story, i) => [story.id, stories[i].id]));
+  const restore = (refs: string[]) => refs.map((id) => byId.get(id)!);
+  return {
+    ...guide,
+    refs: restore(guide.refs),
+    actions: guide.actions.map((item) => ({ ...item, refs: restore(item.refs) })),
+    generatedAt: new Date().toISOString(),
+  };
+}

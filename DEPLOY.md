@@ -12,7 +12,7 @@
 
 ```sh
 git init -b main
-git add .github .gitignore README.md DEPLOY.md package.json data/curated.json data/seed.json data/trending-seed.json lib public scripts server.mjs update.mjs test '启动 AI Radar.command'
+git add .github .gitignore README.md DEPLOY.md package.json package-lock.json app config/config.default.js tsconfig.json data/curated.json data/seed.json data/trending-seed.json lib public scripts server.mjs update.mjs test '启动 AI Radar.command'
 git commit -m "Set up AI Radar and scheduled Pages deployment"
 git remote add origin git@github.com:OWNER/ai-radar.git
 git push -u origin main
@@ -20,17 +20,29 @@ git push -u origin main
 
 如果打开的是已经初始化并包含首次提交的工作目录，只需从添加远程仓库开始。不要把原有日报仓库设置为发布目标。
 
+## Elpis 与模型配置
+
+工作流将本站和 [Elpis](https://github.com/fsiaonma/elpis/commit/c9a9ffa008c8bbe6f5b66511fbfe6af4a94c51aa) 检出到相邻目录，按两个锁文件安装依赖。先编译 Elpis，再编译和测试本站。更新框架需要同步检查工作流中的固定提交和本地依赖。只有 `main` 上的工作流允许写入数据分支和发布 Pages。
+
+要生成程序员指南，在 AI Radar 仓库的 **Settings → Secrets and variables → Actions** 新建仓库密钥 `DASHSCOPE_API_KEY`。使用可访问 [北京地域千问接口](https://help.aliyun.com/zh/model-studio/base-url) 的密钥。只有采集步骤将它映射为 `RADAR_DAILY_API_KEY`。没有密钥也能采集并发布基础日报。
+
+- 每期成功一次后复用。失败次数随 `cache.json` 保存，定时任务最多尝试两次。单次分析最多两轮模型规划，包括可选的历史查询，分析超时为 90 秒。
+- `dist/` 存放编译后的 Job、模块、Agent 与 Skill。上传目录为 `ai-radar/site/`，仅含允许公开的资源和数据。模型配置、Trace、运行日志和本机缓存均不在其中。
+- `npm run collect` 和 `npm run daily` 共享 `data/cache.json`。Pages 命令独立使用 `.radar/cache.json`。两处缓存分别计算是否已解读，线上与本机不会自动相互覆盖。
+
 ## 自动运行
 
 - 每小时第 17 和第 47 分钟计划执行，推送到 `main` 或手动触发也会运行。定时任务在突发高负载时可能延迟或未执行。公开仓库若 60 天没有活动，GitHub 可能停用定时工作流，需要在 Actions 中重新启用。
-- 工作流使用 Node.js 22 和 GitHub 自动提供的仓库令牌。没有第三方运行时依赖，无需设置模型密钥。本阶段不调用付费 AI。中文精选保存在 `data/curated.json`，普通来源持续更新原始标题与摘录。
+- 工作流使用 Node.js 22 和 GitHub 自动提供的仓库令牌。模型解读按上述配置启用。中文精选保存在 `data/curated.json`，普通来源持续更新原始标题与摘录。
 - 每轮先运行测试。首次采集从 `data/seed.json` 加载初始资料。之后从独立的 `radar-data` 分支恢复唯一文件 `cache.json`。当文章、采集状态、日报或榜单有变化时追加提交。此分支不触发主分支部署工作流。旧版归档自动兼容，首次运行时仅在 24 小时内使用 `data/trending-seed.json` 中的真实采样作对比。
-- 工作流在每小时的首轮读取 GitHub Trending，失败后在下一轮重试。北京时间每天 08:00 后首次成功采集会生成前一日的日报，并在 `dist/news/` 发布 Markdown。若任务延迟，下一次正常运行可从已有文章补齐漏发的日报。每次运行的 Summary 里会列出本期日报和热榜更新时间。可在 Actions 搜索框输入 `event:schedule` 核对定时触发记录。
+- 工作流在每小时的首轮读取 GitHub Trending，失败后在下一轮重试。北京时间每天 08:00 后首次成功采集会生成前一日的日报，并在 `site/news/` 发布 Markdown。若任务延迟，下一次正常运行可从已有文章补齐漏发的日报。每次运行的 Summary 里会列出本期日报和热榜更新时间。可在 Actions 搜索框输入 `event:schedule` 核对定时触发记录。
 - 部分来源失败时保留旧记录。若全部失败、没有任何有效输入、归档无法恢复或成品校验失败，则工作流失败，上一版站点继续可用。可先查看 Actions 运行摘要与失败步骤。数据分支只允许正常向前提交，不覆盖已有其他文件的分支。
-- 线上只发布 `dist/` 中的静态文件，不对外开放采集 API。浏览器在打开时和页面可见期间约每五分钟读取同一目录的 `latest.json`。读取失败会保留现有快照。关注和收藏由每个浏览器单独保存。
+- 线上只发布 `site/` 中的静态文件，不对外开放采集 API。浏览器在打开时和页面可见期间约每五分钟读取同一目录的 `latest.json`。读取失败会保留现有快照。关注和收藏由每个浏览器单独保存。
 - 资料库以近 90 天、每源最近记录和总量 5000 条为保留策略。Git 历史仍包含之前发布过的采集记录。
 
 ## 本地验证
+
+先按 [README](README.md) 安装相邻的 Elpis 仓库和本站依赖。
 
 ```sh
 npm test
@@ -38,6 +50,6 @@ npm run pages:offline
 npm run pages
 ```
 
-`pages:offline` 用已有归档生成静态站。后者真实访问公开来源，写入本地 `.radar/` 和 `dist/`，不会推送 Git。使用本机 Node 服务时运行 `npm start`。Git 克隆后第一次直接打开 HTML 前先运行 `npm run build` 生成本机快照。
+`pages:offline` 用已有归档生成静态站。后者真实访问公开来源，写入本地 `.radar/` 和 `site/`，不会推送 Git。使用本机 Node 服务时运行 `npm start`。Git 克隆后第一次直接打开 HTML 前先运行 `npm run build` 生成本机快照。
 
 参考 [GitHub Pages 发布方式](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)、[自定义工作流](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) 和 [定时任务限制](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)。

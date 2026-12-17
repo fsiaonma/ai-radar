@@ -2,7 +2,44 @@
 
 [资讯首页](https://fsiaonma.github.io/ai-radar/) · [AI 行业日报](https://fsiaonma.github.io/ai-radar/#daily) · [GitHub 开源热榜](https://fsiaonma.github.io/ai-radar/#trending) · [采集和发布记录](https://github.com/fsiaonma/ai-radar/actions/workflows/update-news.yml) · [最新数据 JSON](https://fsiaonma.github.io/ai-radar/latest.json)
 
-面向程序员的中文 AI 资讯站。包含可直接阅读的资讯快照与本机采集服务。它与原来的 AI 日报项目相互独立，页脚链接回原站的历史日报与 Agent 教程。
+AI Radar 是基于 [Elpis](https://github.com/fsiaonma/elpis) 的中文 AI 资讯站，面向开发者，尤其是正在转向 AI 应用开发的程序员。Elpis Job 负责采集、出刊和热榜更新。行业分析师 Agent 根据当期报道提出小范围实验，给出验收方法和原文引用。
+
+## 首次运行
+
+需要 Node.js 22.12 或更高版本。当前分支使用 Elpis 新增的 Job 入口。请让两个仓库在同一父目录下，名称分别为 `elpis` 和 `ai-radar`。在包含 AI Radar 的父目录执行以下命令。已有 Elpis 仓库时，先确认其包含 [Job 实现](https://github.com/fsiaonma/elpis/commit/c9a9ffa008c8bbe6f5b66511fbfe6af4a94c51aa)，跳过克隆步骤。
+
+```sh
+git clone -b feat/headless-jobs https://github.com/fsiaonma/elpis.git elpis
+cd elpis
+npm ci --ignore-scripts
+npm run build
+cd ../ai-radar
+npm ci
+npm start
+```
+
+`file:../elpis` 让 npm 在本项目内创建链接，改动框架后在 Elpis 目录重新构建即可。该链接无需全局 `npm link`。工作流按固定的 Elpis 提交构建，详见 [部署说明](DEPLOY.md)。
+
+## Elpis Job 和程序员指南
+
+| 任务 | 实际作用 |
+|---|---|
+| [collect-news](app/jobs/collect-news.job.ts) | 聚合资讯，检查当小时热榜，生成到期日报和程序员指南 |
+| [daily-report](app/jobs/daily-report.job.ts) | 只读已采集的素材，生成或补全最近一期日报，不重新抓取来源 |
+| [github-trending](app/jobs/github-trending.job.ts) | 单独检查热榜，有本小时的成功记录时直接复用 |
+
+本地定时器、命令行和 Pages 构建通过 [runRadar](lib/run.mjs) 调用同一个 [RadarService](app/modules/radar/radar.service.ts)。Elpis 自动发现编译后的任务、业务模块、Agent 和 Skill。任务运行无需启动 Web 服务。浏览器读取静态结果，保留搜索、收藏和历史日报。
+
+[行业分析师](app/agents/industry-analyst.agent.ts) 只接收入选资讯的标题、来源和摘录。它可以调用 [read_history](app/skills/read-history.skill.ts)，查看前七期的标题和首条建议，减少重复。生成的一至三条建议写明适用人群、动手步骤和验收标准。[校验器](app/analysis/analyst.ts) 检查字段、长度、原文编号和数字。网页与 Markdown 共享同一份 `daily[].analysis`，链接按本期真实资讯 ID 解析。引用和结构校验无法保证模型对原文的理解完全准确。
+
+默认关闭模型调用。若已配置百炼北京地域的 `DASHSCOPE_API_KEY`，可在本机采集后用以下方式仅为一次命令启用 [千问兼容接口](https://help.aliyun.com/zh/model-studio/compatibility-of-openai-with-dashscope)。
+
+```sh
+npm run collect
+RADAR_DAILY_API_KEY="$DASHSCOPE_API_KEY" npm run daily
+```
+
+也可在需要自动解读的进程中设置 `RADAR_DAILY_API_KEY`。该配置独立于单条资讯摘要。默认使用 `qwen-plus`，会发送上述公开资料，可能产生模型费用。每期成功后复用结果，首轮回填只分析当期。模型超时、认证失败或结果无效时，先发基础日报，下轮自动补试一次。排除故障后可用 `npm run daily` 手动重试未成功的最新一期。离线构建和热榜任务不会调用模型。运行记录位于本机 `.elpis/`，不会打包到网站。
 
 ## GitHub Pages 云端模式
 
@@ -12,13 +49,13 @@ GitHub Actions 计划在每小时第 17 和 47 分钟采集资讯，去重后将
 
 ## 日报和热榜
 
-- **AI 行业日报** 在北京时间每天 08:00 后的首轮成功采集中，按前一日的北京时间自然日生成。首次从现有数据回填最近 7 天，以主题、来源多样性和推荐分选出最多 8 条，保留 30 期。日期表示资讯所属日。点击标题看原文，选择日期可回看和下载当期 Markdown。已出刊的内容保持不变。没有合适条目时不生成空白日报。规则自动选编，不调用付费接口，缺少中文解读时沿用原文。
+- **AI 行业日报** 在北京时间每天 08:00 后的首轮成功采集中，按前一日的北京时间自然日生成。首次从现有数据回填最近 7 天，以主题、来源多样性和推荐分选出最多 8 条，保留 30 期。日期表示资讯所属日。点击标题看原文，选择日期可回看和下载当期 Markdown。已出刊的选题保持不变。缺少中文解读时沿用原文，没有合适条目时跳过出刊。
 - **开源热榜** 每个自然小时首次运行读取 [GitHub Trending 日榜](https://github.com/trending?since=daily)，最多保留最近 24 小时的 24 次成功记录。上次采集失败时保留原榜并在下一轮重试，缺失的小时不补造数据。排名与今日新增星标取自 GitHub，较上次的变化为两次成功采集时的总星标差，首次出现时显示「—」。AI 筛选基于项目名和简介关键词，可能有误差。
 - 通过 `#daily/YYYY-MM-DD` 可以直达某一期，静态文件存放于 `news/YYYY-MM/ai-news-YYYY-MM-DD.md`。[Markdown 索引](https://fsiaonma.github.io/ai-radar/news/index.md)包含所有可下载的期数。最新 JSON 里的 `daily`、`trending` 和 `trendHistory` 分别对应日报、最近一次榜单和先前采集的榜单。
 
 ## 打开本机网站
 
-在 macOS 上双击「启动 AI Radar.command」。脚本会打开 [本地网站](http://127.0.0.1:4187/)。保持终端运行即可每 30 分钟更新一次，按 Control+C 停止。电脑休眠、关机或本机服务退出期间不会采集。服务只在本机监听。运行需要 Node.js 22 或更高版本，无需安装额外依赖。
+首次安装完成后，在 macOS 上双击「启动 AI Radar.command」。脚本会打开 [本地网站](http://127.0.0.1:4187/)。保持终端运行即可每 30 分钟更新一次，按 Control+C 停止。电脑休眠、关机或本机服务退出期间不会采集。服务只在本机监听。
 
 下载源码后先执行 `npm run build`，再打开 [public/index.html](public/index.html) 可以离线浏览最近一次快照。快照模式不会自行联网更新，收藏与关注按浏览器和访问地址分别保存。
 
@@ -29,6 +66,9 @@ GitHub Actions 计划在每小时第 17 和 47 分钟采集资讯，去重后将
 | `npm start` | 开启本机网站与定时采集 |
 | `PORT=4190 npm start` | 更换监听端口 |
 | `npm run collect` | 单次联网采集并刷新快照，适合独立定时任务 |
+| `npm run daily` | 从本机缓存生成或补全最新日报 |
+| `npm run trending` | 按自然小时单独更新热榜 |
+| `npm run pages:offline` | 使用本地归档生成 `site/`，优先使用 `.radar/cache.json` |
 | `npm run build` | 仅根据已有缓存重建静态快照 |
 | `npm test` | 运行不访问网络的测试 |
 

@@ -2,7 +2,9 @@
 import { cp, copyFile, mkdir, readFile, writeFile, appendFile, stat, rename, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { build, publicDir, defaultData } from '../lib/store.mjs';
+import { runRadar } from '../lib/run.mjs';
+import { validateAnalysis } from '../dist/analysis/analyst.js';
+import { publicDir, defaultData } from '../lib/store.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const assets = ['app.js', 'style.css', 'reports.js', 'reports.css', 'index.html', 'mark.svg', 'art', 'logos'];
 export async function validate(dir) {
@@ -34,6 +36,11 @@ export async function validate(dir) {
   if (!ids.size || !object.lastSuccess || !object.sources.length) throw new Error('快照为空。');
   for (const edition of object.daily) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(edition.date) || !edition.stories.length) throw new Error('日报异常');
+    if (edition.analysis) {
+      const { generatedAt, ...guide } = edition.analysis;
+      if (!Number.isFinite(Date.parse(generatedAt))) throw new Error('程序员指南时间无效');
+      validateAnalysis(guide, edition);
+    }
     const path = join(dir, 'news', edition.date.slice(0, 7), 'ai-news-' + edition.date + '.md');
     if (!(await stat(path)).size) throw new Error('缺少日报文件');
   }
@@ -60,7 +67,7 @@ async function optionalCopy(src, dst) {
 export async function makePages({
   offline = false,
   dir = join(root, '.radar'),
-  out = join(root, 'dist'),
+  out = join(root, 'site'),
   seed = defaultData,
   collector,
   trendingCollector,
@@ -85,7 +92,7 @@ export async function makePages({
   await mkdir(stage);
   // No private working state, environment, API, or server files are included.
   for (const file of assets) await cp(join(publicDir, file), join(stage, file), { recursive: true });
-  const state = await build({
+  const state = await runRadar({
     offline,
     dir,
     seedDir: seed,
@@ -116,7 +123,8 @@ export async function makePages({
         issue.stories.length +
         ' 条，已存 ' +
         state.daily.length +
-        ' 期。'
+        ' 期。' +
+        (issue.analysis ? '已附程序员指南。' : '本期为基础日报。')
       : '暂无符合日期的日报。') +
     '\n\nGitHub 热榜 · ' +
     (chart?.error

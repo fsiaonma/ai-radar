@@ -845,6 +845,12 @@ function reset() {
 }
 function jump(hash) {
   if (reader.open) reader.close();
+  // Some file: readers block History API writes. A fragment change still fires hashchange.
+  if (location.protocol === 'file:') {
+    if (location.hash !== hash) location.hash = hash;
+    else navigate();
+    return;
+  }
   history.pushState(null, '', hash);
   navigate();
 }
@@ -993,11 +999,13 @@ root.addEventListener('change', (e) => {
 search.addEventListener('input', () => {
   reset();
   if (route !== 'saved') route = 'home';
-  history.replaceState(
-    null,
-    '',
-    route === 'saved' ? '#saved' : search.value ? '#find/' + encodeURIComponent(search.value) : '#home',
-  );
+  const hash = route === 'saved' ? '#saved' : search.value ? '#find/' + encodeURIComponent(search.value) : '#home';
+  try {
+    history.replaceState(null, '', hash);
+  } catch (error) {
+    if (location.protocol !== 'file:' || error.name !== 'SecurityError') throw error;
+    // Keep search usable in offline readers that forbid changing the URL.
+  }
   screen();
   window.scrollTo(0, 0);
 });

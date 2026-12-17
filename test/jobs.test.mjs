@@ -1,0 +1,119 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { runRadar } from '../lib/run.mjs';
+import config from '../config/config.default.js';
+
+const morning = Date.parse('2026-12-17T08:00:00+08:00');
+const load = async (dir) => JSON.parse(await readFile(join(dir, 'cache.json'), 'utf8'));
+const collector = async () => ({
+  items: ['2026-12-16', '2026-12-16', '2026-12-15'].map((date, i) => ({
+    sourceId: 'deepseek',
+    title: ['编程工具支持自动化审查', '新版发布测试报告', '上期模型发布'][i],
+    summary: '这里有一篇公开的版本说明。',
+    url: 'https://example.com/posts/' + i,
+    publishedAt: date,
+  })),
+  status: [{ id: 'deepseek', ok: true, count: 3 }],
+});
+
+async function fixture(t, chat) {
+  const dir = await mkdtemp(join(tmpdir(), 'ai-radar-jobs-'));
+  const llm = config.ai.llm;
+  const previous = config.ai.store;
+  config.ai.store = { trace: join(dir, 'trace'), memory: { path: join(dir, 'memory') } };
+  config.ai.llm = {
+    default: 'daily',
+    models: {
+      daily: {
+        apiKey: 'fixture',
+        use: class {
+          chat = chat;
+        },
+      },
+    },
+  };
+  t.after(async () => {
+    config.ai.llm = llm;
+    config.ai.store = previous;
+    await rm(dir, { recursive: true, force: true, maxRetries: 3 });
+  });
+  await writeFile(join(dir, 'curated.json'), '[]');
+  return { dir, out: dir, seedDir: dir, now: morning, collector, env: {} };
+}
+
+test('an Elpis Job calls the history Skill, publishes a cited guide once and reuses it offline', async (t) => {
+  const requests = [];
+  const options = await fixture(t, async (messages) => {
+    requests.push(messages.at(-1));
+    if (messages.at(-1).role === 'user') {
+      return {
+        role: 'assistant',
+        content: '',
+        tool_calls: [
+          {
+            id: 'history',
+            type: 'function',
+            function: { name: 'read_history', arguments: '{}' },
+          },
+        ],
+      };
+    }
+    return {
+      role: 'assistant',
+      content: JSON.stringify({
+        summary: '测试结果可用来复核自动化审查。',
+        refs: ['S2', 'S1'],
+        actions: [
+          {
+            audience: '维护测试的程序员',
+            action: '提交一个失败用例。',
+            verify: '查看失败记录。',
+            refs: ['S1'],
+          },
+        ],
+      }),
+    };
+  });
+  const first = await runRadar(options);
+  const issue = first.daily[0];
+  assert.equal(issue.date, '2026-12-16');
+  assert.equal(first.daily[1].analysis, undefined);
+  assert.deepEqual(
+    requests.map((req) => req.role),
+    ['user', 'tool'],
+  );
+  assert.match(requests[1].content, /上期模型发布/);
+  assert.deepEqual(issue.analysis.refs, issue.stories.map((s) => s.id).reverse());
+  assert.deepEqual(issue.analysis.actions[0].refs, [issue.stories[0].id]);
+  const md = await readFile(join(options.dir, 'news/2026-12/ai-news-2026-12-16.md'), 'utf8');
+  assert.ok(md.includes(issue.analysis.summary));
+  assert.match(md, /原文 02/);
+  const next = await runRadar({ ...options, now: morning + 1800000 });
+  assert.deepEqual(next.daily, first.daily);
+  const skipped = { ...options, collector: () => assert.fail('unrequested feed collection') };
+  await runRadar(skipped, 'daily-report');
+  await runRadar(skipped, 'github-trending');
+  assert.deepEqual((await runRadar({ ...skipped, offline: true })).daily, first.daily);
+  assert.equal(requests.length, 2);
+});
+
+test('invalid model output leaves the base edition intact and retries once across independent jobs', async (t) => {
+  let calls = 0;
+  const options = await fixture(t, async () => {
+    calls++;
+    return { role: 'assistant', content: 'sensitive provider output' };
+  });
+  for (let i = 0; i < 3; i++) {
+    const state = await runRadar({ ...options, now: morning + i * 1800000 });
+    assert.equal(state.daily[0].stories.length, 2);
+    assert.equal(state.daily[0].analysis, undefined);
+    assert.equal(state.guideFailures, undefined);
+    const raw = await readFile(join(options.dir, 'snapshot.js'), 'utf8');
+    assert.doesNotMatch(raw, /sensitive provider output|guideFailures/);
+  }
+  assert.equal(calls, 2);
+  assert.deepEqual((await load(options.dir)).guideFailures, { date: '2026-12-16', count: 2 });
+});
