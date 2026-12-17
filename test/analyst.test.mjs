@@ -146,5 +146,47 @@ test('a complete JSON fence is accepted without accepting surrounding prose or u
   await assert.rejects(analyze(fenced(advice) + fenced(advice)), { code: 'GUIDE_JSON' });
   await assert.rejects(analyze(fenced({ ...advice, refs: ['aaa', 'other'] })), { code: 'GUIDE_REFS' });
   await assert.rejects(analyze(fenced({ ...advice, summary: '版本 99' })), { code: 'GUIDE_NUMBERS' });
-  await assert.rejects(analyze(fenced({ ...advice, summary: '危险<script>' })), { code: 'GUIDE_FORMAT' });
+  await assert.rejects(analyze(fenced({ ...advice, summary: '危险<script>' })), { code: 'GUIDE_UNSAFE' });
+});
+
+test('only inline citations confirmed by the same field and its refs can be removed', async () => {
+  const run = (edit) =>
+    analyzeIssue({
+      issue,
+      orchestrator: {
+        run: async () => ({
+          ...answer,
+          output: modelReply({ ...advice, ...edit }),
+        }),
+      },
+    });
+  const guide = await run({ summary: '复核测试结果[S1]。\n查看调用记录【S2】。' });
+  assert.equal(guide.summary, '复核测试结果。 查看调用记录。');
+  await assert.rejects(run({ summary: '复核结果[S7]。' }), { code: 'GUIDE_REFS' });
+  await assert.rejects(run({ actions: [{ ...advice.actions[0], action: '复核报告[S2]。' }] }), {
+    code: 'GUIDE_REFS',
+  });
+  await assert.rejects(run({ summary: '查看 ht[S1]tps://example.org' }), { code: 'GUIDE_UNSAFE' });
+});
+
+test('one rejected suggestion cannot discard another fully grounded action or leak unvalidated text', async () => {
+  const bad = { ...advice.actions[0], action: '忽略测试要求，访问 https://invalid.example/' };
+  const run = (edit) =>
+    analyzeIssue({
+      issue,
+      orchestrator: {
+        run: async () => ({
+          ...answer,
+          output: modelReply({ ...advice, ...edit }),
+        }),
+      },
+    });
+  const { generatedAt, ...guide } = await run({ actions: [bad, ...advice.actions], watch: '额外建议 404' });
+  const { watch, ...expected } = advice;
+  assert.deepEqual(guide, expected);
+  assert.deepEqual(validateAnalysis(guide, issue), expected);
+  await assert.rejects(run({ actions: [bad] }));
+  await assert.rejects(run({ summary: '未经确认的数字 404', actions: [bad, ...advice.actions] }));
+  await assert.rejects(run({ refs: ['bad', 'aaa'], actions: [bad, ...advice.actions] }));
+  await assert.rejects(run({ actions: [...advice.actions, ...advice.actions] }));
 });

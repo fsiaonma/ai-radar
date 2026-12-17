@@ -27,6 +27,7 @@ git push -u origin main
 要生成程序员指南，在 AI Radar 仓库的 **Settings → Secrets and variables → Actions** 新建仓库密钥 `DASHSCOPE_API_KEY`。使用可访问 [北京地域千问接口](https://help.aliyun.com/zh/model-studio/base-url) 的密钥。只有采集步骤将它映射为 `RADAR_DAILY_API_KEY`。没有密钥也能采集并发布基础日报。
 
 - 每期成功一次后复用。失败次数随 `cache.json` 保存，定时任务最多尝试两次。单次分析最多两轮模型规划，包括可选的历史查询，分析超时为 90 秒。
+- 解读中若只有部分建议或可选的观望说明不合格，系统保留能独立通过校验的建议，并重新校验整期解读。总结、引用或所有建议都不合格时，仅发布基础日报。Actions 的警告会标明错误类型或接口状态码，不包含模型原始回复。
 - `dist/` 存放编译后的 Job、模块、Agent 与 Skill。上传目录为 `ai-radar/site/`，仅含允许公开的资源和数据。模型配置、Trace、运行日志和本机缓存均不在其中。
 - `npm run collect` 和 `npm run daily` 共享 `data/cache.json`。Pages 命令独立使用 `.radar/cache.json`。两处缓存分别计算是否已解读，线上与本机不会自动相互覆盖。
 

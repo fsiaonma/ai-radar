@@ -17,12 +17,19 @@ function fields(value: unknown, allowed: string[]): asserts value is Record<stri
   check(Object.keys(value).every((key) => allowed.includes(key)));
 }
 
-function text(value: unknown, limit: number): string {
-  check(typeof value === 'string' && /\p{Script=Han}/u.test(value));
-  check(!/[<>\p{Cc}\p{Cf}]|https?:|javascript:|data:|mailto:|file:|www\.|\/\/|\]\s*\(|```/iu.test(value));
-  const clean = value.trim().replace(/\s+/gu, ' ');
+function text(value: unknown, limit: number, refs: string[] = []): string {
+  check(typeof value === 'string' && /\p{Script=Han}/u.test(value), 'GUIDE_LANGUAGE');
+  // Remove redundant inline citations only when the structured refs confirm the same ID.
+  const clean = value
+    .replace(/\[(S\d+)\]|【(S\d+)】/g, (label, square, wide) => (refs.includes(square ?? wide) ? '' : label))
+    .replace(/[ \t\r\n]+/g, ' ')
+    .trim();
+  check(
+    !/[<>\p{Cc}\p{Cf}]|https?:|javascript:|data:|mailto:|file:|www\.|\/\/|\]\s*\(|```/iu.test(clean),
+    'GUIDE_UNSAFE',
+  );
   check([...clean].length <= limit, 'GUIDE_LENGTH');
-  check(!/\bS[0-9]+\b/u.test(clean));
+  check(!/\bS[0-9]+\b/u.test(clean), 'GUIDE_REFS');
   return clean;
 }
 
@@ -48,20 +55,22 @@ function evidence(issue: Issue) {
   return stories;
 }
 
+function parseReply(raw: string): unknown {
+  check(raw.length <= 6000);
+  // Only unwrap a single complete Markdown block. Never extract JSON from surrounding prose.
+  const input = raw.trim();
+  const fenced = /^```(?:json)?[ \t]*\r?\n([\s\S]*?)\r?\n```$/i.exec(input);
+  try {
+    return JSON.parse(fenced?.[1] ?? input);
+  } catch {
+    // SyntaxError may include untrusted output. Avoid copying it to logs.
+    throw Object.assign(new Error('日报解读不是有效的 JSON'), { code: 'GUIDE_JSON' });
+  }
+}
+
 export function validateAnalysis(raw: unknown, issue: Issue) {
   const stories = evidence(issue);
-  if (typeof raw === 'string') {
-    check(raw.length <= 6000);
-    // Only unwrap a single complete Markdown block. Never extract JSON from surrounding prose.
-    const input = raw.trim();
-    const fenced = /^```(?:json)?[ \t]*\r?\n([\s\S]*?)\r?\n```$/i.exec(input);
-    try {
-      raw = JSON.parse(fenced?.[1] ?? input);
-    } catch {
-      // SyntaxError may include untrusted output. Avoid copying it to logs.
-      throw Object.assign(new Error('日报解读不是有效的 JSON'), { code: 'GUIDE_JSON' });
-    }
-  }
+  if (typeof raw === 'string') raw = parseReply(raw);
   function references(ids: unknown, min = 1): string[] {
     check(Array.isArray(ids) && ids.length >= min && ids.length <= stories.length, 'GUIDE_REFS');
     check(
@@ -82,17 +91,18 @@ export function validateAnalysis(raw: unknown, issue: Issue) {
     );
   }
   fields(raw, ['summary', 'refs', 'actions', 'watch']);
-  const summary = text(raw.summary, 180);
   const refs = references(raw.refs, Math.min(2, stories.length));
+  const summary = text(raw.summary, 180, refs);
   checkNumbers(summary, refs);
   check(Array.isArray(raw.actions) && raw.actions.length >= 1 && raw.actions.length <= 3);
   const actions = raw.actions.map((item) => {
     fields(item, ['audience', 'action', 'verify', 'refs']);
+    const sources = references(item.refs);
     const action = {
       audience: text(item.audience, 48),
-      action: text(item.action, 160),
-      verify: text(item.verify, 120),
-      refs: references(item.refs),
+      action: text(item.action, 160, sources),
+      verify: text(item.verify, 120, sources),
+      refs: sources,
     };
     checkNumbers([action.audience, action.action, action.verify].join(' '), action.refs);
     return action;
@@ -108,6 +118,30 @@ export function validateAnalysis(raw: unknown, issue: Issue) {
       stories.map((s) => s.id),
     );
   return { summary, refs, actions, ...(watch ? { watch } : {}) };
+}
+
+// The model may supply an invalid optional note or one bad suggestion. Only publish
+// independently validated actions with the original, fully validated summary and refs.
+function validatedReply(output: string, issue: Issue) {
+  const candidate = parseReply(output);
+  try {
+    return validateAnalysis(candidate, issue);
+  } catch (error) {
+    fields(candidate, ['summary', 'refs', 'actions', 'watch']);
+    if (!Array.isArray(candidate.actions) || candidate.actions.length > 3) throw error;
+    const { summary, refs } = candidate;
+    const actions = [];
+    for (const item of candidate.actions) {
+      try {
+        const one = validateAnalysis({ summary, refs, actions: [item] }, issue);
+        actions.push(one.actions[0]);
+      } catch {
+        // Do not attempt to repair claims, infer citations, or log the rejected text.
+      }
+    }
+    if (!actions.length) throw error;
+    return validateAnalysis({ summary, refs, actions }, issue);
+  }
 }
 
 type Request = {
@@ -144,7 +178,7 @@ export async function analyzeIssue({ issue, history = [], orchestrator, signal }
     result.steps.some((step) => step.type === 'final' && step.node !== 'observe'),
     'GUIDE_UNFINISHED',
   );
-  const guide = validateAnalysis(result.output, { date: issue.date, stories: numbered });
+  const guide = validatedReply(result.output, { date: issue.date, stories: numbered });
   const byId = new Map(numbered.map((story, i) => [story.id, stories[i].id]));
   const restore = (refs: string[]) => refs.map((id) => byId.get(id)!);
   return {
