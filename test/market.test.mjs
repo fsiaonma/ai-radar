@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { collectMarket, parseMarket, validMarket } from '../lib/market.mjs';
+import { collectMarket, employmentReading, parseMarket, validMarket } from '../lib/market.mjs';
 
 const header = 'date,jobcountry,indeed_job_postings_index,variable,display_name';
 const rows = Array.from({ length: 33 }, (_, i) => {
@@ -30,4 +30,18 @@ test('market gaps, duplicates, schema changes and errors never become false zero
     csv(...rows).replace('US,80.1', 'US,NA'),
   ]) assert.equal(parseMarket(content, date), null);
   assert.equal(await collectMarket({date, fetchImpl: async () => new Response(null, {status: 503})}), null);
+});
+
+test('reading uses dated index point changes, successful boards only, and handles ties and empty samples', async () => {
+  const market = parseMarket(csv(...rows), date);
+  market.values[0] = market.values.at(-1);
+  market.values[23] = 83.59;
+  const hiring = {
+    sources: [{ok:true},{ok:false}], roles: [{name:'前端',month:3},{name:'后端',month:3}], month:6,
+  };
+  const note = employmentReading({ hiring, market });
+  assert.match(note, /截至 2026-12-01.*低 0.59 点，与 30 天前持平/);
+  assert.match(note, /1 家海外公司.*6 条.*前端、后端各 3 条，并列最多/);
+  assert.match(employmentReading({ hiring: { ...hiring, roles: [], month: 0 } }), /无法据此判断招聘需求/);
+  assert.equal(employmentReading({}), '');
 });

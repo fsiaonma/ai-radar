@@ -193,10 +193,11 @@ const reports = (() => {
     return `<section class="dev-guide employment" id="career" aria-labelledby="employment-title">
       <div class="guide-heading">
         <h2 id="employment-title">${icon('trending', 21)}程序员就业趋势</h2>
-        <span>${career ? 'AI 解读 · ' + stamp(issue.analysis.generatedAt) : '本期数据报告'}</span>
+        <span>${career ? 'AI 解读 · ' + stamp(issue.analysis.generatedAt) + (validTime(issue.reviewedAt) ? ' · 已校订' : '') : '本期数据报告'}</span>
       </div>
+      ${issue.employmentReading ? `<p class="career-summary"><strong>招聘数据速读</strong>${esc(issue.employmentReading)}</p>` : ''}
       ${career
-        ? `<p class="career-summary">${esc(career.outlook)} ${links(career.refs)}</p>`
+        ? `<p class="career-summary"><strong>工作与求职</strong>${esc(career.outlook)} ${links(career.refs)}</p>`
         : '<p class="guide-note">本期暂未生成 AI 岗位分析，以下为公开招聘数据。</p>'}
       ${market || '<p class="employment-note">本期暂无完整的美国软件开发职位指数。</p>'}
       ${hiring || '<p class="employment-note">本期未取得有效的企业招聘样本。</p>'}
