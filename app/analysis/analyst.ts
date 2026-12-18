@@ -7,6 +7,7 @@ type Issue = {
   stories: readonly Story[];
   analysis?: { actions: readonly { action: string }[] };
   careerRequested?: boolean;
+  retryGuide?: boolean;
   hiring?: { examples: readonly { role: string; title: string }[] } | null;
   market?: { dates: readonly string[]; values: readonly number[] } | null;
 };
@@ -98,6 +99,10 @@ function marketContext({ market, date }: Issue) {
 }
 
 export function validateAnalysis(raw: unknown, issue: Issue) {
+  return readAnalysis(raw, issue, false);
+}
+
+function readAnalysis(raw: unknown, issue: Issue, filterCareer: boolean) {
   const stories = evidence(issue);
   if (typeof raw === 'string') raw = parseReply(raw);
   function references(ids: unknown, min = 1): string[] {
@@ -119,12 +124,32 @@ export function validateAnalysis(raw: unknown, issue: Issue) {
       'GUIDE_NUMBERS',
     );
   }
+  // One unsupported sentence in a long career report need not discard the other
+  // independent advice. Drop whole sentences only, never rewrite a number or a
+  // citation. Missing fields still fail. Published reports always use strict mode.
+  function paragraph(value: unknown, limit: number, ids: string[]) {
+    const clean = text(value, limit, ids);
+    if (!filterCareer) return clean;
+    const sentences = clean.split(/(?<=[。！？])/u);
+    const accepted = sentences.filter((sentence) => {
+      try {
+        checkNumbers(sentence, ids);
+        return true;
+      } catch {
+        return false;
+      }
+    });
+    if (sentences.length === accepted.length) return clean;
+    const remainder = accepted.join('').trim();
+    check(remainder.length >= 18 && /[。！？]$/u.test(remainder), 'GUIDE_NUMBERS');
+    return text(remainder, limit, ids);
+  }
   function careerReport(value: unknown) {
     fields(value, ['outlook', 'skills', 'plan', 'refs', 'roles']);
     const ids = references(value.refs, Math.min(2, stories.length));
-    const outlook = text(value.outlook, 420, ids);
-    const skills = text(value.skills, 280, ids);
-    const plan = text(value.plan, 280, ids);
+    const outlook = paragraph(value.outlook, 420, ids);
+    const skills = paragraph(value.skills, 280, ids);
+    const plan = paragraph(value.plan, 280, ids);
     checkNumbers([outlook, skills, plan].join(' '), ids);
     check(Array.isArray(value.roles) && value.roles.length === careerRoles.length);
     const roles = value.roles.map((row) => {
@@ -132,8 +157,8 @@ export function validateAnalysis(raw: unknown, issue: Issue) {
       const name = careerRoles.find((role) => role === row.name || (role === 'AI 应用' && row.name === 'AI应用'));
       check(name);
       const refs = references(row.refs);
-      const impact = text(row.impact, 180, refs);
-      const project = text(row.project, 180, refs);
+      const impact = paragraph(row.impact, 180, refs);
+      const project = paragraph(row.project, 180, refs);
       checkNumbers([impact, project].join(' '), refs);
       return { name, impact, project, refs };
     });
@@ -187,14 +212,15 @@ function validatedReply(output: string, issue: Issue) {
     const actions = [];
     for (const item of candidate.actions) {
       try {
-        const one = validateAnalysis({ summary, refs, career, actions: [item] }, issue);
+        const one = readAnalysis({ summary, refs, career, actions: [item] }, issue, true);
         actions.push(one.actions[0]);
       } catch {
         // Do not attempt to repair claims, infer citations, or log the rejected text.
       }
     }
     if (!actions.length) throw error;
-    return validateAnalysis({ summary, refs, career, actions }, issue);
+    const filtered = readAnalysis({ summary, refs, career, actions }, issue, true);
+    return validateAnalysis(filtered, issue);
   }
 }
 
@@ -231,6 +257,9 @@ export async function analyzeIssue({ issue, history = [], orchestrator, signal }
       stories: numbered,
       historyAvailable: radarHistory.length > 0,
       careerRequested,
+      ...(issue.retryGuide ? {
+        revision: '上次解读未通过检查。先核对每一个引用，再写完整的六个岗位。使用纯文字描述，除 refs 编号外不要出现任何阿拉伯数字、具体日期、指标、版本、时长或数值。不要输出开场白。',
+      } : {}),
       ...(examples.length ? { hiringExamples: examples } : {}),
       ...(market ? { marketContext: market } : {}),
     },

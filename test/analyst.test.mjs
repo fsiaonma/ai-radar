@@ -287,3 +287,21 @@ test('career sections require complete, safe text and specific current-story cit
   ]) assert.throws(() => read(edit));
   assert.deepEqual(read({ roles: roles.toReversed() }).career, career);
 });
+
+test('retry keeps only whole supported career sentences and strictly checks the complete result again', async () => {
+  const run = (edit) => analyzeIssue({
+    issue: { ...careerIssue, retryGuide: true },
+    orchestrator: { async run(name, input) {
+      assert.ok(input.revision.includes('引用'));
+      return { ...answer, output: modelReply({ ...advice, career: { ...career, ...edit } }) };
+    } },
+  });
+  const dubious = '没有来源的统计数字为 38.5%。';
+  const { generatedAt, ...guide } = await run({ outlook: career.outlook + dubious });
+  assert.deepEqual(guide.career, career);
+  assert.deepEqual(validateAnalysis(guide, careerIssue), guide);
+  assert.throws(() => validateAnalysis({ ...guide, career: { ...career, outlook: career.outlook + dubious } }, careerIssue));
+  await assert.rejects(run({ outlook: dubious }));
+  await assert.rejects(run({ skills: '要注意。' + dubious }));
+  await assert.rejects(run({ outlook: career.outlook + '见 https://bad.example/ 联系 123。' }));
+});
