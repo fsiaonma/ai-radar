@@ -104,8 +104,122 @@ const reports = (() => {
   function blank(title, hint, link, label) {
     return `<section class="panel empty"><h1>${title}</h1><p>${hint}</p><a class="original" href="${link}">${label} ${icon('arrow', 16)}</a></section>`;
   }
-  function developerGuide({ analysis, stories }) {
-    if (!analysis?.summary || !validTime(analysis.generatedAt) || !Array.isArray(analysis.actions)) return '';
+  // The mirror can also be read straight from snapshot.js, without a network request.
+  const roleLabels = ['前端', '后端', '客户端', '测试', '架构', 'AI 应用'];
+  const boardURL = (v) => typeof v === 'string' && /^https:\/\/jobs\.ashbyhq\.com\/[\w-]+(?:\/[\w-]+)?\/?$/.test(v);
+  function marketFigure(market, day) {
+    const { dates, values } = market ?? {};
+    if (!Array.isArray(dates) || !Array.isArray(values) || dates.length !== 31 || values.length !== 31 ||
+        !dates.every((d, i) => /^\d{4}-\d\d-\d\d$/.test(d) && validTime(d) && d <= day &&
+          (!i || Date.parse(d) - Date.parse(dates[i - 1]) === 86400000)) ||
+        !values.every((v) => Number.isFinite(v) && v >= 0 && v < 100000)) return '';
+    const current = values.at(-1);
+    const difference = (n) => {
+      const delta = current - values.at(-1 - n);
+      return (delta > 0 ? '+' : '') + delta.toFixed(2);
+    };
+    const low = Math.floor(Math.min(...values));
+    const high = Math.max(low + 1, Math.ceil(Math.max(...values)));
+    const y = (v) => (89 - ((v - low) * 80) / (high - low)).toFixed(2);
+    const points = values.map((v, i) => `${i * 10 + 6},${y(v)}`).join(' ');
+    const ends = `${shortDate(dates[0])} 至 ${shortDate(dates[30])}`;
+    return `<section class="employment-index">
+      <div class="employment-title"><h3>美国软件开发在招职位指数</h3><span>截至 ${dates[30]}</span></div>
+      <div class="index-data">
+        <div><strong>${current.toFixed(2)}</strong>
+          <p>较 7 天前 <b>${difference(7)} 点</b></p><p>较 30 天前 <b>${difference(30)} 点</b></p>
+        </div>
+        <div class="market-curve">
+          <div class="market-scale"><span>${high}</span><span>${low}</span></div>
+          <svg viewBox="0 0 312 98" role="img" aria-label="${ends}，指数从 ${values[0].toFixed(2)} 变为 ${current.toFixed(2)}">
+            <defs><linearGradient id="index-fill" x1="0" x2="0" y1="0" y2="1">
+              <stop stop-color="currentColor" stop-opacity=".19"/><stop offset="1" stop-color="currentColor" stop-opacity=".015"/>
+            </linearGradient></defs>
+            <path d="M6 9H306 M6 49H306 M6 89H306" class="curve-grid"/>
+            <polygon points="6,89 ${points} 306,89" fill="url(#index-fill)"/>
+            <polyline points="${points}" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/>
+            <circle cx="306" cy="${y(current)}" r="3.6" fill="currentColor"/>
+            ${values.map((v, i) => `<circle cx="${i * 10 + 6}" cy="${y(v)}" r="5" class="market-point"><title>${dates[i]} · ${v.toFixed(2)}</title></circle>`).join('')}
+          </svg>
+          <div class="market-axis">${[0, 15, 30].map((i) => `<span>${shortDate(dates[i])}</span>`).join('')}</div>
+        </div>
+      </div>
+      <p class="employment-note">季调后 7 日移动平均，2020-02-01 为 100。数据按周更新。节选自
+        <a href="https://github.com/hiring-lab/job_postings_tracker/blob/master/US/job_postings_by_sector_US.csv" ${external}>Indeed Hiring Lab</a>（<a href="https://creativecommons.org/licenses/by/4.0/" ${external}>CC BY 4.0</a>），由 AI Radar 计算点差。</p>
+    </section>`;
+  }
+
+  function hiringFigure(hiring, day) {
+    if (!hiring || !validTime(hiring.asOf)) return '';
+    const { roles, sources, examples, week, previous, month } = hiring;
+    if (!Array.isArray(roles) || roles.length !== roleLabels.length ||
+        !roles.every((r, i) => r?.name === roleLabels[i]) ||
+        !['week', 'previous', 'month'].every((key) =>
+          roles.every((r) => Number.isSafeInteger(r[key]) && r[key] >= 0) &&
+          roles.reduce((total, r) => total + r[key], 0) === hiring[key]) ||
+        !Array.isArray(sources) || !sources.length || !sources.every((s) => s?.name && boardURL(s.url)) ||
+        !Array.isArray(examples)) return '';
+    const active = sources.filter((s) => s.ok);
+    if (!active.length) return '';
+    const skipped = sources.filter((s) => !s.ok);
+    const peak = Math.max(...roles.map((r) => r.month), 1);
+    const matching = examples.filter((e) => e?.title && validTime(e.date) && boardURL(e.url) &&
+      active.some((s) => e.company === s.name && e.url.startsWith(s.url + '/')));
+    const bars = roles.map((r) =>
+      `<tr><th scope="row">${r.name}</th><td>${r.week}</td><td>${r.previous}</td>
+       <td><div class="month-cell"><span aria-hidden="true"><i style="width:${(100 * r.month / peak).toFixed(2)}%"></i></span>${r.month}</div></td></tr>`).join('');
+    return `<section class="employment-sample">
+      <div class="employment-title"><h3>海外科技公司在招公告</h3><span>截至 ${esc(day)} · ${active.length} 家公司</span></div>
+      <table class="role-counts">
+        <thead><tr><th scope="col">岗位方向</th><th scope="col">近 7 天</th><th scope="col">此前 7 天</th><th scope="col">近 30 天</th></tr></thead>
+        <tbody>${bars}</tbody>
+        <tfoot><tr><th scope="row">合计</th><td>${week}</td><td>${previous}</td><td>${month}</td></tr></tfoot>
+      </table>
+      <p class="employment-note">仅统计采集时仍在招且能按标题归类的公告。按最近发布日期分组，含重发，近 30 天包含近 7 天。0 表示样本中未匹配到公告。以上数据无法代表中国市场或新增就业人数。</p>
+      <details class="job-sources">
+        <summary>查看招聘来源${matching.length ? '和职位示例' : ''} ${icon('down', 15)}</summary>
+        <p class="employment-note">采集于 ${stamp(hiring.asOf)}（北京时间）</p>
+        <div class="board-links">${active.map((s) => `<a href="${esc(s.url)}" ${external}>${esc(s.name)} ${icon('external', 12)}</a>`).join('')}</div>
+        ${skipped.length ? `<p class="employment-note">数据暂缺，未计入本期的公司有 ${skipped.map((s) => esc(s.name)).join('、')}。</p>` : ''}
+        ${matching.map((e) => `<a class="job-example" href="${esc(e.url)}" ${external}><span>${esc(shortDate(e.date))} · ${esc(e.role)} · ${esc(e.company)}</span><b>${esc(e.title)} ${icon('external', 13)}</b></a>`).join('')}
+      </details>
+    </section>`;
+  }
+
+  function employmentReport(issue, career, links) {
+    const market = marketFigure(issue.market, issue.date);
+    const hiring = hiringFigure(issue.hiring, issue.date);
+    if (!career && !market && !hiring) return '';
+    return `<section class="dev-guide employment" id="career" aria-labelledby="employment-title">
+      <div class="guide-heading">
+        <h2 id="employment-title">${icon('trending', 21)}程序员就业趋势</h2>
+        <span>${career ? 'AI 解读 · ' + stamp(issue.analysis.generatedAt) : '本期数据报告'}</span>
+      </div>
+      ${career
+        ? `<p class="career-summary">${esc(career.outlook)} ${links(career.refs)}</p>`
+        : '<p class="guide-note">本期暂未生成 AI 岗位分析，以下为公开招聘数据。</p>'}
+      ${market || '<p class="employment-note">本期暂无完整的美国软件开发职位指数。</p>'}
+      ${hiring || '<p class="employment-note">本期未取得有效的企业招聘样本。</p>'}
+      ${career ? `<div class="career-advice">
+        <h3>技能取舍</h3><p>${esc(career.skills)} ${links(career.refs)}</p>
+        <h3>本周求职行动</h3><p>${esc(career.plan)} ${links(career.refs)}</p>
+      </div>
+      <div class="career-roles" id="roles">
+        <div class="employment-title"><h3>六类岗位的影响与实践</h3><span>点击岗位展开建议</span></div>
+        ${career.roles.map((r, i) => `<details class="role-reading"${i ? '' : ' open'}>
+          <summary>${esc(r.name)}${icon('down', 17)}</summary>
+          <p><strong>工作变化</strong>${esc(r.impact)} ${links(r.refs)}</p>
+          <p><strong>作品建议</strong>${esc(r.project)}</p>
+        </details>`).join('')}
+        <p class="employment-note">岗位解读基于本期报道，供学习和求职参考。具体要求请核对目标职位说明。</p>
+      </div>` : ''}
+    </section>`;
+  }
+
+  function developerGuide(issue) {
+    const { analysis, stories } = issue;
+    if (!analysis?.summary || !validTime(analysis.generatedAt) || !Array.isArray(analysis.actions))
+      return employmentReport(issue);
     // Resolve citations exclusively against this edition, never against model-provided URLs.
     const sources = new Map(stories.map((story, i) => [story.id, { story, number: rankText(i + 1) }]));
     const cited = (refs) => Array.isArray(refs) && refs.length && refs.every((id) => sources.has(id));
@@ -118,7 +232,7 @@ const reports = (() => {
       actions.length > 3 ||
       !actions.every((item) => item?.audience && item.action && item.verify && cited(item.refs))
     )
-      return '';
+      return employmentReport(issue);
     const links = (ids) =>
       ids
         .map((id) => {
@@ -127,7 +241,12 @@ const reports = (() => {
           return `<a class="guide-ref" href="${esc(story.url)}" ${external} title="${title}" aria-label="原文 ${number} ${title}">原文 ${number}${icon('external', 13)}</a>`;
         })
         .join(' ');
-    return `<section class="dev-guide" aria-labelledby="guide-title">
+    const report = analysis.career;
+    const career = report?.outlook && report.skills && report.plan && cited(report.refs) &&
+      Array.isArray(report.roles) && report.roles.length === roleLabels.length &&
+      report.roles.every((r, i) => r?.name === roleLabels[i] && r.impact && r.project && cited(r.refs))
+      ? report : null;
+    return employmentReport(issue, career, links) + `<section class="dev-guide" id="guide" aria-labelledby="guide-title">
       <div class="guide-heading"><h2 id="guide-title">${icon('sparkle', 20)}程序员指南</h2>
         <span>AI 解读 · ${stamp(analysis.generatedAt)}</span>
       </div>
@@ -155,6 +274,10 @@ const reports = (() => {
         ? blank('这期日报未收录', '这里可以回看最近 30 期日报。', '#daily', '阅读最新一期')
         : blank('AI 行业日报', '暂时没有完整的日报，先浏览最新资讯。', '#home', '查看资讯');
     const { date: day, stories } = issue;
+    const report = developerGuide(issue);
+    const sections = [
+      ['career', '就业趋势'], ['roles', '分岗建议'], ['guide', '程序员指南'], ['stories', '精选资讯'],
+    ].filter(([id]) => id === 'stories' || report.includes('id="' + id + '"'));
     const weekdays = '日一二三四五六'[new Date(day).getUTCDay()];
     const file = 'news/' + day.slice(0, 7) + '/ai-news-' + day + '.md';
     const fullList = editions.map((e, index) => [
@@ -175,9 +298,11 @@ const reports = (() => {
             <div class="print-date"><time datetime="${day}">${fullDate(day)}</time>星期${weekdays}</div>
             <div class="edition-count">从 ${issue.sourceCount} 个来源的 ${number(issue.total)} 条资讯中精选 ${stories.length} 条</div>
             <p>${esc(issue.overview)}</p>
+            ${sections.length > 1 ? `<div class="edition-jumps">${sections.map(([id, label]) =>
+              `<a href="#daily/${day}/${id}">${label}${icon('down', 14)}</a>`).join('')}</div>` : ''}
           </div>
-          ${developerGuide(issue)}
-          <div class="edition-stories">
+          ${report}
+          <div class="edition-stories" id="stories">
             ${stories
               .map(
                 (i, index) => `<section class="brief-item">

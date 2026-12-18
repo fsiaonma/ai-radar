@@ -15,17 +15,17 @@ npm start
 
 [Elpis 2.1.5](https://www.npmjs.com/package/@fsiaonma/elpis/v/2.1.5) 已包含编译好的 Job 入口。首次安装只需 AI Radar 这一个仓库。本地和 GitHub Actions 都按 `package-lock.json` 安装相同版本，详见 [部署说明](DEPLOY.md)。
 
-## Elpis Job 和程序员指南
+## Elpis Job 与行业日报
 
 | 任务 | 实际作用 |
 |---|---|
-| [collect-news](app/jobs/collect-news.job.ts) | 聚合资讯，检查当小时热榜，生成到期日报和程序员指南 |
+| [collect-news](app/jobs/collect-news.job.ts) | 聚合资讯，检查当小时热榜，生成到期日报、就业趋势和程序员指南 |
 | [daily-report](app/jobs/daily-report.job.ts) | 只读已采集的素材，生成或补全最近一期日报，不重新抓取来源 |
 | [github-trending](app/jobs/github-trending.job.ts) | 单独检查热榜，有本小时的成功记录时直接复用 |
 
 本地定时器、命令行和 Pages 构建通过 [runRadar](lib/run.mjs) 调用同一个 [RadarService](app/modules/radar/radar.service.ts)。Elpis 自动发现编译后的任务、业务模块、Agent 和 Skill。任务运行无需启动 Web 服务。浏览器读取静态结果，保留搜索、收藏和历史日报。
 
-[行业分析师](app/agents/industry-analyst.agent.ts) 只接收入选资讯的标题、来源和摘录。它可以调用 [read_history](app/skills/read-history.skill.ts)，查看前七期的标题和首条建议，减少重复。生成的一至三条建议写明适用人群、动手步骤和验收标准。[校验器](app/analysis/analyst.ts) 检查字段、长度、原文编号和数字。网页与 Markdown 共享同一份 `daily[].analysis`，链接按本期真实资讯 ID 解析。引用和结构校验无法保证模型对原文的理解完全准确。
+[行业分析师](app/agents/industry-analyst.agent.ts) 接收入选资讯的标题、来源和摘录、少量公开职位的分类和标题，以及美国招聘指数的观测日期与变化方向。它可以调用 [read_history](app/skills/read-history.skill.ts)，查看前七期的标题和首条建议，减少重复。生成的一至三条建议写明适用人群、动手步骤和验收标准。[校验器](app/analysis/analyst.ts) 检查字段、长度、原文编号和数字。网页与 Markdown 共享同一份 `daily[].analysis`，链接按本期真实资讯 ID 解析。引用和结构校验无法保证模型对原文的理解完全准确。
 
 默认关闭模型调用。若已配置百炼北京地域的 `DASHSCOPE_API_KEY`，可在本机采集后用以下方式仅为一次命令启用 [千问兼容接口](https://help.aliyun.com/zh/model-studio/compatibility-of-openai-with-dashscope)。
 
@@ -41,6 +41,14 @@ RADAR_DAILY_API_KEY="$DASHSCOPE_API_KEY" npm run daily
 [部署与验证指南](DEPLOY.md) · [GitHub Actions 工作流](.github/workflows/update-news.yml)
 
 GitHub Actions 计划在每小时第 17 和 47 分钟采集资讯，去重后将变化保存在独立的 `radar-data` 分支，校验成功再发布静态站。任务在云端运行，本机可以关机。在线阅读器提供检查更新、搜索、收藏、关注和技术雷达。定时运行可能延迟，日报和热榜共用这条工作流。
+
+## 在哪里看就业分析
+
+打开[行业日报](https://fsiaonma.github.io/ai-radar/#daily)，点击日期卡片下方的「就业趋势」。在「分岗建议」中展开前端、后端、客户端、测试、架构或 AI 应用，查看工作变化、作品建议和原文引用。「程序员指南」保留每日工程实践和验收方法。点击「下载日报」可保存完整 Markdown 报告。分享某期可用 `#daily/YYYY-MM-DD/career`、`#daily/YYYY-MM-DD/roles` 或 `#daily/YYYY-MM-DD/guide`。
+
+- **岗位观察** 来自 [Ashby 公开职位接口](https://developers.ashbyhq.com/docs/public-job-posting-api)。采集 OpenAI、Perplexity、Cohere、ElevenLabs、Notion、Supabase、Replit 和 Ramp 的公开在招公告。按职位标题匹配六类方向，按链接去重，同一公告只归一类。按北京时间统计截至日报日的近 7 天、此前 7 天与近 30 天，以最近一次发布时间为准。含重发，不含已下架和无法归类的职位，0 表示未匹配到。不能由此推断新增录用人数或中国市场走势。
+- **市场参照** 节选 [Indeed Hiring Lab 的美国行业数据](https://github.com/hiring-lab/job_postings_tracker/blob/master/US/job_postings_by_sector_US.csv)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。取软件开发在招职位的季调指数，按过去 7 天移动平均，2020-02-01 为 100。图表以不晚于当期的最新观测日为终点，展示连续 31 个值，计算与 7 天前、30 天前的点差。源数据按周更新，可能滞后。序列不连续或滞后超过 45 天时不展示。
+- **AI 解读** 用当日技术新闻分析日常任务、技能取舍和一周内能交付的求职作品。招聘数据由程序单独统计。当前期成功生成后复用，旧刊按原样保留。数据源缺失和模型失败互不阻塞。离线构建不会拉取新数据。
 
 ## 日报和热榜
 

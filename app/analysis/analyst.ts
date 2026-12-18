@@ -1,11 +1,14 @@
 import type { LangGraphOrchestratorService } from '@fsiaonma/elpis/nest';
-import analyst from '../agents/industry-analyst.agent';
+import analyst, { careerRoles } from '../agents/industry-analyst.agent';
 
 type Story = { id: string; title: string; summary?: string; sourceName?: string };
 type Issue = {
   date: string;
   stories: readonly Story[];
   analysis?: { actions: readonly { action: string }[] };
+  careerRequested?: boolean;
+  hiring?: { examples: readonly { role: string; title: string }[] } | null;
+  market?: { dates: readonly string[]; values: readonly number[] } | null;
 };
 
 function check(ok: unknown, code = 'GUIDE_FORMAT'): asserts ok {
@@ -68,6 +71,32 @@ function parseReply(raw: string): unknown {
   }
 }
 
+const guideFields = ['summary', 'refs', 'actions', 'watch', 'career'];
+
+// Jobs are a small convenience sample. The deterministic report owns counts,
+// employer links and comparisons. The model gets only the types of work listed.
+function hiringExamples(hiring: Issue['hiring']) {
+  return (hiring?.examples ?? [])
+    .slice(0, careerRoles.length)
+    .filter((item) => careerRoles.some((role) => role === item.role))
+    .map(({ role, title }) => ({ role, title: excerpt(title, 90) }))
+    .filter(({ title }) => title);
+}
+
+// Preserve the observation date: the US posting index can lag the news date.
+function marketContext({ market, date }: Issue) {
+  if (!market || market.dates.length !== 31 || market.values.length !== 31) return;
+  const { dates, values } = market;
+  const end = Date.parse(dates[30]);
+  if (!Number.isFinite(end) || end > Date.parse(date) || !values.every(Number.isFinite)) return;
+  if (dates.some((d, i) => d !== new Date(end - (30 - i) * 86400000).toISOString().slice(0, 10))) return;
+  const direction = (days: number) => {
+    const diff = values[30] - values[30 - days];
+    return Math.abs(diff) < 0.5 ? '小幅波动' : diff > 0 ? '走高' : '走低';
+  };
+  return { asOf: dates[30], week: direction(7), month: direction(30) };
+}
+
 export function validateAnalysis(raw: unknown, issue: Issue) {
   const stories = evidence(issue);
   if (typeof raw === 'string') raw = parseReply(raw);
@@ -90,7 +119,29 @@ export function validateAnalysis(raw: unknown, issue: Issue) {
       'GUIDE_NUMBERS',
     );
   }
-  fields(raw, ['summary', 'refs', 'actions', 'watch']);
+  function careerReport(value: unknown) {
+    fields(value, ['outlook', 'skills', 'plan', 'refs', 'roles']);
+    const ids = references(value.refs, Math.min(2, stories.length));
+    const outlook = text(value.outlook, 420, ids);
+    const skills = text(value.skills, 280, ids);
+    const plan = text(value.plan, 280, ids);
+    checkNumbers([outlook, skills, plan].join(' '), ids);
+    check(Array.isArray(value.roles) && value.roles.length === careerRoles.length);
+    const roles = value.roles.map((row) => {
+      fields(row, ['name', 'impact', 'project', 'refs']);
+      const name = careerRoles.find((role) => role === row.name || (role === 'AI 应用' && row.name === 'AI应用'));
+      check(name);
+      const refs = references(row.refs);
+      const impact = text(row.impact, 180, refs);
+      const project = text(row.project, 180, refs);
+      checkNumbers([impact, project].join(' '), refs);
+      return { name, impact, project, refs };
+    });
+    check(new Set(roles.map((role) => role.name)).size === careerRoles.length);
+    roles.sort((a, b) => careerRoles.indexOf(a.name) - careerRoles.indexOf(b.name));
+    return { outlook, skills, plan, refs: ids, roles };
+  }
+  fields(raw, guideFields);
   const refs = references(raw.refs, Math.min(2, stories.length));
   const summary = text(raw.summary, 180, refs);
   checkNumbers(summary, refs);
@@ -117,7 +168,10 @@ export function validateAnalysis(raw: unknown, issue: Issue) {
       watch,
       stories.map((s) => s.id),
     );
-  return { summary, refs, actions, ...(watch ? { watch } : {}) };
+  // Historical guides predate the career section. A fresh run
+  // explicitly requesting it must not accidentally cache a partial report.
+  const career = raw.career !== undefined || issue.careerRequested ? careerReport(raw.career) : undefined;
+  return { summary, refs, actions, ...(watch ? { watch } : {}), ...(career ? { career } : {}) };
 }
 
 // The model may supply an invalid optional note or one bad suggestion. Only publish
@@ -127,20 +181,20 @@ function validatedReply(output: string, issue: Issue) {
   try {
     return validateAnalysis(candidate, issue);
   } catch (error) {
-    fields(candidate, ['summary', 'refs', 'actions', 'watch']);
+    fields(candidate, guideFields);
     if (!Array.isArray(candidate.actions) || candidate.actions.length > 3) throw error;
-    const { summary, refs } = candidate;
+    const { summary, refs, career } = candidate;
     const actions = [];
     for (const item of candidate.actions) {
       try {
-        const one = validateAnalysis({ summary, refs, actions: [item] }, issue);
+        const one = validateAnalysis({ summary, refs, career, actions: [item] }, issue);
         actions.push(one.actions[0]);
       } catch {
         // Do not attempt to repair claims, infer citations, or log the rejected text.
       }
     }
     if (!actions.length) throw error;
-    return validateAnalysis({ summary, refs, actions }, issue);
+    return validateAnalysis({ summary, refs, career, actions }, issue);
   }
 }
 
@@ -167,9 +221,19 @@ export async function analyzeIssue({ issue, history = [], orchestrator, signal }
   // Short local IDs are easier to copy than truncated article hashes. Only the
   // validated mapping below is allowed to turn them back into published IDs.
   const numbered = stories.map((story, i) => ({ ...story, id: 'S' + (i + 1) }));
+  const careerRequested = issue.careerRequested === true;
+  const examples = careerRequested ? hiringExamples(issue.hiring) : [];
+  const market = careerRequested ? marketContext(issue) : undefined;
   const result = await orchestrator.run(
     analyst.name,
-    { date: issue.date, stories: numbered, historyAvailable: radarHistory.length > 0 },
+    {
+      date: issue.date,
+      stories: numbered,
+      historyAvailable: radarHistory.length > 0,
+      careerRequested,
+      ...(examples.length ? { hiringExamples: examples } : {}),
+      ...(market ? { marketContext: market } : {}),
+    },
     { context: { radarHistory }, signal },
   );
   signal?.throwIfAborted();
@@ -178,13 +242,21 @@ export async function analyzeIssue({ issue, history = [], orchestrator, signal }
     result.steps.some((step) => step.type === 'final' && step.node !== 'observe'),
     'GUIDE_UNFINISHED',
   );
-  const guide = validatedReply(result.output, { date: issue.date, stories: numbered });
+  const guide = validatedReply(result.output, { date: issue.date, stories: numbered, careerRequested });
   const byId = new Map(numbered.map((story, i) => [story.id, stories[i].id]));
   const restore = (refs: string[]) => refs.map((id) => byId.get(id)!);
+  const { career, ...base } = guide;
   return {
-    ...guide,
+    ...base,
     refs: restore(guide.refs),
     actions: guide.actions.map((item) => ({ ...item, refs: restore(item.refs) })),
+    ...(career ? {
+      career: {
+        ...career,
+        refs: restore(career.refs),
+        roles: career.roles.map((role) => ({ ...role, refs: restore(role.refs) })),
+      },
+    } : {}),
     generatedAt: new Date().toISOString(),
   };
 }

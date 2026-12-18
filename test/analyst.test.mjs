@@ -190,3 +190,100 @@ test('one rejected suggestion cannot discard another fully grounded action or le
   await assert.rejects(run({ refs: ['bad', 'aaa'], actions: [bad, ...advice.actions] }));
   await assert.rejects(run({ actions: [...advice.actions, ...advice.actions] }));
 });
+
+const career = {
+  outlook: '自动化工具能附上测试报告。面试时可以用真实的回归记录展示如何判断失败原因。',
+  skills: '把反复抄录结果的时间用于设计可复现的失败场景。',
+  plan: '准备一组自动化回归案例，在作品集中展示修改前后的测试结果和调用轨迹。',
+  refs: ['aaa', 'bbb'],
+  roles: ['前端', '后端', '客户端', '测试', '架构', 'AI 应用'].map((name, i) => ({
+    name,
+    impact: name + '工作可以关注自动化记录。',
+    project: '从' + name + '视角设计一个失败案例并展示复现方法。',
+    refs: [i % 2 ? 'aaa' : 'bbb'],
+  })),
+};
+const careerIssue = { ...issue, careerRequested: true };
+const market = {
+  dates: Array.from({ length: 31 }, (_, i) => new Date(Date.UTC(2026, 10, 14 + i)).toISOString().slice(0, 10)),
+  values: Array.from({ length: 31 }, (_, i) => (i === 23 ? 122 : i === 0 ? 119.6 : 120)),
+};
+
+test('career analysis uses bounded, dated evidence and restores per-role citations in a single run', async () => {
+  const post = {
+    title: '<b>Platform Engineer</b> https://example.org/secret',
+    role: '后端',
+    url: 'https://example.org/job',
+    company: 'private',
+  };
+  let calls = 0;
+  const result = await analyzeIssue({
+    issue: { ...careerIssue, market, hiring: { examples: Array(20).fill(post), week: 999 } },
+    orchestrator: {
+      async run(name, input) {
+        calls++;
+        assert.equal(input.careerRequested, true);
+        assert.deepEqual(input.marketContext, { asOf: '2026-12-14', week: '走低', month: '小幅波动' });
+        assert.deepEqual(input.hiringExamples, Array(6).fill({ role: '后端', title: 'Platform Engineer' }));
+        assert.doesNotMatch(JSON.stringify(input), /private|example.org|999|119\.6/);
+        return { ...answer, output: modelReply({ ...advice, career }) };
+      },
+    },
+  });
+  assert.equal(calls, 1);
+  const { generatedAt, ...stored } = result;
+  assert.deepEqual(stored, { ...advice, career });
+  assert.deepEqual(validateAnalysis(stored, issue), stored);
+  assert.deepEqual(validateAnalysis(advice, issue), advice);
+  assert.throws(() => validateAnalysis(advice, careerIssue));
+  await assert.rejects(analyzeIssue({ issue: careerIssue, orchestrator: { run: async () => answer } }));
+});
+
+test('the analyst skips incomplete or future index windows and keeps the career when an action is rejected', async () => {
+  for (const data of [
+    null,
+    { ...market, dates: market.dates.slice(0, 29) },
+    { ...market, dates: market.dates.with(30, '2026-12-16') },
+    { ...market, dates: market.dates.with(3, market.dates[2]) },
+    { ...market, values: market.values.with(10, null) },
+  ]) {
+    const result = await analyzeIssue({
+      issue: { ...careerIssue, market: data },
+      orchestrator: {
+        async run(name, input) {
+          assert.equal(input.marketContext, undefined);
+          assert.equal(input.hiringExamples, undefined);
+          const actions = [...advice.actions, { ...advice.actions[0], refs: ['old'] }];
+          return { ...answer, output: modelReply({ ...advice, actions, career }) };
+        },
+      },
+    });
+    assert.deepEqual(result.career, career);
+    assert.deepEqual(result.actions, advice.actions);
+  }
+});
+
+test('career sections require complete, safe text and specific current-story citations for all six roles', () => {
+  const roles = career.roles;
+  const editRole = (change) => ({ roles: roles.with(0, { ...roles[0], ...change }) });
+  const read = (edit) => validateAnalysis({ ...advice, career: { ...career, ...edit } }, careerIssue);
+  for (const edit of [
+    { skills: '' },
+    { outlook: '招聘需求增长 ６８％' },
+    { plan: '实践见 https://example.org' },
+    { refs: ['aaa'] },
+    { refs: ['aaa', 'old'] },
+    { unsafe: '其他内容' },
+    { roles: roles.slice(1) },
+    editRole({ name: '其他' }),
+    editRole({ name: '后端' }),
+    editRole({ refs: [] }),
+    editRole({ refs: ['old'] }),
+    editRole({ refs: ['aaa', 'aaa'] }),
+    editRole({ project: '<script>验证</script>' }),
+    editRole({ impact: '处理 502 错误' }),
+    editRole({ project: '作品 S8' }),
+    editRole({ url: 'https://example.org' }),
+  ]) assert.throws(() => read(edit));
+  assert.deepEqual(read({ roles: roles.toReversed() }).career, career);
+});

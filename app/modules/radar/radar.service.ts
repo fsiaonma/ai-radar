@@ -25,7 +25,7 @@ export class RadarService {
                 issue,
                 history,
                 orchestrator: this.modules.get(LangGraphOrchestratorService, { strict: false }),
-                signal: AbortSignal.any([signal, AbortSignal.timeout(90_000)]),
+                signal: AbortSignal.any([signal, AbortSignal.timeout(180_000)]),
               })
           : undefined,
     });

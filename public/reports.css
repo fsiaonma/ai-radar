@@ -824,3 +824,276 @@ footer {
     width: 35vw;
   }
 }
+
+/* Daily employment report */
+.edition-jumps,
+.employment-title,
+.board-links,
+.market-axis {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.edition-jumps {
+  margin-top: 14px;
+  gap: 6px 22px;
+}
+.edition-jumps a,
+.board-links a,
+.job-sources summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+.edition-jumps a:hover,
+.employment a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.edition-paper [id] {
+  scroll-margin-top: 18px;
+}
+.employment {
+  font-variant-numeric: tabular-nums;
+}
+.employment h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.career-summary,
+.employment-note,
+.career-advice p {
+  margin-top: 10px;
+}
+.employment-title {
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.employment-title span,
+.employment-note,
+.job-example span {
+  font-size: 12px;
+  color: var(--body);
+  line-height: 1.7;
+}
+.employment-index,
+.employment-sample,
+.career-advice,
+.career-roles {
+  margin-top: 22px;
+  padding-top: 19px;
+  border-top: 1px solid var(--border);
+}
+.employment-index {
+  border: 1px solid var(--border);
+  background: var(--paper);
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+.employment-note a {
+  color: var(--accent);
+}
+.index-data {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: minmax(135px, 1fr) minmax(0, 1.75fr);
+  gap: 8px 20px;
+  align-items: center;
+  color: var(--body);
+  font-size: 13px;
+}
+.index-data strong {
+  display: block;
+  font-weight: 700;
+  font-size: 32px;
+  letter-spacing: -1px;
+  line-height: 1.4;
+}
+.index-data b {
+  color: var(--ink);
+  margin-left: 6px;
+}
+.market-curve {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 9px;
+  color: var(--body);
+  font-size: 12px;
+}
+.market-scale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  line-height: 1.4;
+  padding: 3px 0;
+}
+.market-curve svg {
+  width: 100%;
+  height: auto;
+  color: var(--accent);
+}
+.curve-grid {
+  stroke: var(--border);
+  stroke-dasharray: 3 3;
+}
+.market-point {
+  fill: transparent;
+}
+.market-point:hover {
+  fill: currentColor;
+}
+.market-axis {
+  grid-column: 2;
+  justify-content: space-between;
+}
+.role-counts {
+  width: 100%;
+  margin-top: 8px;
+  border-collapse: collapse;
+  text-align: right;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.role-counts td,
+.role-counts th {
+  padding: 8px 5px;
+  border-bottom: 1px solid var(--border);
+}
+.role-counts th:first-child {
+  text-align: left;
+  padding-left: 0;
+  font-weight: 550;
+}
+.role-counts thead th {
+  font-size: 13px;
+  color: var(--body);
+  font-weight: 500;
+}
+.role-counts tfoot {
+  color: var(--accent);
+  font-weight: 650;
+}
+.role-counts tfoot > tr > * {
+  border-bottom: 0;
+}
+.role-counts th:last-child {
+  width: 36%;
+}
+.month-cell {
+  display: grid;
+  grid-template-columns: 1fr minmax(3ch, auto);
+  align-items: center;
+  gap: 8px;
+}
+.month-cell span,
+.month-cell i {
+  display: block;
+  background: var(--soft);
+  height: 6px;
+  border-radius: 3px;
+}
+.month-cell i {
+  background: var(--green);
+}
+.employment summary {
+  list-style: none;
+  cursor: pointer;
+}
+.employment summary::-webkit-details-marker {
+  display: none;
+}
+.employment details[open] > summary svg {
+  transform: rotate(180deg);
+}
+.job-sources {
+  margin-top: 8px;
+}
+.board-links {
+  margin: 5px 0 10px;
+  gap: 5px 16px;
+}
+.job-example {
+  display: block;
+  padding-block: 9px;
+  border-top: 1px solid var(--border);
+}
+.job-example b {
+  display: block;
+  font-size: 14px;
+  font-weight: 550;
+}
+.job-example svg {
+  display: inline;
+}
+.career-advice h3 + p {
+  margin-top: 5px;
+}
+.career-advice p + h3 {
+  margin-top: 15px;
+}
+.career-roles .employment-title {
+  margin-bottom: 10px;
+}
+.role-reading {
+  border-top: 1px solid var(--border);
+}
+.role-reading:last-of-type {
+  border-bottom: 1px solid var(--border);
+}
+.role-reading summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 11px;
+  font-weight: 600;
+}
+.role-reading[open] summary,
+.role-reading summary:hover {
+  color: var(--accent);
+}
+.role-reading p {
+  font-size: 14px;
+  color: var(--body);
+  margin-bottom: 10px;
+}
+.role-reading p:last-child {
+  margin-bottom: 16px;
+}
+@media (max-width: 580px) {
+  .edition-jumps {
+    gap: 6px 13px;
+  }
+  .employment-index {
+    padding: 12px 14px;
+  }
+  .index-data {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .index-data > div:first-child {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 12px;
+    align-items: center;
+    text-align: right;
+  }
+  .index-data strong {
+    grid-row: span 2;
+    font-size: 27px;
+  }
+  .role-counts thead th {
+    font-size: 12px;
+  }
+  .role-counts td,
+  .role-counts th {
+    padding: 8px 3px;
+  }
+  .role-counts th:last-child {
+    width: 28%;
+  }
+  .month-cell {
+    gap: 4px;
+  }
+}

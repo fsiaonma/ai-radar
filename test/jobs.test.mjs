@@ -65,6 +65,18 @@ test('an Elpis Job calls the history Skill, publishes a cited guide once and reu
       role: 'assistant',
       content: JSON.stringify({
         summary: '测试结果可用来复核自动化审查。',
+        career: {
+          outlook: '当自动化审查能给出可复核报告时，工程师需要能判断报告是否如实覆盖本次改动，并解释遗漏的风险。',
+          skills: '练习从失败记录还原触发条件，尤其注意区分测试用例失效与真实缺陷，避免照搬审查结论。',
+          plan: '为一个小项目准备两组相反的审查案例，在作品集中附上失败截图、复现路径和修复后的对照结果。',
+          refs: ['S2', 'S1'],
+          roles: ['前端', '后端', '客户端', '测试', '架构', 'AI 应用'].map((name) => ({
+            name,
+            impact: name + '工程师需要能核对自动化审查的结果和边界。',
+            project: '在' + name + '项目中记录一条误报，验证修复能通过回归。',
+            refs: ['S1'],
+          })),
+        },
         refs: ['S2', 'S1'],
         actions: [
           {
@@ -87,6 +99,9 @@ test('an Elpis Job calls the history Skill, publishes a cited guide once and reu
   );
   assert.match(requests[1].content, /上期模型发布/);
   assert.deepEqual(issue.analysis.refs, issue.stories.map((s) => s.id).reverse());
+  assert.equal(issue.analysis.career.roles.length, 6);
+  assert.equal(issue.careerRequested, undefined);
+  assert.deepEqual(issue.analysis.career.refs, issue.analysis.refs);
   assert.deepEqual(issue.analysis.actions[0].refs, [issue.stories[0].id]);
   const md = await readFile(join(options.dir, 'news/2026-12/ai-news-2026-12-16.md'), 'utf8');
   assert.ok(md.includes(issue.analysis.summary));

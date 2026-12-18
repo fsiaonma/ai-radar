@@ -114,3 +114,56 @@ test('Agent text cannot inject HTML or Markdown into a published guide', async (
   }
   assert.doesNotMatch(markdown, /!\[image\]/);
 });
+
+const names = ['前端', '后端', '客户端', '测试', '架构', 'AI 应用'];
+const career = {
+  outlook: '工具可以自动运行测试，解释失败原因仍需开发者判断。',
+  skills: '练习复现失败。', plan: '做一个回归面板。', refs: analysis.refs,
+  roles: names.map((name) => ({ name, impact: '验证失败路径。', project: '交付独立用例。', refs: [stories[0].id] })),
+};
+const market = {
+  dates: Array.from({ length: 31 }, (_, i) => new Date(Date.UTC(2026, 10, 1 + i)).toISOString().slice(0, 10)),
+  values: Array.from({ length: 31 }, (_, i) => i === 23 ? 83 : 80),
+};
+const hiring = {
+  asOf: issue.generatedAt,
+  sources: [{ name: 'OpenAI', url: 'https://jobs.ashbyhq.com/openai', ok: true }],
+  roles: names.map((name, i) => ({ name, week: i, previous: 0, month: i })),
+  week: 15, previous: 0, month: 15,
+  examples: [{ company: 'OpenAI', url: 'https://jobs.ashbyhq.com/openai/abc', date: issue.date,
+    title: 'AI Engineer', role: 'AI 应用' }],
+};
+
+test('employment report precedes the guide, with navigable sections, dated evidence, roles and job links', async (t) => {
+  const { html, markdown } = await render(t, { ...analysis, career }, { ...issue, market, hiring });
+  for (const out of [html, markdown]) {
+    for (const text of [career.outlook, career.skills, career.plan, '2026-12-01', '-3.00', '0.00', 'AI Engineer'])
+      assert.ok(out.includes(text), text);
+    assert.ok(out.indexOf('程序员就业趋势') < out.indexOf('程序员指南</h2>') || out.indexOf('程序员就业趋势') < out.indexOf('## 程序员指南'));
+  }
+  assert.equal((html.match(/class="role-reading"/g) || []).length, 6);
+  assert.equal((html.match(/class="market-point"/g) || []).length, 31);
+  for (const jump of ['career', 'roles', 'guide', 'stories']) {
+    assert.ok(html.includes('href="#daily/' + issue.date + '/' + jump + '"'));
+    assert.ok(html.includes('id="' + jump + '"'));
+  }
+});
+
+test('an unusable sample or invalid career citation never hides the rest of the edition', async (t) => {
+  const bad = { ...career, refs: ['unknown'] };
+  const { html } = await render(t, { ...analysis, career: bad }, { ...issue, market, hiring: {
+    ...hiring, sources: [{ ...hiring.sources[0], url: 'https://jobs.ashbyhq.com.evil.test/abc' }],
+  } });
+  assert.doesNotMatch(html, /evil\.test|AI Engineer|class="role-reading"|工具可以自动/);
+  assert.match(html, /未取得有效的企业招聘样本/);
+  assert.match(html, /美国软件开发在招职位指数/);
+  assert.match(html, /程序员指南/);
+});
+
+test('data-only editions stay readable when the AI provider is unavailable', async (t) => {
+  const { html, markdown } = await render(t, undefined, { ...issue, hiring });
+  assert.match(html, /本期数据报告/);
+  assert.match(html, /近 30 天/);
+  assert.match(markdown, /在招公告样本/);
+  assert.doesNotMatch(html, /AI 解读|程序员指南/);
+});

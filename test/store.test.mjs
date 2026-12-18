@@ -110,3 +110,52 @@ test('a full cache reserves space for the latest post from each infrequent sourc
   assert.equal(cache.items.at(-1).url, older.url);
   assert.ok(!cache.items.some((row) => row.url === oldest.url));
 });
+
+test('capture employment data only for the latest eligible day and retry only the missing source once', async (t) => {
+  const opts = await workspace(t);
+  const now = Date.parse('2026-12-15T00:17:00Z');
+  const market = {
+    dates: Array.from({ length: 31 }, (_, i) => new Date(Date.UTC(2026, 10, 3 + i)).toISOString().slice(0, 10)),
+    values: Array(31).fill(80),
+  };
+  let jobs = 0, index = 0;
+  const settings = {
+    ...opts, now, collector: fixture([item]),
+    marketCollector: async () => { index++; return market; },
+    hiringCollector: async () => { jobs++; throw new Error('offline'); },
+  };
+  const first = await build(settings);
+  assert.deepEqual(first.daily[0].market, market);
+  assert.equal(first.daily[0].hiring, undefined);
+  await build({ ...settings, offline: true });
+  await build({ ...settings, task: 'daily-report' });
+  assert.equal(jobs, 1);
+  await build(settings);
+  await build(settings);
+  await build({ ...settings, now: now + 86400000 });
+  assert.equal(jobs, 2);
+  assert.equal(index, 1);
+});
+
+test('upgrade the current legacy edition exactly once, keep its original stories and retain the old guide on failure', async (t) => {
+  const opts = await workspace(t);
+  const settings = { ...opts, now: Date.parse('2026-12-15T00:17:00Z'), collector: fixture([item]) };
+  const first = await build(settings);
+  const path = join(opts.dir, 'cache.json');
+  const cache = JSON.parse(await readFile(path, 'utf8'));
+  cache.daily[0].analysis = { summary: '旧版解读' };
+  await writeFile(path, JSON.stringify(cache));
+  const failed = await build({ ...settings, analyze: async () => { throw new Error('offline'); } });
+  assert.equal(failed.daily[0].analysis.summary, '旧版解读');
+  let calls = 0;
+  const analyze = async (issue) => {
+    calls++;
+    assert.equal(issue.careerRequested, true);
+    return { career: { outlook: '本期分析' } };
+  };
+  await build({ ...settings, analyze });
+  const next = await build({ ...settings, analyze });
+  assert.equal(next.daily[0].analysis.career.outlook, '本期分析');
+  assert.deepEqual(next.daily[0].stories, first.daily[0].stories);
+  assert.equal(calls, 1);
+});
