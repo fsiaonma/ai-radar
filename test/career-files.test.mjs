@@ -44,7 +44,8 @@ async function render(t, data) {
 
 test('Markdown includes career actions, cited role analysis, dated sample counts and index point changes', async (t) => {
   const md = await render(t, { analysis: { ...guide, career }, hiring, market });
-  assert.match(md, /## 程序员就业趋势[\s\S]*## 程序员指南[\s\S]*## 1\. 构建工具/);
+  assert.match(md, /## 程序员就业趋势[\s\S]*## 1\. 构建工具/);
+  assert.doesNotMatch(md, /程序员指南/);
   for (const value of [career.outlook, career.skills, career.plan]) {
     assert.ok(md.includes(value + ' [原文 02](https://example.org/news/1) [原文 01](https://example.org/news/0)'));
   }
@@ -72,7 +73,8 @@ test('zero counts, missing sources, a standalone chart and a pre-upgrade report 
   assert.match(onlyMarket, /Indeed Hiring Lab/);
   const old = await render(t, { analysis: guide });
   assert.doesNotMatch(old, /就业趋势|招聘样本|在招职位指数/);
-  assert.match(old, /## 程序员指南/);
+  assert.doesNotMatch(old, /程序员指南/);
+  assert.match(old, /## 1\. 构建工具/);
 });
 
 test('career citations must resolve locally and job URLs must be official, while titles are text', async (t) => {
@@ -88,5 +90,6 @@ test('career citations must resolve locally and job URLs must be official, while
     analysis: { ...guide, career: { ...career, roles: [{ ...roles[0], refs: ['unknown'] }] } },
   });
   assert.doesNotMatch(missing, /就业趋势|script/);
-  assert.match(missing, /## 程序员指南/);
+  assert.doesNotMatch(missing, /程序员指南/);
+  assert.match(missing, /## 1\. 构建工具/);
 });

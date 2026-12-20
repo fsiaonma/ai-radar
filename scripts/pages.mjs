@@ -130,7 +130,7 @@ export async function makePages({
         ' 条，已存 ' +
         state.daily.length +
         ' 期。' +
-        (issue.analysis ? '已附程序员指南。' : '本期为基础日报。') +
+        (issue.analysis?.career ? '已生成岗位解读。' : issue.analysis ? '已附 AI 解读。' : '本期为基础日报。') +
         (issue.analysis?.career ? '已生成六类岗位解读。' : '暂无 AI 就业解读。') +
         (issue.hiring ? '近 30 日海外在招样本 ' + issue.hiring.month + ' 条。' : '') +
         (issue.hiringCn ? '国内在招样本 ' + issue.hiringCn.month + ' 条。' : '') +

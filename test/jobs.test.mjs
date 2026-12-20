@@ -104,7 +104,8 @@ test('an Elpis Job calls the history Skill, publishes a cited guide once and reu
   assert.deepEqual(issue.analysis.career.refs, issue.analysis.refs);
   assert.deepEqual(issue.analysis.actions[0].refs, [issue.stories[0].id]);
   const md = await readFile(join(options.dir, 'news/2026-12/ai-news-2026-12-16.md'), 'utf8');
-  assert.ok(md.includes(issue.analysis.summary));
+  assert.ok(md.includes(issue.analysis.career.outlook));
+  assert.doesNotMatch(md, /程序员指南/);
   assert.match(md, /原文 02/);
   const next = await runRadar({ ...options, now: morning + 1800000 });
   assert.deepEqual(next.daily, first.daily);

@@ -875,7 +875,7 @@ function navigate() {
     sort = '最新';
   }
   screen();
-  if (section === 'daily' && ['career', 'roles', 'guide', 'stories'].includes(days) && $(days)) {
+  if (section === 'daily' && ['career', 'roles', 'stories'].includes(days) && $(days)) {
     $(days).scrollIntoView({ block: 'start' });
   } else window.scrollTo(0, 0);
 }

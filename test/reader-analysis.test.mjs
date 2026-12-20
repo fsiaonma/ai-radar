@@ -59,29 +59,37 @@ async function render(t, guide, edition = issue) {
   return { markdown, html };
 }
 
-test('reader and Markdown display the same advice, matching citation IDs to original story numbers', async (t) => {
-  const { markdown, html } = await render(t, analysis);
+test('career citations in the reader match original story numbers and never surface the retired guide block', async (t) => {
+  const names = ['前端', '后端', '客户端', '测试', '架构', 'AI 应用'];
+  const career = {
+    outlook: analysis.summary,
+    skills: '练习复现失败。',
+    plan: '做一个回归面板。',
+    refs: analysis.refs,
+    roles: names.map((name) => ({
+      name,
+      impact: '验证失败路径。',
+      project: '交付独立用例。',
+      refs: [stories[1].id],
+    })),
+  };
+  const hiring = {
+    asOf: issue.generatedAt,
+    sources: [{ name: 'OpenAI', url: 'https://jobs.ashbyhq.com/openai', ok: true }],
+    roles: names.map((name, i) => ({ name, week: i, previous: 0, month: i })),
+    week: 1,
+    previous: 0,
+    month: 1,
+    examples: [],
+  };
+  const { markdown, html } = await render(t, { ...analysis, career }, { ...issue, hiring });
   for (const text of [html, markdown]) {
-    for (const label of [
-      '程序员指南',
-      '具体版本和适用范围请核对原文',
-      '验收标准',
-      '暂时观望',
-      analysis.summary,
-      analysis.watch,
-      analysis.actions[0].audience,
-      analysis.actions[0].action,
-      analysis.actions[0].verify,
-      issue.overview,
-      ...stories.map((s) => s.title),
-    ]) {
+    assert.doesNotMatch(text, /程序员指南|验收标准|暂时观望/);
+    for (const label of [career.outlook, issue.overview, ...stories.map((s) => s.title)]) {
       assert.ok(text.includes(label), label);
     }
     assert.ok(text.indexOf('原文 02') < text.indexOf('原文 01'));
-    assert.equal(text.split(stories[1].url).length - 1, 3);
   }
-  assert.match(markdown, /\[原文 02\]\(https:\/\/example.org\/posts\/2\)/);
-  assert.match(markdown, /AI 解读 · 2026-12-16 08:18/);
   assert.equal(markdown.match(/^## \d+\./gm).length, stories.length);
   assert.match(html, /href="https:\/\/example.org\/posts\/2" [^>]*>原文 02/);
 });
@@ -100,17 +108,30 @@ test('ambiguous story IDs cannot redirect a guide citation to another article', 
   assert.match(html, /构建工具/);
 });
 
-test('Agent text cannot inject HTML or Markdown into a published guide', async (t) => {
+test('Agent text cannot inject HTML or Markdown into career role readings', async (t) => {
   const payload = '<script>alert(1)</script>\n\n![image](https://invalid.example/)';
-  const { html, markdown } = await render(t, {
-    ...analysis,
-    summary: payload,
-    watch: payload,
-    actions: [{ ...analysis.actions[0], audience: payload, action: payload, verify: payload }],
-  });
+  const names = ['前端', '后端', '客户端', '测试', '架构', 'AI 应用'];
+  const roles = names.map((name) => ({ name, impact: payload, project: payload, refs: [stories[0].id] }));
+  const career = {
+    outlook: payload,
+    skills: payload,
+    plan: payload,
+    refs: analysis.refs,
+    roles,
+  };
+  const hiring = {
+    asOf: issue.generatedAt,
+    sources: [{ name: 'OpenAI', url: 'https://jobs.ashbyhq.com/openai', ok: true }],
+    roles: names.map((name, i) => ({ name, week: i, previous: 0, month: i })),
+    week: 1,
+    previous: 0,
+    month: 1,
+    examples: [],
+  };
+  const { html, markdown } = await render(t, { ...analysis, career }, { ...issue, hiring });
   for (const text of [html, markdown]) {
     assert.doesNotMatch(text, /<script>/);
-    assert.equal(text.match(/&lt;script&gt;/g).length, 5);
+    assert.ok(text.match(/&lt;script&gt;/g).length >= 14);
   }
   assert.doesNotMatch(markdown, /!\[image\]/);
 });
@@ -134,16 +155,18 @@ const hiring = {
     title: 'AI Engineer', role: 'AI 应用' }],
 };
 
-test('employment report precedes the guide, with navigable sections, dated evidence, roles and job links', async (t) => {
+test('employment report exposes navigable sections, dated evidence, roles and job links', async (t) => {
   const { html, markdown } = await render(t, { ...analysis, career }, { ...issue, market, hiring });
   for (const out of [html, markdown]) {
     for (const text of [career.outlook, career.skills, career.plan, '2026-12-01', '-3.00', '0.00', 'AI Engineer'])
       assert.ok(out.includes(text), text);
-    assert.ok(out.indexOf('程序员就业趋势') < out.indexOf('程序员指南</h2>') || out.indexOf('程序员就业趋势') < out.indexOf('## 程序员指南'));
+    assert.doesNotMatch(out, /程序员指南/);
   }
+  assert.ok(markdown.indexOf('程序员就业趋势') < markdown.indexOf('## 1.'));
+  assert.ok(html.indexOf('程序员就业趋势') < html.indexOf('构建工具'));
   assert.equal((html.match(/class="role-reading"/g) || []).length, 6);
   assert.equal((html.match(/class="market-point"/g) || []).length, 31);
-  for (const jump of ['career', 'roles', 'guide', 'stories']) {
+  for (const jump of ['career', 'roles', 'stories']) {
     assert.ok(html.includes('href="#daily/' + issue.date + '/' + jump + '"'));
     assert.ok(html.includes('id="' + jump + '"'));
   }
@@ -157,7 +180,8 @@ test('an unusable sample or invalid career citation never hides the rest of the 
   assert.doesNotMatch(html, /evil\.test|AI Engineer|class="role-reading"|工具可以自动/);
   assert.match(html, /未取得有效的海外企业招聘样本/);
   assert.match(html, /美国软件开发在招职位指数/);
-  assert.match(html, /程序员指南/);
+  assert.doesNotMatch(html, /程序员指南/);
+  assert.match(html, /构建工具/);
 });
 
 test('data-only editions stay readable when the AI provider is unavailable', async (t) => {

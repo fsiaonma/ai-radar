@@ -19,7 +19,7 @@ npm start
 
 | 任务 | 实际作用 |
 |---|---|
-| [collect-news](app/jobs/collect-news.job.ts) | 聚合资讯，检查当小时热榜，生成到期日报、就业趋势和程序员指南 |
+| [collect-news](app/jobs/collect-news.job.ts) | 聚合资讯，检查当小时热榜，生成到期日报与就业趋势解读 |
 | [daily-report](app/jobs/daily-report.job.ts) | 只读已采集的素材，生成或补全最近一期日报，不重新抓取来源 |
 | [github-trending](app/jobs/github-trending.job.ts) | 单独检查热榜，有本小时的成功记录时直接复用 |
 
@@ -44,7 +44,7 @@ GitHub Actions 计划在每小时第 17 和 47 分钟采集资讯，去重后将
 
 ## 在哪里看就业分析
 
-打开[行业日报](https://fsiaonma.github.io/ai-radar/#daily)，点击日期卡片下方的「就业趋势」。在「分岗建议」中展开前端、后端、客户端、测试、架构或 AI 应用，查看工作变化、作品建议和原文引用。「程序员指南」保留每日工程实践和验收方法。点击「下载日报」可保存完整 Markdown 报告。分享某期可用 `#daily/YYYY-MM-DD/career`、`#daily/YYYY-MM-DD/roles` 或 `#daily/YYYY-MM-DD/guide`。
+打开[行业日报](https://fsiaonma.github.io/ai-radar/#daily)，点击日期卡片下方的「就业趋势」。在「分岗建议」中展开前端、后端、客户端、测试、架构或 AI 应用，查看工作变化、作品建议和原文引用。点击「下载日报」可保存完整 Markdown 报告。分享某期可用 `#daily/YYYY-MM-DD/career`、`#daily/YYYY-MM-DD/roles` 或 `#daily/YYYY-MM-DD/stories`。
 
 - **岗位观察** 来自 [Ashby 公开职位接口](https://developers.ashbyhq.com/docs/public-job-posting-api)。采集 OpenAI、Perplexity、Cohere、ElevenLabs、Notion、Supabase、Replit 和 Ramp 的公开在招公告。按职位标题匹配六类方向，按链接去重，同一公告只归一类。按北京时间统计截至日报日的近 7 天、此前 7 天与近 30 天，以最近一次发布时间为准。含重发，不含已下架和无法归类的职位，0 表示未匹配到。不能由此推断新增录用人数或中国市场走势。
 - **国内样本** 读取腾讯、阿里巴巴、网易、字节跳动、米哈游与拼多多（公开校招池）等官网列表接口，并预留唯品会、虎牙、欢聚时代入口；按中文职位标题归入六类方向。有更新时间的岗位按最近一次更新统计，米哈游仅统计当前在招列表。与海外表分开展示，不能代表国内全行业。

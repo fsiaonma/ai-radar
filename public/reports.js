@@ -261,21 +261,12 @@ const reports = (() => {
 
   function developerGuide(issue) {
     const { analysis, stories } = issue;
-    if (!analysis?.summary || !validTime(analysis.generatedAt) || !Array.isArray(analysis.actions))
-      return employmentReport(issue);
+    if (!analysis || !Array.isArray(stories) || !stories.length) return employmentReport(issue);
     // Resolve citations exclusively against this edition, never against model-provided URLs.
     const sources = new Map(stories.map((story, i) => [story.id, { story, number: rankText(i + 1) }]));
-    const cited = (refs) => Array.isArray(refs) && refs.length && refs.every((id) => sources.has(id));
-    const { actions, refs, summary, watch } = analysis;
-    if (
-      sources.size !== stories.length ||
-      !stories.every((story) => urlOK(story.url)) ||
-      !cited(refs) ||
-      !actions.length ||
-      actions.length > 3 ||
-      !actions.every((item) => item?.audience && item.action && item.verify && cited(item.refs))
-    )
+    if (sources.size !== stories.length || !stories.every((story) => urlOK(story.url)))
       return employmentReport(issue);
+    const cited = (refs) => Array.isArray(refs) && refs.length && refs.every((id) => sources.has(id));
     const links = (ids) =>
       ids
         .map((id) => {
@@ -285,29 +276,17 @@ const reports = (() => {
         })
         .join(' ');
     const report = analysis.career;
-    const career = report?.outlook && report.skills && report.plan && cited(report.refs) &&
-      Array.isArray(report.roles) && report.roles.length === roleLabels.length &&
+    const career =
+      report?.outlook &&
+      report.skills &&
+      report.plan &&
+      cited(report.refs) &&
+      Array.isArray(report.roles) &&
+      report.roles.length === roleLabels.length &&
       report.roles.every((r, i) => r?.name === roleLabels[i] && r.impact && r.project && cited(r.refs))
-      ? report : null;
-    return employmentReport(issue, career, links) + `<section class="dev-guide" id="guide" aria-labelledby="guide-title">
-      <div class="guide-heading"><h2 id="guide-title">${icon('sparkle', 20)}程序员指南</h2>
-        <span>AI 解读 · ${stamp(analysis.generatedAt)}</span>
-      </div>
-      <p class="guide-note">解读基于资讯摘录，具体版本和适用范围请核对原文。</p>
-      <p class="guide-summary">${esc(summary)} ${links(refs)}</p>
-      ${actions
-        .map(
-          (item) => `<div class="guide-action">
-        <h3>${esc(item.audience)}</h3>
-        <div>
-          <p>${esc(item.action)} ${links(item.refs)}</p>
-          <p class="guide-verify"><strong>验收标准</strong> ${esc(item.verify)}</p>
-        </div>
-      </div>`,
-        )
-        .join('')}
-      ${watch ? `<p class="guide-watch"><strong>暂时观望</strong> ${esc(watch)}</p>` : ''}
-    </section>`;
+        ? report
+        : null;
+    return employmentReport(issue, career, career ? links : undefined);
   }
   function daily() {
     const editions = data.daily || [];
@@ -319,7 +298,7 @@ const reports = (() => {
     const { date: day, stories } = issue;
     const report = developerGuide(issue);
     const sections = [
-      ['career', '就业趋势'], ['roles', '分岗建议'], ['guide', '程序员指南'], ['stories', '精选资讯'],
+      ['career', '就业趋势'], ['roles', '分岗建议'], ['stories', '精选资讯'],
     ].filter(([id]) => id === 'stories' || report.includes('id="' + id + '"'));
     const weekdays = '日一二三四五六'[new Date(day).getUTCDay()];
     const file = 'news/' + day.slice(0, 7) + '/ai-news-' + day + '.md';
