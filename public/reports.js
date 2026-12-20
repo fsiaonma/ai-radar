@@ -109,7 +109,7 @@ const reports = (() => {
   const boardURL = (v) => typeof v === 'string' && /^https:\/\/jobs\.ashbyhq\.com\/[\w-]+(?:\/[\w-]+)?\/?$/.test(v);
   const cnBoardURL = (v) =>
     typeof v === 'string' &&
-    /^https:\/\/(?:careers\.tencent\.com|talent\.alibaba\.com|hr\.163\.com|jobs\.bytedance\.com)(?:\/|$)/.test(v);
+    /^https:\/\/(?:careers\.tencent\.com|talent\.alibaba\.com|hr\.163\.com|jobs\.bytedance\.com|jobs\.mihoyo\.com|careers\.pinduoduo\.com|hr\.huya\.com|hr\.vip\.com|careers\.joyy\.com)(?:\/|$)/.test(v);
   function marketFigure(market, day) {
     const { dates, values } = market ?? {};
     if (!Array.isArray(dates) || !Array.isArray(values) || dates.length !== 31 || values.length !== 31 ||
@@ -215,7 +215,7 @@ const reports = (() => {
         <tbody>${bars}</tbody>
         <tfoot><tr><th scope="row">合计</th><td>${week}</td><td>${previous}</td><td>${month}</td></tr></tfoot>
       </table>
-      <p class="employment-note">仅统计采集时仍在招且能按标题归类的社招公告。按最近更新日期分组统计，近 30 天包含近 7 天。0 表示样本中未匹配到公告。不能代表全行业就业，也不能用于推算录用人数。</p>
+      <p class="employment-note">仅统计采集时仍在招且能按标题归类的研发相关公告。有更新时间的岗位按最近更新日期分组，近 30 天包含近 7 天；米哈游等仅提供在招列表的岗位只计入近 30 天。拼多多为官网公开的校招池。唯品会、虎牙、欢聚待接入公开接口。0 表示未匹配到公告。不能代表全行业就业。</p>
       <details class="job-sources">
         <summary>查看招聘来源${matching.length ? '和职位示例' : ''} ${icon('down', 15)}</summary>
         <p class="employment-note">采集于 ${stamp(hiring.asOf)}（北京时间）</p>

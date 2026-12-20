@@ -19,7 +19,7 @@ test('Chinese boards aggregate by Beijing windows and classify titles', async ()
                 PostId: '1',
                 RecruitPostName: '前端开发工程师',
                 LastUpdateTime: '2026年12月17日',
-                PostURL: 'https://careers.tencent.com/jobdesc.html?postId=1',
+                PostURL: 'http://careers.tencent.com/jobdesc.html?postId=1',
               },
               {
                 PostId: '2',
