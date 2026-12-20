@@ -109,7 +109,7 @@ const reports = (() => {
   const boardURL = (v) => typeof v === 'string' && /^https:\/\/jobs\.ashbyhq\.com\/[\w-]+(?:\/[\w-]+)?\/?$/.test(v);
   const cnBoardURL = (v) =>
     typeof v === 'string' &&
-    /^https:\/\/(?:careers\.tencent\.com|talent\.alibaba\.com|hr\.163\.com|jobs\.bytedance\.com|jobs\.mihoyo\.com|careers\.pinduoduo\.com|hr\.huya\.com|hr\.vip\.com|careers\.joyy\.com)(?:\/|$)/.test(v);
+    /^https:\/\/(?:careers\.tencent\.com|talent\.alibaba\.com|hr\.163\.com|jobs\.bytedance\.com|jobs\.mihoyo\.com|careers\.pinduoduo\.com|hr\.huya\.com|hr\.vip\.com|careers\.joyy\.com|www\.joyy\.com)(?:\/|$)/.test(v);
   function marketFigure(market, day) {
     const { dates, values } = market ?? {};
     if (!Array.isArray(dates) || !Array.isArray(values) || dates.length !== 31 || values.length !== 31 ||
@@ -243,11 +243,7 @@ const reports = (() => {
       ${market || '<p class="employment-note">本期暂无完整的美国软件开发职位指数。</p>'}
       ${hiring || '<p class="employment-note">本期未取得有效的海外企业招聘样本。</p>'}
       ${hiringCn || '<p class="employment-note">本期未取得有效的国内企业招聘样本。</p>'}
-      ${career ? `<div class="career-advice">
-        <h3>技能取舍</h3><p>${esc(career.skills)} ${links(career.refs)}</p>
-        <h3>本周求职行动</h3><p>${esc(career.plan)} ${links(career.refs)}</p>
-      </div>
-      <div class="career-roles" id="roles">
+      ${career ? `<div class="career-roles" id="roles">
         <div class="employment-title"><h3>六类岗位的影响与实践</h3><span>点击岗位展开建议</span></div>
         ${career.roles.map((r, i) => `<details class="role-reading"${i ? '' : ' open'}>
           <summary>${esc(r.name)}${icon('down', 17)}</summary>

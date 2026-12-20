@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { build } from '../lib/store.mjs';
 import { SOURCES } from '../lib/feeds.mjs';
+import { collectHiringCn, currentHiringCn } from '../lib/hiring-cn.mjs';
 
 const instant = Date.parse('2026-12-16T00:00:00+08:00');
 const item = {
@@ -135,6 +136,56 @@ test('capture employment data only for the latest eligible day and retry only th
   await build({ ...settings, now: now + 86400000 });
   assert.equal(jobs, 2);
   assert.equal(index, 1);
+});
+
+test('refresh the current domestic sample when the archived company list is outdated', async (t) => {
+  const opts = await workspace(t);
+  const now = Date.parse('2026-12-15T00:17:00Z');
+  const hiringCn = await collectHiringCn({
+    date: '2026-12-14',
+    now,
+    fetchImpl: async (url) => {
+      if (String(url).startsWith('https://careers.tencent.com/')) {
+        return Response.json({
+          Data: {
+            Posts: [
+              {
+                PostId: '9',
+                RecruitPostName: '后端开发工程师',
+                LastUpdateTime: '2026年12月14日',
+                PostURL: 'https://careers.tencent.com/jobdesc.html?postId=9',
+              },
+            ],
+          },
+        });
+      }
+      return new Response(null, { status: 503 });
+    },
+  });
+  assert.ok(currentHiringCn(hiringCn, '2026-12-14'));
+  let reads = 0;
+  const settings = {
+    ...opts,
+    now,
+    collector: fixture([item]),
+    hiringCnCollector: async () => {
+      reads++;
+      return hiringCn;
+    },
+  };
+  await build(settings);
+  const path = join(opts.dir, 'cache.json');
+  const cache = JSON.parse(await readFile(path, 'utf8'));
+  cache.daily[0].hiringCn = {
+    ...hiringCn,
+    sources: hiringCn.sources.filter((s) => ['腾讯', '阿里巴巴', '网易', '字节跳动'].includes(s.name)),
+  };
+  cache.employmentAttempts = { date: '2026-12-14', count: 2 };
+  await writeFile(path, JSON.stringify(cache));
+  const refreshed = await build(settings);
+  assert.equal(reads, 2);
+  assert.equal(refreshed.daily[0].hiringCn.sources.length, hiringCn.sources.length);
+  assert.ok(currentHiringCn(refreshed.daily[0].hiringCn, '2026-12-14'));
 });
 
 test('upgrade the current legacy edition exactly once, keep its original stories and retain the old guide on failure', async (t) => {

@@ -46,9 +46,8 @@ test('Markdown includes career actions, cited role analysis, dated sample counts
   const md = await render(t, { analysis: { ...guide, career }, hiring, market });
   assert.match(md, /## 程序员就业趋势[\s\S]*## 1\. 构建工具/);
   assert.doesNotMatch(md, /程序员指南/);
-  for (const value of [career.outlook, career.skills, career.plan]) {
-    assert.ok(md.includes(value + ' [原文 02](https://example.org/news/1) [原文 01](https://example.org/news/0)'));
-  }
+  assert.ok(md.includes(career.outlook + ' [原文 02](https://example.org/news/1) [原文 01](https://example.org/news/0)'));
+  assert.doesNotMatch(md, /技能取舍|求职行动/);
   for (const [i, name] of names.entries()) {
     assert.ok(md.includes('| ' + name + ' | 排查故障 | 调试报告 | [原文 0' + (i % 2 + 1) + ']'));
   }

@@ -131,7 +131,7 @@ test('Agent text cannot inject HTML or Markdown into career role readings', asyn
   const { html, markdown } = await render(t, { ...analysis, career }, { ...issue, hiring });
   for (const text of [html, markdown]) {
     assert.doesNotMatch(text, /<script>/);
-    assert.ok(text.match(/&lt;script&gt;/g).length >= 14);
+    assert.ok(text.match(/&lt;script&gt;/g).length >= 13);
   }
   assert.doesNotMatch(markdown, /!\[image\]/);
 });
@@ -158,9 +158,9 @@ const hiring = {
 test('employment report exposes navigable sections, dated evidence, roles and job links', async (t) => {
   const { html, markdown } = await render(t, { ...analysis, career }, { ...issue, market, hiring });
   for (const out of [html, markdown]) {
-    for (const text of [career.outlook, career.skills, career.plan, '2026-12-01', '-3.00', '0.00', 'AI Engineer'])
+    for (const text of [career.outlook, '2026-12-01', '-3.00', '0.00', 'AI Engineer'])
       assert.ok(out.includes(text), text);
-    assert.doesNotMatch(out, /程序员指南/);
+    assert.doesNotMatch(out, /程序员指南|技能取舍|本周求职行动/);
   }
   assert.ok(markdown.indexOf('程序员就业趋势') < markdown.indexOf('## 1.'));
   assert.ok(html.indexOf('程序员就业趋势') < html.indexOf('构建工具'));

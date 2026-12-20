@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { collectHiringCn, validHiringCn } from '../lib/hiring-cn.mjs';
+import { collectHiringCn, currentHiringCn, validHiringCn } from '../lib/hiring-cn.mjs';
 
 const date = '2026-12-17';
 const now = Date.parse('2026-12-18T00:00:00Z');
@@ -78,6 +78,13 @@ test('invalid archives and mismatched job links are rejected', async () => {
     },
   });
   assert.ok(validHiringCn(good, date));
+  assert.ok(currentHiringCn(good, date));
+  const archived = structuredClone(good);
+  archived.sources = archived.sources.filter((s) =>
+    ['腾讯', '阿里巴巴', '网易', '字节跳动'].includes(s.name),
+  );
+  assert.ok(validHiringCn(archived, date));
+  assert.equal(currentHiringCn(archived, date), false);
   for (const damage of [
     (d) => (d.sources[0].url = 'https://evil.invalid/'),
     (d) => (d.examples[0].url = 'https://careers.tencent.com.evil.test/x'),
