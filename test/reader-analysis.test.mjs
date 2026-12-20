@@ -155,7 +155,7 @@ test('an unusable sample or invalid career citation never hides the rest of the 
     ...hiring, sources: [{ ...hiring.sources[0], url: 'https://jobs.ashbyhq.com.evil.test/abc' }],
   } });
   assert.doesNotMatch(html, /evil\.test|AI Engineer|class="role-reading"|工具可以自动/);
-  assert.match(html, /未取得有效的企业招聘样本/);
+  assert.match(html, /未取得有效的海外企业招聘样本/);
   assert.match(html, /美国软件开发在招职位指数/);
   assert.match(html, /程序员指南/);
 });

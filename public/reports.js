@@ -107,6 +107,9 @@ const reports = (() => {
   // The mirror can also be read straight from snapshot.js, without a network request.
   const roleLabels = ['前端', '后端', '客户端', '测试', '架构', 'AI 应用'];
   const boardURL = (v) => typeof v === 'string' && /^https:\/\/jobs\.ashbyhq\.com\/[\w-]+(?:\/[\w-]+)?\/?$/.test(v);
+  const cnBoardURL = (v) =>
+    typeof v === 'string' &&
+    /^https:\/\/(?:careers\.tencent\.com|talent\.alibaba\.com|hr\.163\.com|jobs\.bytedance\.com)(?:\/|$)/.test(v);
   function marketFigure(market, day) {
     const { dates, values } = market ?? {};
     if (!Array.isArray(dates) || !Array.isArray(values) || dates.length !== 31 || values.length !== 31 ||
@@ -186,10 +189,48 @@ const reports = (() => {
     </section>`;
   }
 
+  function hiringCnFigure(hiring, day) {
+    if (!hiring || !validTime(hiring.asOf)) return '';
+    const { roles, sources, examples, week, previous, month } = hiring;
+    if (!Array.isArray(roles) || roles.length !== roleLabels.length ||
+        !roles.every((r, i) => r?.name === roleLabels[i]) ||
+        !['week', 'previous', 'month'].every((key) =>
+          roles.every((r) => Number.isSafeInteger(r[key]) && r[key] >= 0) &&
+          roles.reduce((total, r) => total + r[key], 0) === hiring[key]) ||
+        !Array.isArray(sources) || !sources.length || !sources.every((s) => s?.name && cnBoardURL(s.url)) ||
+        !Array.isArray(examples)) return '';
+    const active = sources.filter((s) => s.ok);
+    if (!active.length) return '';
+    const skipped = sources.filter((s) => !s.ok);
+    const peak = Math.max(...roles.map((r) => r.month), 1);
+    const matching = examples.filter((e) => e?.title && validTime(e.date) && cnBoardURL(e.url) &&
+      active.some((s) => e.company === s.name));
+    const bars = roles.map((r) =>
+      `<tr><th scope="row">${r.name}</th><td>${r.week}</td><td>${r.previous}</td>
+       <td><div class="month-cell"><span aria-hidden="true"><i style="width:${(100 * r.month / peak).toFixed(2)}%"></i></span>${r.month}</div></td></tr>`).join('');
+    return `<section class="employment-sample employment-sample-cn">
+      <div class="employment-title"><h3>国内科技公司在招公告</h3><span>截至 ${esc(day)} · ${active.length} 家公司</span></div>
+      <table class="role-counts">
+        <thead><tr><th scope="col">岗位方向</th><th scope="col">近 7 天</th><th scope="col">此前 7 天</th><th scope="col">近 30 天</th></tr></thead>
+        <tbody>${bars}</tbody>
+        <tfoot><tr><th scope="row">合计</th><td>${week}</td><td>${previous}</td><td>${month}</td></tr></tfoot>
+      </table>
+      <p class="employment-note">仅统计采集时仍在招且能按标题归类的社招公告。按最近更新日期分组统计，近 30 天包含近 7 天。0 表示样本中未匹配到公告。不能代表全行业就业，也不能用于推算录用人数。</p>
+      <details class="job-sources">
+        <summary>查看招聘来源${matching.length ? '和职位示例' : ''} ${icon('down', 15)}</summary>
+        <p class="employment-note">采集于 ${stamp(hiring.asOf)}（北京时间）</p>
+        <div class="board-links">${active.map((s) => `<a href="${esc(s.url)}" ${external}>${esc(s.name)} ${icon('external', 12)}</a>`).join('')}</div>
+        ${skipped.length ? `<p class="employment-note">数据暂缺，未计入本期的公司有 ${skipped.map((s) => esc(s.name)).join('、')}。</p>` : ''}
+        ${matching.map((e) => `<a class="job-example" href="${esc(e.url)}" ${external}><span>${esc(shortDate(e.date))} · ${esc(e.role)} · ${esc(e.company)}</span><b>${esc(e.title)} ${icon('external', 13)}</b></a>`).join('')}
+      </details>
+    </section>`;
+  }
+
   function employmentReport(issue, career, links) {
     const market = marketFigure(issue.market, issue.date);
     const hiring = hiringFigure(issue.hiring, issue.date);
-    if (!career && !market && !hiring) return '';
+    const hiringCn = hiringCnFigure(issue.hiringCn, issue.date);
+    if (!career && !market && !hiring && !hiringCn) return '';
     return `<section class="dev-guide employment" id="career" aria-labelledby="employment-title">
       <div class="guide-heading">
         <h2 id="employment-title">${icon('trending', 21)}程序员就业趋势</h2>
@@ -200,7 +241,8 @@ const reports = (() => {
         ? `<p class="career-summary"><strong>工作与求职</strong>${esc(career.outlook)} ${links(career.refs)}</p>`
         : '<p class="guide-note">本期暂未生成 AI 岗位分析，以下为公开招聘数据。</p>'}
       ${market || '<p class="employment-note">本期暂无完整的美国软件开发职位指数。</p>'}
-      ${hiring || '<p class="employment-note">本期未取得有效的企业招聘样本。</p>'}
+      ${hiring || '<p class="employment-note">本期未取得有效的海外企业招聘样本。</p>'}
+      ${hiringCn || '<p class="employment-note">本期未取得有效的国内企业招聘样本。</p>'}
       ${career ? `<div class="career-advice">
         <h3>技能取舍</h3><p>${esc(career.skills)} ${links(career.refs)}</p>
         <h3>本周求职行动</h3><p>${esc(career.plan)} ${links(career.refs)}</p>

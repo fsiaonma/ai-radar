@@ -3,6 +3,7 @@ import { cp, copyFile, mkdir, readFile, writeFile, appendFile, stat, rename, rm 
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { validHiring } from '../lib/hiring.mjs';
+import { validHiringCn } from '../lib/hiring-cn.mjs';
 import { validMarket } from '../lib/market.mjs';
 import { runRadar } from '../lib/run.mjs';
 import { validateAnalysis } from '../dist/analysis/analyst.js';
@@ -40,6 +41,7 @@ export async function validate(dir) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(edition.date) || !edition.stories.length) throw new Error('日报异常');
     if (edition.market && !validMarket(edition.market, edition.date)) throw new Error('日报就业指数无效');
     if (edition.hiring && !validHiring(edition.hiring, edition.date)) throw new Error('日报招聘样本无效');
+    if (edition.hiringCn && !validHiringCn(edition.hiringCn, edition.date)) throw new Error('日报国内招聘样本无效');
     if (edition.analysis) {
       const { generatedAt, ...guide } = edition.analysis;
       if (!Number.isFinite(Date.parse(generatedAt))) throw new Error('程序员指南时间无效');
@@ -130,7 +132,8 @@ export async function makePages({
         ' 期。' +
         (issue.analysis ? '已附程序员指南。' : '本期为基础日报。') +
         (issue.analysis?.career ? '已生成六类岗位解读。' : '暂无 AI 就业解读。') +
-        (issue.hiring ? '近 30 日在招样本 ' + issue.hiring.month + ' 条。' : '') +
+        (issue.hiring ? '近 30 日海外在招样本 ' + issue.hiring.month + ' 条。' : '') +
+        (issue.hiringCn ? '国内在招样本 ' + issue.hiringCn.month + ' 条。' : '') +
         (issue.market ? '招聘指数截至 ' + issue.market.dates.at(-1) + '。' : '')
       : '暂无符合日期的日报。') +
     '\n\nGitHub 热榜 · ' +
