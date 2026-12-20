@@ -14,3 +14,8 @@ site/
 .elpis/
 logs/
 config/config.local.js
+data/cognition/
+public/cognition.json
+public/cognition.js
+public/research/
+public/briefs/

@@ -1,0 +1,592 @@
+[
+ {
+  "id": "programmer-career-20261220T185554Z",
+  "at": "2026-12-20T18:55:54.204Z",
+  "signals": [],
+  "quarantined": 0,
+  "outcome": "updated",
+  "summary": "本轮无新 signals，主动检索后外部来源次数迅速耗尽，只拿到 InfoQ 两篇与 AICon 一篇。证据显示审查与治理正被显式化为规范文件和 Policy-as-Code，J1、J2 方向不变；招聘、初级工程师路径仍只有社区讨论，没有可核对数据。",
+  "evidence": [
+   "E734647c9cc",
+   "Ec0576e7b1b",
+   "Ed4c60e0cdf",
+   "Ec40cf6b55d",
+   "Ea278c09753"
+  ],
+  "applied": [
+   {
+    "kind": "judgment",
+    "target": "J2",
+    "type": "reinforced",
+    "evolution": "V4"
+   },
+   {
+    "kind": "judgment",
+    "target": "J1",
+    "type": "reinforced",
+    "evolution": "V5"
+   },
+   {
+    "kind": "blindSpot",
+    "type": "added"
+   },
+   {
+    "kind": "blindSpot",
+    "type": "added"
+   },
+   {
+    "kind": "blindSpot",
+    "type": "added"
+   },
+   {
+    "kind": "blindSpot",
+    "type": "added"
+   },
+   {
+    "kind": "question",
+    "target": "Q7",
+    "type": "added"
+   },
+   {
+    "kind": "question",
+    "target": "Q8",
+    "type": "added"
+   }
+  ],
+  "rejected": [
+   {
+    "ref": "f1",
+    "kind": "fact",
+    "statement": "Kiro 团队将 Coding Agent 升级为支持长期任务执行、多 Agent 协作与知识沉淀的 Software Factory 工程系统，并称当前 85% 待办任务已生成 PR。",
+    "code": "REVIEW",
+    "reason": "复核未通过：引用为厂商自述，85% 数据无独立核实且未说明统计口径和范围，作为 fact 陈述应明确限定为「Kiro 方面称」，不宜当作客观事实。"
+   },
+   {
+    "ref": "f2",
+    "kind": "fact",
+    "statement": "Kiro 允许团队用 REVIEW.md 与 REVIEW_RULES.yaml 配置审查规范，并通过 Policy-as-Code 声明式策略管理 Agent 可用的模型、MCP Server、Shell 命令、文件访问权限与沙箱环境。",
+    "code": "REVIEW",
+    "reason": "复核未通过：两条证据同源 infoq.cn，属同一厂商产品介绍；且原始引文只提到 Policy-as-Code，未直接出现「Kiro Governance Language」这一名称，该细节超出证据。"
+   },
+   {
+    "ref": "f3",
+    "kind": "fact",
+    "statement": "AICon 北京站的主旨演讲认为，岗位内任务组合先变化，研发时间从编码测试转向需求定义与结果判断。",
+    "code": "REVIEW",
+    "reason": "复核未通过：原文仅为会议观点（kind=opinion），且未指明具体演讲者或场次，「主旨演讲认为」为证据未直接支撑的补充，应改为「会议提及」等保守表述。"
+   }
+  ],
+  "review": "done",
+  "durationMs": 22427,
+  "tools": [
+   {
+    "tool": "search_external",
+    "query": "AI coding assistants productivity study randomized trial software engineers"
+   },
+   {
+    "tool": "search_external",
+    "query": "impact of AI coding tools on entry-level software engineers hiring"
+   },
+   {
+    "tool": "search_signals",
+    "query": "初级工程师 招聘 应届生 AI 编程"
+   },
+   {
+    "tool": "search_signals",
+    "query": "AI Agent 工程 落地 岗位 人才"
+   },
+   {
+    "tool": "search_external",
+    "query": "software engineering AI agents evaluation benchmark"
+   },
+   {
+    "tool": "search_external",
+    "query": "AI coding agents junior developers hiring"
+   },
+   {
+    "tool": "read_source",
+    "ref": "S8"
+   },
+   {
+    "tool": "read_source",
+    "ref": "S2"
+   },
+   {
+    "tool": "read_source",
+    "ref": "S6"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S8"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S8"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S8"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S8"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S6"
+   }
+  ],
+  "usage": {
+   "inputTokens": 34455,
+   "outputTokens": 3222,
+   "totalTokens": 37677
+  },
+  "elpis": {
+   "research": "ceca4752-2a06-48fb-8201-acaed3726f93",
+   "steps": [
+    {
+     "type": "plan",
+     "iteration": 1
+    },
+    {
+     "type": "skill",
+     "iteration": 1,
+     "name": "search_signals",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 1,
+     "name": "search_external",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 1,
+     "name": "search_external",
+     "ok": true
+    },
+    {
+     "type": "plan",
+     "iteration": 2
+    },
+    {
+     "type": "skill",
+     "iteration": 2,
+     "name": "search_signals",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 2,
+     "name": "search_external",
+     "ok": false
+    },
+    {
+     "type": "skill",
+     "iteration": 2,
+     "name": "search_external",
+     "ok": false
+    },
+    {
+     "type": "plan",
+     "iteration": 3
+    },
+    {
+     "type": "skill",
+     "iteration": 3,
+     "name": "read_source",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 3,
+     "name": "read_source",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 3,
+     "name": "read_source",
+     "ok": true
+    },
+    {
+     "type": "plan",
+     "iteration": 4
+    },
+    {
+     "type": "skill",
+     "iteration": 4,
+     "name": "record_evidence",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 4,
+     "name": "record_evidence",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 4,
+     "name": "record_evidence",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 4,
+     "name": "record_evidence",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 4,
+     "name": "record_evidence",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 4,
+     "name": "record_evidence",
+     "ok": false
+    },
+    {
+     "type": "skill",
+     "iteration": 4,
+     "name": "record_evidence",
+     "ok": false
+    },
+    {
+     "type": "skill",
+     "iteration": 4,
+     "name": "record_evidence",
+     "ok": false
+    },
+    {
+     "type": "skill",
+     "iteration": 4,
+     "name": "record_evidence",
+     "ok": false
+    },
+    {
+     "type": "plan",
+     "iteration": 5
+    },
+    {
+     "type": "final",
+     "iteration": 5
+    }
+   ],
+   "assertions": {
+    "pass": true
+   },
+   "review": "5cfdf66b-02a4-480a-b973-fbb2340365c8"
+  }
+ },
+ {
+  "id": "programmer-career-20261220T183425Z",
+  "at": "2026-12-20T18:34:25.873Z",
+  "signals": [
+   {
+    "itemId": "79d2f71d8c998b2c71",
+    "title": "America’s Industrial Expansion Accelerates With NVIDIA and Partners, Supporting Chip Production, Jobs and Local Suppliers",
+    "url": "https://blogs.nvidia.com/blog/america-industrial-expansion-chip-production-jobs-local-suppliers/"
+   },
+   {
+    "itemId": "6681973aaab4976f0c",
+    "title": "How agents are reshaping software engineering",
+    "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/"
+   },
+   {
+    "itemId": "6be085b0e8673bab9f",
+    "title": "Android App 接入 AI Agent 没那么简单：一位 Android 开发者的踩坑实录",
+    "url": "https://www.infoq.cn/article/hGGePA7XF9DzyStkBjKj"
+   },
+   {
+    "itemId": "458d5dc73e11396724",
+    "title": "Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA",
+    "url": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/"
+   },
+   {
+    "itemId": "51365ddc70bc8e1ad7",
+    "title": "NVIDIA GeoNeMo Helps Developers Build Agents to Speed Geospatial Intelligence from Earth to Orbit",
+    "url": "https://blogs.nvidia.com/blog/geonemo-open-toolkit/"
+   }
+  ],
+  "quarantined": 0,
+  "outcome": "updated",
+  "summary": "本轮证据主要来自厂商自述、开发者实践和预印本，说明 Agent 已能承担跨仓库的多步实现，而价值重心转向让代码库可验证、事前规定行为并验收结果；但招聘、岗位结构与初级工程师路径方面几乎没有可核对的公开数据，相关判断只能维持为低置信度的假设。",
+  "evidence": [
+   "E1ebe810bbb",
+   "Eeec2b89b48",
+   "E3169c32683",
+   "Ef4d19e2787",
+   "E55115a1b25",
+   "E6b7b65c4a1",
+   "E27ca900ca9",
+   "Ed9cfa792b7"
+  ],
+  "applied": [
+   {
+    "kind": "judgment",
+    "target": "J1",
+    "type": "formed",
+    "evolution": "V1"
+   },
+   {
+    "kind": "judgment",
+    "target": "J2",
+    "type": "formed",
+    "evolution": "V2"
+   },
+   {
+    "kind": "fact",
+    "target": "F1",
+    "type": "added"
+   },
+   {
+    "kind": "fact",
+    "target": "F2",
+    "type": "added"
+   },
+   {
+    "kind": "hypothesis",
+    "target": "H1",
+    "type": "supported",
+    "evolution": "V3"
+   },
+   {
+    "kind": "blindSpot",
+    "type": "added"
+   },
+   {
+    "kind": "blindSpot",
+    "type": "added"
+   },
+   {
+    "kind": "blindSpot",
+    "type": "added"
+   },
+   {
+    "kind": "blindSpot",
+    "type": "added"
+   },
+   {
+    "kind": "question",
+    "target": "Q5",
+    "type": "added"
+   },
+   {
+    "kind": "question",
+    "target": "Q6",
+    "type": "added"
+   }
+  ],
+  "rejected": [
+   {
+    "ref": "f1",
+    "kind": "fact",
+    "statement": "有 Android 开发者记录了 Agent 能发现并调用其开放的应用函数，但会传入语法合法、语义无意义的参数，需要开发者以元数据与 KDoc 显式定义约束并核查。",
+    "code": "REVIEW",
+    "reason": "复核未通过：引文只直接支持“Agent 传入语法合法但语义无意义的参数”，能发现调用经原文提及但约束由元数据与 KDoc 显式定义是原文未直接陈述的推断，应删去细节。"
+   },
+   {
+    "ref": "f3",
+    "kind": "fact",
+    "statement": "一项预注册研究评估了从编码 Agent 实际失误日志中提炼的行动规则，考察其合规性、迁移性与评审可靠性。",
+    "code": "REVIEW",
+    "reason": "复核未通过：原文明确说框架本身“not itself preregistered”，仅基于两项此前预注册研究综合而成，陈述“一项预注册研究评估”易被误读为评估本身已预注册，需改述。"
+   }
+  ],
+  "review": "done",
+  "durationMs": 20111,
+  "tools": [
+   {
+    "tool": "read_source",
+    "ref": "S2"
+   },
+   {
+    "tool": "read_source",
+    "ref": "S3"
+   },
+   {
+    "tool": "search_external",
+    "query": "AI coding agents junior developers hiring software engineering jobs"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S2"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S2"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S2"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S3"
+   },
+   {
+    "tool": "search_signals",
+    "query": "AI 编程 初级工程师 招聘 岗位"
+   },
+   {
+    "tool": "search_signals",
+    "query": "AI coding agents 生产力 研究 提升 代码审查"
+   },
+   {
+    "tool": "search_external",
+    "query": "AI agents software engineering task automation benchmark real repositories"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S17"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S21"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S18"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S14"
+   }
+  ],
+  "usage": {
+   "inputTokens": 29111,
+   "outputTokens": 3455,
+   "totalTokens": 32566
+  },
+  "elpis": {
+   "research": "3c74eda8-120b-451c-aea8-51dcb41247d0",
+   "steps": [
+    {
+     "type": "plan",
+     "iteration": 1
+    },
+    {
+     "type": "skill",
+     "iteration": 1,
+     "name": "search_external",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 1,
+     "name": "read_source",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 1,
+     "name": "read_source",
+     "ok": true
+    },
+    {
+     "type": "plan",
+     "iteration": 2
+    },
+    {
+     "type": "skill",
+     "iteration": 2,
+     "name": "record_evidence",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 2,
+     "name": "record_evidence",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 2,
+     "name": "record_evidence",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 2,
+     "name": "record_evidence",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 2,
+     "name": "search_signals",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 2,
+     "name": "search_signals",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 2,
+     "name": "search_external",
+     "ok": true
+    },
+    {
+     "type": "plan",
+     "iteration": 3
+    },
+    {
+     "type": "skill",
+     "iteration": 3,
+     "name": "record_evidence",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 3,
+     "name": "record_evidence",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 3,
+     "name": "record_evidence",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 3,
+     "name": "record_evidence",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 3,
+     "name": "record_evidence",
+     "ok": false
+    },
+    {
+     "type": "skill",
+     "iteration": 3,
+     "name": "search_signals",
+     "ok": false
+    },
+    {
+     "type": "plan",
+     "iteration": 4
+    },
+    {
+     "type": "final",
+     "iteration": 4
+    }
+   ],
+   "assertions": {
+    "pass": true
+   },
+   "review": "0f1d3fdb-e102-41cf-8465-f9dbb073b430"
+  }
+ }
+]

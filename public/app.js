@@ -156,6 +156,7 @@ $('theme').onclick = () => {
   theme(d);
 };
 $('lens').innerHTML = icon('search', 17);
+let detailId = '';
 let route = 'home',
   cat = '全部',
   sort = '推荐',
@@ -677,8 +678,9 @@ function sources() {
 }
 function screen() {
   document.querySelectorAll('nav a').forEach((a) => {
-    a.classList.toggle('current', a.hash === '#' + route);
-    if (a.hash === '#' + route) a.setAttribute('aria-current', 'page');
+    const on = a.hash === '#' + (route === 'topic' ? 'insight' : route);
+    a.classList.toggle('current', on);
+    if (on) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
   const h = route === 'home' && !search.value.trim() && !filter;
@@ -718,8 +720,17 @@ function screen() {
     updated +
     (online ? icon('refresh', 14) : '') +
     '</button>';
+  const study =
+    route === 'insight'
+      ? cognition.home()
+      : route === 'topic'
+        ? cognition.topic(detailId)
+        : route === 'brief'
+          ? cognition.brief(detailId)
+          : '';
   root.innerHTML =
-    route === 'daily'
+    study ||
+    (route === 'daily'
       ? reports.daily()
       : route === 'trending'
         ? reports.trending()
@@ -732,7 +743,7 @@ function screen() {
               '<div class="layout">' +
               feed() +
               side() +
-              '</div>';
+              '</div>');
   const tab = root.querySelector('.tabs .active');
   if (tab)
     tab.parentElement.scrollLeft = Math.max(
@@ -864,7 +875,13 @@ function navigate() {
   } catch {}
   search.value = section === 'find' ? value : '';
   if (section === 'find' && [7, 30, 90].includes(Number(days))) period = Number(days);
-  route = ['home', 'sources', 'saved', 'radar', 'daily', 'trending'].includes(section) ? section : 'home';
+  // Cognition is the landing view; the news feed stays one tap away.
+  route = ['home', 'sources', 'saved', 'radar', 'daily', 'trending', 'insight', 'topic', 'brief'].includes(section)
+    ? section
+    : section || !cognition.available()
+      ? 'home'
+      : 'insight';
+  detailId = value;
   reports.navigate(route, value);
   if (section === 'source' && data.sources.some((s) => s.id === value)) {
     filter = value;
@@ -875,7 +892,11 @@ function navigate() {
     sort = '最新';
   }
   screen();
-  if (section === 'daily' && ['career', 'roles', 'stories'].includes(days) && $(days)) {
+  if (
+    ((section === 'daily' && ['career', 'roles', 'stories'].includes(days)) || section === 'topic') &&
+    /^[a-z]+$/.test(days || '') &&
+    $(days)
+  ) {
     $(days).scrollIntoView({ block: 'start' });
   } else window.scrollTo(0, 0);
 }
@@ -1088,6 +1109,20 @@ function validSnapshot(next) {
   );
 }
 let lastCheck = 0;
+// Research is published with the same build, so it is refreshed alongside the news snapshot.
+async function checkCognition() {
+  try {
+    const next = await request('cognition.json', {
+      mode: 'same-origin',
+      credentials: 'omit',
+      redirect: 'error',
+      signal: AbortSignal.timeout(20000),
+    });
+    return cognition.update(next) && ['insight', 'topic', 'brief'].includes(route);
+  } catch {
+    return false;
+  }
+}
 async function checkMirror(manual = false) {
   if (!mirror || updating || document.hidden) return;
   lastCheck = Date.now();
@@ -1115,6 +1150,8 @@ async function checkMirror(manual = false) {
     mirrorFailed = false;
     changed = next.lastAttempt !== data.lastAttempt || JSON.stringify(next) !== JSON.stringify(data);
     if (changed) data = window.RADAR = next;
+    // Redraw only when nothing is being read: an open quotation would otherwise snap shut.
+    if ((await checkCognition()) && !root.querySelector('details[open]')) changed = true;
     if (manual)
       toast(changed ? '已同步最新版本，最近成功采集于 ' + stamp(data.lastSuccess) : '当前已是最新发布版本');
   } catch {

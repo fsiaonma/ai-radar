@@ -5,11 +5,30 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { validHiring } from '../lib/hiring.mjs';
 import { validHiringCn } from '../lib/hiring-cn.mjs';
 import { validMarket } from '../lib/market.mjs';
-import { runRadar } from '../lib/run.mjs';
+import { runRadar, runResearch } from '../lib/run.mjs';
+import {
+  cognitionSnapshot,
+  failureReason,
+  loadTopics,
+  researchSummary,
+  validateCognition,
+  writeCognitionFiles,
+} from '../lib/cognition/index.mjs';
 import { validateAnalysis } from '../dist/analysis/analyst.js';
 import { publicDir, defaultData } from '../lib/store.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
-const assets = ['app.js', 'style.css', 'reports.js', 'reports.css', 'index.html', 'mark.svg', 'art', 'logos'];
+const assets = [
+  'app.js',
+  'style.css',
+  'reports.js',
+  'reports.css',
+  'cognition-view.js',
+  'cognition.css',
+  'index.html',
+  'mark.svg',
+  'art',
+  'logos',
+];
 export async function validate(dir) {
   const object = JSON.parse(await readFile(join(dir, 'latest.json'), 'utf8'));
   const raw = await readFile(join(dir, 'snapshot.js'), 'utf8');
@@ -58,6 +77,25 @@ export async function validate(dir) {
         throw new Error('热榜项目数据无效');
     }
   }
+  // Research is optional for a build, but what is published must be traceable.
+  let cognition;
+  try {
+    cognition = await readFile(join(dir, 'cognition.json'), 'utf8');
+  } catch (e) {
+    if (e.code !== 'ENOENT') throw e;
+  }
+  if (cognition) {
+    const script = await readFile(join(dir, 'cognition.js'), 'utf8');
+    if (
+      !script.startsWith('window.RADAR_COGNITION=') ||
+      script.includes('<') ||
+      JSON.stringify(JSON.parse(cognition)) !== JSON.stringify(JSON.parse(script.slice(23, -2)))
+    )
+      throw new Error('两种认知快照不一致');
+    const snapshot = validateCognition(JSON.parse(cognition));
+    for (const topic of snapshot.topics)
+      if (!(await stat(join(dir, 'research', topic.id + '.md'))).size) throw new Error('缺少议题研究文件');
+  }
   for (const file of [...assets, 'logos/LICENSE', 'art/sea.webp'])
     if (!(await stat(join(dir, file))).size) throw new Error(file + ' 为空');
   return object;
@@ -78,6 +116,7 @@ export async function makePages({
   collector,
   trendingCollector,
   now = Date.now(),
+  research = {},
 } = {}) {
   await mkdir(dir, { recursive: true });
   await copyFile(join(seed, 'curated.json'), join(dir, 'curated.json'));
@@ -108,6 +147,33 @@ export async function makePages({
     trendingCollector,
     now,
   });
+  // News first, then the Topic Agents read it. A research failure never blocks the news:
+  // the site is rebuilt from the cognition that was last persisted.
+  const cognitionDir = join(dir, 'cognition');
+  const topics = await loadTopics(research.topicsDir);
+  let studied = null;
+  try {
+    studied = await runResearch({
+      dir: cognitionDir,
+      out: stage,
+      seedDir: join(seed, 'cognition-seed'),
+      items: state.items,
+      now,
+      offline,
+      ...research,
+    });
+  } catch (error) {
+    console.warn(
+      (process.env.GITHUB_ACTIONS === 'true' ? '::warning title=议题研究::' : '') +
+        '议题研究任务未完成，沿用已保存的认知状态。',
+      failureReason(error),
+    );
+    try {
+      await writeCognitionFiles(stage, await cognitionSnapshot({ dir: cognitionDir, topics, now }));
+    } catch {
+      console.warn('已保存的认知状态无法读取，本次只发布资讯。');
+    }
+  }
   const ok = state.sources.filter((s) => s.ok);
   const failed = state.sources.filter((s) => !s.ok);
   const issue = state.daily[0];
@@ -146,7 +212,11 @@ export async function makePages({
           ' 个项目，采集于 ' +
           chart.lastSuccess
         : '暂无记录。');
+  const researchNote = studied
+    ? researchSummary(studied, topics)
+    : '- 议题研究任务未完成，沿用已保存的认知状态。';
   console.log(message);
+  console.log('议题研究\n' + researchNote);
   if (
     process.env.GITHUB_STEP_SUMMARY &&
     process.argv[1] &&
@@ -160,6 +230,8 @@ export async function makePages({
         (failed.length
           ? '未成功的来源包括 ' + failed.map((s) => s.name).join('、') + '。'
           : '所有来源响应成功。') +
+        '\n\n## 议题研究\n\n' +
+        researchNote +
         '\n',
     );
   }

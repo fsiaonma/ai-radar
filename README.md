@@ -1,8 +1,135 @@
 # AI Radar
 
-[资讯首页](https://fsiaonma.github.io/ai-radar/) · [AI 行业日报](https://fsiaonma.github.io/ai-radar/#daily) · [GitHub 开源热榜](https://fsiaonma.github.io/ai-radar/#trending) · [采集和发布记录](https://github.com/fsiaonma/ai-radar/actions/workflows/update-news.yml) · [最新数据 JSON](https://fsiaonma.github.io/ai-radar/latest.json)
+[行业认知](https://fsiaonma.github.io/ai-radar/#insight) · [研究简报](https://fsiaonma.github.io/ai-radar/#brief) · [最新资讯](https://fsiaonma.github.io/ai-radar/#home) · [AI 行业日报](https://fsiaonma.github.io/ai-radar/#daily) · [GitHub 开源热榜](https://fsiaonma.github.io/ai-radar/#trending) · [运行记录](https://github.com/fsiaonma/ai-radar/actions/workflows/update-news.yml) · [认知快照 JSON](https://fsiaonma.github.io/ai-radar/cognition.json)
 
-AI Radar 是基于 [Elpis](https://github.com/fsiaonma/elpis) 的中文 AI 资讯站，面向开发者，尤其是正在转向 AI 应用开发的程序员。Elpis Job 负责采集、出刊和热榜更新。行业分析师 Agent 根据当期报道提出小范围实验，给出验收方法和原文引用。
+AI Radar 是基于 [Elpis](https://github.com/fsiaonma/elpis) 的 AI 行业认知引擎，面向开发者，尤其是正在转向 AI 应用开发的程序员。它仍然每小时采集 50 个来源的资讯、出日报和热榜，但这些资讯现在是原料：每个长期议题由一个 Topic Agent 负责，它读新资讯、核对原文、和自己已有的判断对比，只在证据足够时更新认知，并把每次变化连同证据记录下来。
+
+整套系统只用 GitHub：Actions 定时运行，认知状态存在仓库的 `radar-cognition` 分支，Pages 发布静态站，Secrets 保管模型密钥。没有服务器和数据库。
+
+## 认知引擎怎么工作
+
+```
+资讯采集 → 议题关联 → Agent 自主研究 → 证据提取与验证 → 历史认知对比
+        → 认知更新或修正 → 持久化认知状态 → 发布研究成果
+```
+
+| 环节 | 做什么 | 代码 |
+|---|---|---|
+| 感知 | 按议题的关键词范围给资讯打分，跳过已读条目，每个来源最多取 3 条，疑似提示词注入的条目直接隔离 | [perceive.mjs](lib/cognition/perceive.mjs) |
+| 记忆 | 每轮开始时把上一轮的判断、假设、争议、盲区和待研究问题交给 Agent，细节由它用 `recall_cognition` 按需读取 | [state.mjs](lib/cognition/state.mjs)、[session.mjs](lib/cognition/session.mjs) |
+| 研究 | Agent 自己决定读哪篇原文、是否检索资料库、Hacker News 或 arXiv 来补充证据 | [tools.mjs](lib/cognition/tools.mjs) |
+| 验证 | 证据必须是原文的逐字引文，程序在来源文本中核对后才登记，并记下来源、日期、是否过期和独立来源标识 | [evidence.mjs](lib/cognition/evidence.mjs) |
+| 推理 | Agent 对每个已有判断给出保留、佐证、补充、质疑、推翻或撤销，并写明原因 | [topic-agent.ts](app/cognition/topic-agent.ts) |
+| 演进 | 独立的复核 Agent 逐条检查引文是否支撑变化，之后由确定性的门控决定是否采纳 | [evolve.mjs](lib/cognition/evolve.mjs) |
+| 反思 | Agent 列出盲区和下一轮要回答的问题，它们成为下一轮的研究任务 | [cycle.mjs](lib/cognition/cycle.mjs) |
+
+模型只负责提出变化，是否写入认知由程序决定，而且程序只会让结论更保守：
+
+- 没有本轮新登记的引文，任何判断都不会改动。Agent 可以回答「暂无足够证据更新认知」，这一轮会如实记为未更新。
+- 置信度由独立来源数封顶：1 个来源最高为低，2 个为中，3 个及以上才允许高。同一域名、同一 GitHub 组织、同一篇论文算一个来源。
+- 推翻或撤销已有判断，需要至少 2 个独立来源的反面证据，并且复核 Agent 同意。条件不足时降为「受到挑战」，并把分歧记为一条争议。复核不可用时不允许推翻。
+- 陈述里出现的数字必须能在所引的引文中找到。事实只能由标注为事实的引文支撑。
+- 每次变化写入演变记录：原判断、新判断、变化原因、证据编号、不确定性、复核意见和时间。
+
+### 认知档案
+
+每个议题一份结构化档案，存放在 `topics/<id>/state.json`，与 `evidence.json`（证据）和 `runs.json`（研究记录）放在一起。
+
+| 内容 | 说明 |
+|---|---|
+| 议题定义与研究目标 | 来自议题配置 |
+| 当前核心判断 | 类型为推断，带置信度、支持证据、反面证据和不确定性 |
+| 已知事实 | 每条至少一条事实类引文 |
+| 尚未验证的假设 | 分为推断、预测、观点，来源标明是议题设定、Agent 还是人工 |
+| 相互冲突的证据 | 包括 Agent 想推翻但证据不足的情况 |
+| 认知盲区与待研究问题 | 下一轮的研究方向 |
+| 认知演变历史 | 形成、佐证、修订、受到挑战、出现争议、推翻、撤销 |
+| 最近一次研究 | 结果、摘要、读取的资讯数、新证据数、被拦截的提议和 Token 用量 |
+
+### 议题
+
+内置五个议题，配置在 [config/topics](config/topics)：AI 时代程序员的职业出路、AI Coding 与软件工程范式演进、AI Agent 技术与工程体系演进、全球大模型能力与竞争格局、AI 原生应用与商业模式演进。
+
+新增议题只需要在该目录加一个 JSON 文件，不改代码。构建时 [topic-agents.mjs](scripts/topic-agents.mjs) 为每个文件生成一个 Elpis Agent。
+
+```json
+{
+  "id": "edge-ai",
+  "title": "端侧 AI",
+  "definition": "模型在手机和个人电脑上的本地运行。",
+  "goal": "判断端侧推理何时成为默认选择。",
+  "coreQuestions": ["哪些任务已经适合在端侧完成？"],
+  "scope": {
+    "description": "端侧模型、推理框架和芯片。",
+    "include": [{ "term": "on-device", "weight": 2 }, "端侧"],
+    "exclude": [],
+    "excludeSources": ["arxiv-cv"]
+  },
+  "cadenceHours": 24,
+  "priors": ["可选：作为待验证假设进入档案的起始观点"]
+}
+```
+
+`cadenceHours` 是研究间隔，`scope.include` 决定哪些资讯与议题相关，`enabled: false` 可以停用一个议题。
+
+### 人工问题、判断和反馈
+
+在 [config/research-input.json](config/research-input.json) 追加条目，下一轮研究会读到。`type` 可以是 `question`、`judgment` 或 `feedback`，`topic` 填议题 id 或 `*`。
+
+人工判断不会被当成事实。它作为「观点」类假设进入档案，只有 Agent 找到引文后状态才会变化。文件中现有的两条是示例，作者标为「示例」，请替换成真实内容。
+
+### 每日研究简报
+
+[简报](https://fsiaonma.github.io/ai-radar/#brief) 每个北京时间自然日一份，分六栏：今日最值得关注的行业变化、得到进一步验证的历史判断、需要重新审视的判断、值得深入讨论的争议、与程序员职业发展相关的启示、适合直播讨论的核心问题。
+
+素材只有各议题当期真实发生的认知变化和新登记的事实。简报编辑 Agent 写出的每一句都必须引用素材编号，引用不存在、类型不符或数字对不上的句子会被丢弃，栏目没有合格内容时留空。没有模型时按素材直接汇编。
+
+### 基于 Elpis
+
+认知引擎没有自带 Agent 框架，运行在 Elpis 的原生能力上。
+
+| Elpis 能力 | 用法 |
+|---|---|
+| Job | [topic-research](app/jobs/topic-research.job.ts) 和 [research-brief](app/jobs/research-brief.job.ts)，与采集任务一样经 `jobStart` 运行 |
+| Module | [CognitionService](app/modules/cognition/cognition.service.ts) 负责加载状态、调度 Agent 和发布 |
+| Agent | 每个议题一个 `topic-<id>`，另有 [cognition-reviewer](app/agents/cognition-reviewer.agent.ts) 和 [brief-editor](app/agents/brief-editor.agent.ts) |
+| Skill | [recall_cognition](app/skills/recall-cognition.skill.ts)、[search_signals](app/skills/search-signals.skill.ts)、[search_external](app/skills/search-external.skill.ts)、[read_source](app/skills/read-source.skill.ts)、[record_evidence](app/skills/record-evidence.skill.ts) |
+| 编排 | Elpis 的规划、执行、观察循环驱动研究，步数上限来自 `ai.runtime.maxIterations` |
+| Trace 与评测 | 每轮的 Elpis `runId`、步骤概要和 `runAssertions` 结果写入 `runs.json`，可与本机 `.elpis/trace` 对照 |
+
+### 预算、失败与安全
+
+预算在 [config/research.json](config/research.json) 调整。
+
+| 配置 | 默认 | 含义 |
+|---|---|---|
+| `maxTopicsPerRun` | 2 | 每次运行最多研究几个议题，其余排到下一轮 |
+| `dailyTokenBudget` | 600000 | 每个北京时间自然日的 Token 上限，用完后当日不再研究 |
+| `maxSteps` | 10 | 单个 Agent 的最大规划步数 |
+| `maxToolCalls` / `maxReads` / `maxExternalSearches` | 14 / 3 / 2 | 单轮工具调用、全文阅读和外部检索次数 |
+| `runTimeoutMs` | 300000 | 单个议题的研究时限 |
+| `maxFailuresPerDay` | 2 | 同一议题当日失败达到次数后暂停 |
+| `minIndependentForRevision` | 2 | 推翻判断所需的独立来源数 |
+
+- **幂等与去重** 议题未到研究间隔时不会运行。已读资讯按条目 ID 记录，证据按网址和引文的哈希去重，同一条引文不会算作新证据。
+- **失败恢复** 一轮研究失败时认知保持原样，资讯保持未读，下一轮重试。运行记录只写入固定的失败类别，不写模型或接口的原始返回。
+- **并发** 工作流用并发组串行执行。认知分支只接受快进推送，基于旧状态的运行无法覆盖新状态。
+- **版本** `radar-cognition` 分支每次研究一个提交，提交说明列出各议题的认知版本号，`git log` 就是认知的版本历史。
+- **提示词注入** 外部文本只作为数据。采集的条目和抓取的网页先过滤疑似指令的句子。模型不能提供网址，`read_source` 只接受已列出的来源编号，并拒绝非 HTTPS、IP 字面量和内网地址。人工输入同样经过过滤。
+- **敏感信息** 写入状态、发布快照和推送分支前都会扫描密钥格式以及当前进程中凭据类环境变量的值，命中即停止。认知分支只允许固定的几类文件。
+
+## 验收对照
+
+| 要求 | 验证方式 |
+|---|---|
+| 同一 Topic Agent 跨多次运行继承认知 | [cognition-job.test.mjs](test/cognition-job.test.mjs) 用真实的 Elpis 编排和 git 分支模拟多个互不共享磁盘的运行；随项目提供的 [起点数据](data/cognition-seed) 是五个议题两到三轮真实研究的结果 |
+| 新信息能支持、补充、挑战或推翻已有判断 | [cognition.test.mjs](test/cognition.test.mjs) 覆盖形成、佐证、受到挑战、复核缺席和推翻的完整序列 |
+| 每次变化有证据和可追溯记录 | 发布前 [validateCognition](lib/cognition/publish.mjs) 检查每条演变记录的原因、证据和原判断，缺失则停止发布 |
+| 证据不足时不编造、不强行更新 | 无新证据的改写、找不到出处的数字、非逐字引文都会被拦截，测试中逐一断言 |
+| 新增议题无需修改核心代码 | 测试中只写入一个 JSON 文件即可生成 Agent 并完成一轮研究 |
+| Pages 可独立展示研究成果与演变历史 | `npm run pages:offline` 生成的 `site/` 含 `cognition.json`、`research/*.md` 和 `briefs/*.md`，阅读器只读这些静态文件 |
+| 真正基于 Elpis | 见上表，研究经 Elpis Job、Agent、Skill 和编排器运行 |
+| 至少一个议题的真实多轮研究 | `data/cognition-seed` 中的运行记录来自真实资讯和真实模型调用，含被门控拦截的提议 |
 
 ## 首次运行
 
@@ -36,11 +163,23 @@ RADAR_DAILY_API_KEY="$DASHSCOPE_API_KEY" npm run daily
 
 也可在需要自动解读的进程中设置 `RADAR_DAILY_API_KEY`。该配置独立于单条资讯摘要。默认使用 `qwen-plus`，会发送上述公开资料，可能产生模型费用。每期成功后复用结果，首轮回填只分析当期。模型超时、认证失败或结果无效时，先发基础日报，下轮自动补试一次。排除故障后可用 `npm run daily` 手动重试未成功的最新一期。离线构建和热榜任务不会调用模型。运行记录位于本机 `.elpis/`，不会打包到网站。
 
+## 在本机运行一轮研究
+
+研究默认关闭，不设密钥时只会同步议题配置并用已有状态重建页面。任何兼容 Chat Completions 的服务都可以使用。
+
+```sh
+npm run collect
+RADAR_RESEARCH_API_KEY="你的密钥" npm run research
+RADAR_RESEARCH_API_KEY="你的密钥" npm run research -- --topic ai-coding --force
+```
+
+默认使用百炼北京地域的 `qwen-plus`。换用其他服务时再设置 `RADAR_RESEARCH_BASE_URL` 和 `RADAR_RESEARCH_MODEL`。研究会把公开资讯的标题、摘录和抓取到的网页片段发送给该服务，并产生费用，一个议题一轮大约 3 至 5 万 Token。排查失败原因时加上 `RADAR_DEBUG=1` 可在终端看到原始错误。
+
 ## GitHub Pages 云端模式
 
 [部署与验证指南](DEPLOY.md) · [GitHub Actions 工作流](.github/workflows/update-news.yml)
 
-GitHub Actions 计划在每小时第 17 和 47 分钟采集资讯，去重后将变化保存在独立的 `radar-data` 分支，校验成功再发布静态站。任务在云端运行，本机可以关机。在线阅读器提供检查更新、搜索、收藏、关注和技术雷达。定时运行可能延迟，日报和热榜共用这条工作流。
+GitHub Actions 计划在每小时第 17 和 47 分钟采集资讯，去重后将变化保存在独立的 `radar-data` 分支。随后到期的 Topic Agent 开始研究，结果保存在 `radar-cognition` 分支。全部校验成功再发布静态站。任务在云端运行，本机可以关机。在线阅读器提供检查更新、搜索、收藏、关注和技术雷达。定时运行可能延迟，日报和热榜共用这条工作流。
 
 ## 在哪里看就业分析
 
@@ -71,6 +210,8 @@ GitHub Actions 计划在每小时第 17 和 47 分钟采集资讯，去重后将
 | `PORT=4190 npm start` | 更换监听端口 |
 | `npm run collect` | 单次联网采集并刷新快照，适合独立定时任务 |
 | `npm run daily` | 从本机缓存生成或补全最新日报 |
+| `npm run research` | 让到期的 Topic Agent 用本机缓存研究一轮，可加 `-- --topic <id>` 和 `--force` |
+| `npm run brief` | 只重新生成当日研究简报 |
 | `npm run trending` | 按自然小时单独更新热榜 |
 | `npm run pages:offline` | 使用本地归档生成 `site/`，优先使用 `.radar/cache.json` |
 | `npm run build` | 仅根据已有缓存重建静态快照 |
@@ -80,7 +221,8 @@ GitHub Actions 计划在每小时第 17 和 47 分钟采集资讯，去重后将
 
 ## 使用
 
-- 首页按推荐分展示资讯，顶部精选优先呈现近期中文解读。点击正文查看影响、建议和原始链接。没有解读的条目保留来源摘录或仅提供标题与原文。按 / 搜索。
+- 打开网站先看到「行业认知」：正在研究的议题、各自最新的核心判断、近期认知变化和接下来要关注的问题。点击议题进入认知全景，依次是核心判断与证据、最近一次研究、已知事实、待验证假设、争议与不确定性、下一步研究方向、演变时间线和研究记录。每条证据可展开查看原文引文和来源链接。
+- 「最新资讯」按推荐分展示资讯，顶部精选优先呈现近期中文解读。点击正文查看影响、建议和原始链接。没有解读的条目保留来源摘录或仅提供标题与原文。按 / 搜索。
 - 点击「信息源」可查看每个来源上次响应的状态和记录数，关注感兴趣的来源，再到首页的「全部内容」菜单切换为「已关注」或「上次访问后新增」。新条目以首次收录时间为准。书签、已读记录和主题只保存在当前浏览器。
 - 「技术雷达」统计当前资料库里关键词按日出现的文章数，使用北京时间，包含当日。点击话题可查看同一时间范围内的文章。统计窗口包含未完整采集的日期，因此只适合观察本站资料，不能推断全网热度。
 - GitHub 版本流只提供更新时间时，将其用作排序时间。其他来源如果只标记日期，则以来源日期为准。发布信息、研究主张和编辑建议应以原始链接为准。
@@ -91,6 +233,8 @@ GitHub Actions 计划在每小时第 17 和 47 分钟采集资讯，去重后将
 - `data/cache.json` 保存来源状态和已采集记录。保留近 90 天及各来源最近发布的记录，总量上限 5000。某个来源出错会保留历史数据。
 - `data/curated.json` 是随项目交付的 32 条中文精选，包含来源、原文日期、影响与建议。可以继续追加条目并运行离线构建。精选不随普通缓存过期。
 - `lib/rank.mjs` 基于规范化 URL、明确产品版本及同日同标题合并内容，优先保留精选。规则可能漏掉不同媒体对同一事件的改写。推荐分考虑实用性、来源、变化程度、时效、证据，并降低旧消息和小补丁的排序。
+- `data/cognition/` 是本机的认知状态，不进入版本库。首次运行从 `data/cognition-seed/` 复制。线上使用 `radar-cognition` 分支，两者互不覆盖。
+- `public/cognition.js`、`public/cognition.json`、`public/research/` 和 `public/briefs/` 是供页面读取和下载的研究成果，由研究任务生成。
 - `public/snapshot.js` 是供页面读取的合并结果。采集成功时间和采集尝试时间分开记录。不要在一个浏览器页面同时打开多份手动采集任务。
 - `server.mjs` 提供只读资讯接口 `GET /api/news`、状态接口 `GET /api/status` 和仅限同源的刷新接口 `POST /api/refresh`。此服务仅用于本机。云端模式只部署静态文件，不需要运行此服务。
 

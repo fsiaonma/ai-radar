@@ -1,6 +1,6 @@
 # 部署 AI Radar
 
-工作流为独立的 GitHub 项目站点设计。新建公开仓库意味着网站、源码和资讯归档均可公开访问。勿放入令牌、私有订阅地址、个人资料或内部文档。原来的日报项目无需任何改动。
+工作流为独立的 GitHub 项目站点设计。新建公开仓库意味着网站、源码、资讯归档和认知状态均可公开访问。勿放入令牌、私有订阅地址、个人资料或内部文档。原来的日报项目无需任何改动。
 
 ## 首次启用
 
@@ -12,7 +12,7 @@
 
 ```sh
 git init -b main
-git add .github .gitignore README.md DEPLOY.md package.json package-lock.json app config/config.default.js tsconfig.json data/curated.json data/seed.json data/trending-seed.json lib public scripts server.mjs update.mjs test '启动 AI Radar.command'
+git add .github .gitignore README.md DEPLOY.md package.json package-lock.json app config/config.default.js config/research.json config/research-input.json config/topics tsconfig.json data/curated.json data/seed.json data/trending-seed.json data/cognition-seed lib public scripts server.mjs update.mjs test '启动 AI Radar.command'
 git commit -m "Set up AI Radar and scheduled Pages deployment"
 git remote add origin git@github.com:OWNER/ai-radar.git
 git push -u origin main
@@ -28,9 +28,21 @@ git push -u origin main
 
 - 每期成功一次后复用。失败次数随 `cache.json` 保存，定时任务最多尝试两次。单次分析最多两轮模型规划，包括可选的历史查询，分析超时为 180 秒。
 - 解读中若只有部分建议或可选的观望说明不合格，系统保留能独立通过校验的建议，并重新校验整期解读。总结、就业报告、原文引用或所有建议未通过校验时，保留基础日报、可用的图表和上次有效解读。Actions 的警告会标明错误类型或接口状态码，不包含模型原始回复。
-- `dist/` 存放编译后的 Job、模块、Agent 与 Skill。上传目录为 `site/`，仅含允许公开的资源和数据。模型配置、Trace、运行日志和本机缓存均不在其中。
+- `dist/` 存放编译后的 Job、模块、Agent 与 Skill，其中 `dist/agents/topics/` 由议题配置生成。上传目录为 `site/`，仅含允许公开的资源和数据。模型配置、Trace、运行日志和本机缓存均不在其中。
 - `npm run collect` 和 `npm run daily` 共享 `data/cache.json`。Pages 命令独立使用 `.radar/cache.json`。两处缓存分别计算是否已解读，线上与本机不会自动相互覆盖。
 - 就业样本与市场指数在当前期首次采集时抓取，成功后随日报归档。单项缺失时下轮补试一次。升级时仅对当前期缺少就业分析的旧指南尝试补充，不批量改写历史。部署后查看工作流摘要、`latest.json` 的 `daily[0].analysis.career`、`hiring` 和 `market`，并对照网页与下载文件。
+
+## 议题研究
+
+Topic Agent 的研究与采集在同一条工作流中运行，步骤顺序是：恢复 `radar-data`，恢复 `radar-cognition`，采集并研究，保存两个分支，发布 Pages。
+
+- **密钥** 研究步骤读取 `RADAR_RESEARCH_API_KEY`，取自仓库密钥 `RADAR_RESEARCH_API_KEY`，没有时使用 `DASHSCOPE_API_KEY`。两者都没有时不调用模型，网站继续展示上次保存的认知。
+- **模型** 默认是百炼北京地域的 `qwen-plus`。要换服务，在 **Settings → Secrets and variables → Actions → Variables** 新建 `RADAR_RESEARCH_BASE_URL` 和 `RADAR_RESEARCH_MODEL`，服务需兼容 Chat Completions 和工具调用。密钥只放在 Secrets 里。
+- **首次运行** `radar-cognition` 分支不存在时，从仓库里的 `data/cognition-seed/` 开始，之后每次运行都从分支恢复。想从空白开始可以删除该目录。
+- **节奏与费用** 每次运行最多研究 2 个到期议题。按默认间隔，五个议题每天合计约 8 轮，每轮约 3 至 5 万 Token，每日上限为 `config/research.json` 中的 `dailyTokenBudget`。
+- **失败时** 单个议题研究失败只影响该议题当轮，认知保持不变，Actions 中出现一条只含失败类别的警告。整个研究任务异常时，网站用已保存的认知照常发布资讯。保存认知分支失败时工作流失败，上一版网站继续可用，下一轮从分支上的状态重做。
+- **查看结果** 每次运行的 Summary 列出各议题的结果和当日 Token 用量。`radar-cognition` 分支的提交历史是认知的版本记录，可以用 `git show radar-cognition~1:topics/ai-coding/state.json` 查看任一旧版本。
+- **回滚** 认知分支只接受快进推送。需要回到旧版本时，由仓库管理员把分支重置到目标提交后再强制推送，工作流自身不会这样做。
 
 ## 自动运行
 

@@ -1,16 +1,31 @@
-// Opt in only for the daily edition. A machine-wide model key does not enable billing.
+// Model calls are opt in. A machine-wide model key does not enable billing:
+// the daily edition needs RADAR_DAILY_API_KEY and topic research needs RADAR_RESEARCH_API_KEY.
+const dashscope = 'https://dashscope.aliyuncs.com/compatible-mode/v1';
+
 module.exports = {
   name: 'AI Radar',
   ai: {
-    runtime: { maxIterations: 2 },
+    runtime: {
+      // Elpis reads one step limit per job. The daily analyst keeps its two steps, and
+      // lib/run.mjs raises the limit for the duration of a topic research job.
+      get maxIterations() {
+        return Number(process.env.RADAR_AGENT_MAX_STEPS) || 2;
+      },
+    },
     llm: {
       default: 'daily',
       models: {
         daily: {
           provider: 'openai-compatible',
-          baseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+          baseURL: dashscope,
           model: 'qwen-plus',
           apiKey: process.env.RADAR_DAILY_API_KEY?.trim(),
+        },
+        research: {
+          provider: 'openai-compatible',
+          baseURL: process.env.RADAR_RESEARCH_BASE_URL?.trim() || dashscope,
+          model: process.env.RADAR_RESEARCH_MODEL?.trim() || 'qwen-plus',
+          apiKey: process.env.RADAR_RESEARCH_API_KEY?.trim(),
         },
       },
     },

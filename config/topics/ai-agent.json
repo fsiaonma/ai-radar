@@ -1,0 +1,120 @@
+{
+  "id": "ai-agent",
+  "title": "AI Agent 技术与工程体系演进",
+  "definition": "Agent 的运行时、工具协议、记忆、编排、评测与安全等工程体系如何从实验走向生产。",
+  "goal": "判断 Agent 工程栈中哪些部分正在标准化、哪些仍然分裂，以及生产落地的真实瓶颈在哪里。",
+  "coreQuestions": [
+    "工具与上下文协议（如 MCP）是否正在成为事实标准？",
+    "长时运行、记忆和状态管理有哪些被验证有效的工程方案？",
+    "Agent 的评测、可观测和安全护栏发展到了什么程度？",
+    "多 Agent 编排在哪些场景被证明优于单 Agent？"
+  ],
+  "scope": {
+    "description": "Agent 框架与运行时、MCP 等协议、记忆与上下文工程、评测与可观测、沙箱与权限、生产事故与最佳实践。",
+    "include": [
+      {
+        "term": "agent",
+        "weight": 1.5
+      },
+      {
+        "term": "智能体",
+        "weight": 2
+      },
+      {
+        "term": "mcp",
+        "weight": 2
+      },
+      {
+        "term": "multi-agent",
+        "weight": 2
+      },
+      {
+        "term": "tool use",
+        "weight": 1.5
+      },
+      {
+        "term": "tool calling",
+        "weight": 1.5
+      },
+      {
+        "term": "langgraph",
+        "weight": 2
+      },
+      {
+        "term": "langchain",
+        "weight": 1.5
+      },
+      {
+        "term": "orchestrat",
+        "weight": 1.5
+      },
+      {
+        "term": "harness",
+        "weight": 2
+      },
+      {
+        "term": "sandbox",
+        "weight": 1.5
+      },
+      {
+        "term": "guardrail",
+        "weight": 1.5
+      },
+      {
+        "term": "context engineering",
+        "weight": 2
+      },
+      {
+        "term": "memory",
+        "weight": 1
+      },
+      {
+        "term": "a2a",
+        "weight": 2
+      },
+      {
+        "term": "workflow",
+        "weight": 1
+      },
+      {
+        "term": "编排",
+        "weight": 1.5
+      },
+      {
+        "term": "工具调用",
+        "weight": 1.5
+      },
+      {
+        "term": "记忆",
+        "weight": 1
+      },
+      {
+        "term": "subagent",
+        "weight": 2
+      },
+      {
+        "term": "skills",
+        "weight": 1
+      },
+      {
+        "term": "eval",
+        "weight": 1
+      },
+      {
+        "term": "observability",
+        "weight": 1.5
+      },
+      {
+        "term": "prompt injection",
+        "weight": 2
+      }
+    ],
+    "exclude": ["llama.cpp b"],
+    "excludeSources": ["arxiv-cv"]
+  },
+  "cadenceHours": 12,
+  "maxSignals": 8,
+  "priors": [
+    "Agent 的工程难点正在从模型能力转向运行时的可靠性、评测和权限控制。"
+  ]
+}

@@ -14,6 +14,7 @@ const types = {
   '.webp': 'image/webp',
   '.png': 'image/png',
   '.md': 'text/markdown; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
 };
 let busy = false;
 let snapshot = await runRadar({ offline: true });
@@ -71,7 +72,7 @@ const server = createServer(async (req, res) => {
   if (path === '/api/news') return send(200, snapshot);
   const file = path === '/' ? '/index.html' : path;
   if (
-    !/^\/(?:[a-z0-9_-]+\.(?:html|js|css|svg)|(?:logos|art)\/[a-z0-9_-]+\.(?:svg|png|webp)|news\/(?:index|\d{4}-\d{2}\/ai-news-\d{4}-\d{2}-\d{2})\.md)$/i.test(
+    !/^\/(?:[a-z0-9_-]+\.(?:html|js|css|svg)|(?:logos|art)\/[a-z0-9_-]+\.(?:svg|png|webp)|news\/(?:index|\d{4}-\d{2}\/ai-news-\d{4}-\d{2}-\d{2})\.md|cognition\.json|research\/[a-z][a-z0-9-]{1,39}\.md|briefs\/\d{4}-\d{2}-\d{2}\.md)$/i.test(
       file,
     )
   )

@@ -10,6 +10,7 @@ import { updateTrending } from '../lib/trending.mjs';
 
 // Fixture runs must never consume credentials from the developer's shell.
 delete process.env.RADAR_DAILY_API_KEY;
+delete process.env.RADAR_RESEARCH_API_KEY;
 
 const clock = Date.parse('2026-12-16T00:00:00+08:00');
 const git = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
@@ -141,6 +142,10 @@ test('all feeds failed or empty records leave previous deployment unchanged', as
   assert.deepEqual((await readdir(opts.out)).sort(), [
     'app.js',
     'art',
+    'cognition-view.js',
+    'cognition.css',
+    'cognition.js',
+    'cognition.json',
     'index.html',
     'latest.json',
     'logos',
@@ -148,6 +153,7 @@ test('all feeds failed or empty records leave previous deployment unchanged', as
     'news',
     'reports.css',
     'reports.js',
+    'research',
     'snapshot.js',
     'style.css',
   ]);

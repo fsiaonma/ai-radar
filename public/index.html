@@ -5,23 +5,28 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="面向开发者的 AI 资讯阅读器。关注编程工具、模型、开源项目与 AI 研究，查看原文与使用建议。"
+      content="AI 行业认知引擎。Topic Agent 围绕长期议题持续研究，记录每个判断的证据、争议与演变，同时保留开发者 AI 资讯。"
     />
     <meta name="color-scheme" content="light dark" />
-    <title>AI Radar · 开发者的 AI 资讯站</title>
+    <title>AI Radar · AI 行业认知引擎</title>
     <link rel="icon" href="mark.svg" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="reports.css?v=5" />
+    <link rel="stylesheet" href="cognition.css?v=1" />
     <script defer src="snapshot.js"></script>
+    <script defer src="cognition.js"></script>
+    <script defer src="cognition-view.js?v=1"></script>
     <script defer src="reports.js?v=6"></script>
-    <script defer src="app.js?v=5"></script>
+    <script defer src="app.js?v=6"></script>
   </head>
   <body>
     <header>
       <div class="wrap top">
-        <a href="#home" aria-label="AI Radar 首页" class="brand"><img src="mark.svg" alt="" />AI Radar</a>
+        <a href="#insight" aria-label="AI Radar 首页" class="brand"><img src="mark.svg" alt="" />AI Radar</a>
         <nav aria-label="主导航">
-          <a href="#home" aria-label="资讯首页"><span>资讯</span>首页</a>
+          <a href="#insight" aria-label="行业认知"><span>行业</span>认知</a>
+          <a href="#brief" aria-label="研究简报"><span>研究</span>简报</a>
+          <a href="#home" aria-label="最新资讯"><span>最新</span>资讯</a>
           <a href="#daily" aria-label="行业日报"><span>行业</span>日报</a>
           <a href="#trending" aria-label="开源热榜"><span>开源</span>热榜</a>
           <a href="#radar" aria-label="技术雷达"><span>技术</span>雷达</a>
@@ -51,6 +56,6 @@
       <a href="https://fsiaonma.github.io/elpis/" target="_blank" rel="noopener noreferrer">Powered by Elpis</a>
       <small>北京时间 · 收藏和关注保存在本机</small>
     </footer>
-    <noscript>请启用 JavaScript 查看资讯。</noscript>
+    <noscript>请启用 JavaScript 查看研究与资讯。</noscript>
   </body>
 </html>

@@ -1,0 +1,112 @@
+{
+  "id": "ai-coding",
+  "title": "AI Coding 与软件工程范式演进",
+  "definition": "编程 Agent、AI IDE 和代码模型如何改变软件的编写、评审、测试和交付方式。",
+  "goal": "判断软件工程正在从「人写代码、工具辅助」向什么样的协作范式迁移，并区分厂商宣传与可复核的工程实践。",
+  "coreQuestions": [
+    "主流编程 Agent 的能力边界在哪里，哪些环节仍然需要人来把关？",
+    "代码评审、测试和持续集成流程正在如何围绕 Agent 重新设计？",
+    "规格驱动、上下文工程等新实践是否正在形成稳定的方法论？",
+    "AI 生成代码的质量、安全和可维护性有哪些公开证据？"
+  ],
+  "scope": {
+    "description": "Codex、Claude Code、Cursor、Copilot、Gemini CLI 等编程工具的能力变化，以及围绕它们形成的工程流程、评测和事故。",
+    "include": [
+      {
+        "term": "codex",
+        "weight": 2
+      },
+      {
+        "term": "claude code",
+        "weight": 2
+      },
+      {
+        "term": "cursor",
+        "weight": 2
+      },
+      {
+        "term": "copilot",
+        "weight": 2
+      },
+      {
+        "term": "gemini cli",
+        "weight": 2
+      },
+      {
+        "term": "coding agent",
+        "weight": 2
+      },
+      {
+        "term": "code review",
+        "weight": 2
+      },
+      {
+        "term": "vibe coding",
+        "weight": 2
+      },
+      {
+        "term": "swe-bench",
+        "weight": 2
+      },
+      {
+        "term": "pull request",
+        "weight": 1.5
+      },
+      {
+        "term": "software engineering",
+        "weight": 2
+      },
+      {
+        "term": "编程",
+        "weight": 2
+      },
+      {
+        "term": "代码",
+        "weight": 1.5
+      },
+      {
+        "term": "软件工程",
+        "weight": 2
+      },
+      {
+        "term": "代码评审",
+        "weight": 2
+      },
+      {
+        "term": "ide",
+        "weight": 1
+      },
+      {
+        "term": "coding",
+        "weight": 1.5
+      },
+      {
+        "term": "refactor",
+        "weight": 1
+      },
+      {
+        "term": "开发工具",
+        "weight": 1.5
+      },
+      {
+        "term": "windsurf",
+        "weight": 2
+      },
+      {
+        "term": "aider",
+        "weight": 1.5
+      },
+      {
+        "term": "opencode",
+        "weight": 1.5
+      }
+    ],
+    "exclude": ["llama.cpp b"],
+    "excludeSources": ["arxiv-cv"]
+  },
+  "cadenceHours": 12,
+  "maxSignals": 8,
+  "priors": [
+    "编程 Agent 的瓶颈正在从「能不能写出代码」转向「如何验证和约束它写出的代码」。"
+  ]
+}

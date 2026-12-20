@@ -1,0 +1,115 @@
+{
+  "id": "programmer-career",
+  "title": "AI 时代程序员的职业出路",
+  "definition": "AI 编程工具与 Agent 普及后，软件工程师的岗位结构、能力要求和成长路径正在发生怎样的变化。",
+  "goal": "持续判断哪些工程任务正在被自动化、哪些能力的价值在上升，并给出有证据支撑的职业方向判断，而不是情绪化的乐观或悲观结论。",
+  "coreQuestions": [
+    "哪些软件工程任务已经被 AI 稳定接管，哪些仍然依赖人的判断？",
+    "企业对工程师的招聘要求和岗位结构出现了哪些可以观察到的变化？",
+    "初级工程师的成长路径受到了怎样的影响？",
+    "哪些新角色或新技能的需求有公开证据支持？"
+  ],
+  "scope": {
+    "description": "招聘与就业数据、企业组织调整、工程师工作方式变化、开发者调查和生产力研究。不把单个产品的发布当作就业结论。",
+    "include": [
+      {
+        "term": "招聘",
+        "weight": 2
+      },
+      {
+        "term": "就业",
+        "weight": 2
+      },
+      {
+        "term": "裁员",
+        "weight": 2
+      },
+      {
+        "term": "岗位",
+        "weight": 2
+      },
+      {
+        "term": "程序员",
+        "weight": 2
+      },
+      {
+        "term": "工程师",
+        "weight": 1.5
+      },
+      {
+        "term": "职业",
+        "weight": 2
+      },
+      {
+        "term": "人才",
+        "weight": 1.5
+      },
+      {
+        "term": "技能",
+        "weight": 1
+      },
+      {
+        "term": "layoff",
+        "weight": 2
+      },
+      {
+        "term": "hiring",
+        "weight": 2
+      },
+      {
+        "term": "jobs",
+        "weight": 1.5
+      },
+      {
+        "term": "career",
+        "weight": 2
+      },
+      {
+        "term": "workforce",
+        "weight": 2
+      },
+      {
+        "term": "labor market",
+        "weight": 2
+      },
+      {
+        "term": "junior",
+        "weight": 1.5
+      },
+      {
+        "term": "software engineer",
+        "weight": 1.5
+      },
+      {
+        "term": "developer productivity",
+        "weight": 2
+      },
+      {
+        "term": "developers",
+        "weight": 1
+      },
+      {
+        "term": "productivity",
+        "weight": 1
+      },
+      {
+        "term": "upskill",
+        "weight": 1.5
+      },
+      {
+        "term": "开发者",
+        "weight": 1
+      }
+    ],
+    "exclude": ["llama.cpp b"],
+    "excludeSources": ["arxiv-cv"]
+  },
+  "cadenceHours": 24,
+  "maxSignals": 8,
+  "lookbackDays": 21,
+  "tags": ["career"],
+  "priors": [
+    "重复性的编码与样板任务比需求澄清、架构取舍和结果验收更容易被自动化。",
+    "能够编排、评测和约束 Agent 的工程能力正在成为新的岗位要求。"
+  ]
+}

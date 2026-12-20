@@ -1,0 +1,131 @@
+{
+  "id": "ai-native-apps",
+  "title": "AI 原生应用与商业模式演进",
+  "definition": "以模型和 Agent 为核心能力构建的应用正在形成怎样的产品形态、定价方式和商业模式。",
+  "goal": "识别哪些 AI 原生产品形态和收费模式被市场验证，哪些只是概念，以及模型厂商与应用层之间的价值分配如何变化。",
+  "coreQuestions": [
+    "AI 原生应用与「传统产品加 AI 功能」在产品形态上的本质区别是什么？",
+    "按量计费、按结果计费、订阅等定价模式分别在哪些场景被验证？",
+    "模型厂商向应用层延伸对独立应用公司意味着什么？",
+    "哪些垂直领域出现了有收入证据的 AI 原生产品？"
+  ],
+  "scope": {
+    "description": "AI 应用公司的产品发布、收入与融资、定价调整、并购与平台策略，以及企业采用 AI 的公开案例。",
+    "include": [
+      {
+        "term": "融资",
+        "weight": 2
+      },
+      {
+        "term": "营收",
+        "weight": 2
+      },
+      {
+        "term": "收入",
+        "weight": 1.5
+      },
+      {
+        "term": "商业化",
+        "weight": 2
+      },
+      {
+        "term": "商业模式",
+        "weight": 2
+      },
+      {
+        "term": "定价",
+        "weight": 2
+      },
+      {
+        "term": "订阅",
+        "weight": 1.5
+      },
+      {
+        "term": "估值",
+        "weight": 2
+      },
+      {
+        "term": "收购",
+        "weight": 2
+      },
+      {
+        "term": "revenue",
+        "weight": 2
+      },
+      {
+        "term": "arr",
+        "weight": 2
+      },
+      {
+        "term": "pricing",
+        "weight": 1.5
+      },
+      {
+        "term": "funding",
+        "weight": 2
+      },
+      {
+        "term": "raises",
+        "weight": 2
+      },
+      {
+        "term": "acquisition",
+        "weight": 2
+      },
+      {
+        "term": "acquire",
+        "weight": 2
+      },
+      {
+        "term": "startup",
+        "weight": 1.5
+      },
+      {
+        "term": "enterprise",
+        "weight": 1
+      },
+      {
+        "term": "customers",
+        "weight": 1
+      },
+      {
+        "term": "business model",
+        "weight": 2
+      },
+      {
+        "term": "subscription",
+        "weight": 1.5
+      },
+      {
+        "term": "marketplace",
+        "weight": 1.5
+      },
+      {
+        "term": "应用",
+        "weight": 0.5
+      },
+      {
+        "term": "ai-native",
+        "weight": 2
+      },
+      {
+        "term": "ai native",
+        "weight": 2
+      },
+      {
+        "term": "原生",
+        "weight": 1
+      },
+      {
+        "term": "企业",
+        "weight": 0.5
+      }
+    ],
+    "exclude": ["llama.cpp b"],
+    "excludeSources": ["arxiv-cv"]
+  },
+  "cadenceHours": 24,
+  "maxSignals": 8,
+  "lookbackDays": 21,
+  "priors": ["AI 原生应用的定价正在从按席位订阅向按用量或按结果计费迁移。"]
+}

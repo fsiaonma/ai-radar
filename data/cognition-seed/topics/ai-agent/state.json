@@ -1,0 +1,739 @@
+{
+ "schema": 1,
+ "topic": {
+  "id": "ai-agent",
+  "title": "AI Agent 技术与工程体系演进",
+  "definition": "Agent 的运行时、工具协议、记忆、编排、评测与安全等工程体系如何从实验走向生产。",
+  "goal": "判断 Agent 工程栈中哪些部分正在标准化、哪些仍然分裂，以及生产落地的真实瓶颈在哪里。"
+ },
+ "version": 4,
+ "createdAt": "2026-12-20T18:31:09.975Z",
+ "updatedAt": "2026-12-20T18:57:56.770Z",
+ "judgments": [
+  {
+   "id": "J1",
+   "statement": "工具与上下文协议进入标准化收敛期：MCP 已成为主流运行时的事实接入协议（会话续期、审批、任务轮询、技能分发等细节被纳入 SDK），A2A 作为 agent 间互操作协议开始被 SDK 内置与工作流平台支持；但两者都仍处于快速变动且部分特性标注实验性的阶段，跨实现的一致性尚未稳定。",
+   "type": "inference",
+   "confidence": "low",
+   "status": "active",
+   "formedAt": "2026-12-20T18:33:33.204Z",
+   "updatedAt": "2026-12-20T18:56:17.521Z",
+   "supporting": [
+    "E89d0520fe3",
+    "Ea99acbe60f",
+    "E04ec3689ec",
+    "Ef72d1dde1d",
+    "Edd58c6bdee"
+   ],
+   "challenging": [],
+   "uncertainties": [
+    "缺少第三方采用率与互操作一致性的定量证据；检索 Hacker News 无结果，Q5 仍未解答"
+   ],
+   "revisions": 0
+  },
+  {
+   "id": "J2",
+   "statement": "Agent 运行时与护栏的工程重心正从功能增加转向可靠性细节：除审批粒度、调用上限、脱敏执行顺序外，规模化部署的实践重点已扩展到可追溯身份、外部化权限控制、沙箱与默认阻断出站网关；但「审查 agent 产出」仍被认为比「限制其权限」更难，护栏有效性缺乏第三方评估。",
+   "type": "inference",
+   "confidence": "low",
+   "status": "active",
+   "formedAt": "2026-12-20T18:33:33.204Z",
+   "updatedAt": "2026-12-20T18:56:17.521Z",
+   "supporting": [
+    "E89d0520fe3",
+    "E3fa7992c3d",
+    "Ef72d1dde1d",
+    "E04ec3689ec",
+    "E41a51a9b64",
+    "E8687eff943",
+    "E1a4089fcdf"
+   ],
+   "challenging": [],
+   "uncertainties": [
+    "护栏有效性与事故频率仍无独立数据",
+    "产出审查困难的量化程度未知"
+   ],
+   "revisions": 1
+  },
+  {
+   "id": "J3",
+   "statement": "多 Agent 编排的收益强依赖任务可分解性：在独立、可并行的探索型任务上接近线性扩展，在共享单一资源或修改相互依赖的代码时收益迅速触及瓶颈甚至变成协调成本；在单 Agent 内提升模型能力有时比增加 Agent 数量更有效，因此编排的瓶颈是任务切分与协调开销，而非「是否需要多 Agent」。",
+   "type": "inference",
+   "confidence": "low",
+   "status": "active",
+   "formedAt": "2026-12-20T18:56:17.521Z",
+   "updatedAt": "2026-12-20T18:57:56.770Z",
+   "supporting": [
+    "E69376e5c67",
+    "E3b1fb7dadd",
+    "E67b0ab8009",
+    "Ece36767eb9",
+    "E0352cf304f",
+    "E156b086dab"
+   ],
+   "challenging": [],
+   "uncertainties": [
+    "HiddenBench 为合成任务集，外部生产工作负载的泛化性未知",
+    "Anthropic 扩展系数量化仍无第三方复现",
+    "未分辨「单 agent 给定全部事实」在实际多源检索场景中是否总能实现"
+   ],
+   "revisions": 0
+  },
+  {
+   "id": "J4",
+   "statement": "长时运行 Agent 的成本与上下文治理是独立于记忆的第三个维度：输入成本由 provider 的 prompt cache 命中与重写结构主导，而现有以命中率为核心的可观测面板会把高重写开销的 agent 判为健康，说明成本归因与可观测性尚缺有效规范。",
+   "type": "inference",
+   "confidence": "low",
+   "status": "active",
+   "formedAt": "2026-12-20T18:56:17.521Z",
+   "updatedAt": "2026-12-20T18:56:17.521Z",
+   "supporting": [
+    "Efff870b071",
+    "E627d622566"
+   ],
+   "challenging": [],
+   "uncertainties": [
+    "仅为单一工作区样本，跨厂商缓存计价模型差异未知",
+    "该问题是否已被主流可观测产品解决未验证"
+   ],
+   "revisions": 0
+  }
+ ],
+ "facts": [
+  {
+   "id": "F1",
+   "statement": "OpenAI Agents SDK 为 MCP 增加了过期 Streamable HTTP 会话的可选续期，以及按 agent 审批本地 MCP 工具调用。",
+   "evidence": [
+    "E89d0520fe3"
+   ],
+   "addedAt": "2026-12-20T18:33:33.204Z"
+  },
+  {
+   "id": "F2",
+   "statement": "OpenAI Agents SDK 新增了面向 Python agent 的可选类型化 A2A 客户端。",
+   "evidence": [
+    "Ea99acbe60f"
+   ],
+   "addedAt": "2026-12-20T18:33:33.204Z"
+  },
+  {
+   "id": "F3",
+   "statement": "Dify 允许开启外部 Agent 功能的部署在工作流中调度符合 A2A 协议的服务。",
+   "evidence": [
+    "E04ec3689ec"
+   ],
+   "addedAt": "2026-12-20T18:33:33.204Z"
+  },
+  {
+   "id": "F4",
+   "statement": "MCP TypeScript SDK 新增实验性的服务端事件订阅（轮询、推送、webhook）以及可由客户端轮询的任务返回。",
+   "evidence": [
+    "Ef72d1dde1d"
+   ],
+   "addedAt": "2026-12-20T18:33:33.204Z"
+  },
+  {
+   "id": "F5",
+   "statement": "LangChain 修正了个人信息处理中间件的执行顺序，使输出在流式发送或写入存储前完成脱敏。",
+   "evidence": [
+    "E3fa7992c3d"
+   ],
+   "addedAt": "2026-12-20T18:33:33.204Z"
+  },
+  {
+   "id": "F6",
+   "statement": "Anthropic 受控实验中，四倍数量的 agent 换来约两倍速度，团队扩展系数约 0.5。",
+   "evidence": [
+    "E69376e5c67"
+   ],
+   "addedAt": "2026-12-20T18:56:17.521Z"
+  },
+  {
+   "id": "F7",
+   "statement": "共享单台显微镜时，agent 从 8 个增至 32 个观测数量仅增约 20%，而给 16 个 agent 加第二台显微镜使观测数量增约三分之二。",
+   "evidence": [
+    "E67b0ab8009"
+   ],
+   "addedAt": "2026-12-20T18:56:17.521Z"
+  },
+  {
+   "id": "F8",
+   "statement": "Anthropic 内部每个 agent 拥有可追溯身份、权限由外部系统控制，在沙箱中运行代码，网络网关默认阻断出站流量。",
+   "evidence": [
+    "E41a51a9b64"
+   ],
+   "addedAt": "2026-12-20T18:56:17.521Z"
+  },
+  {
+   "id": "F9",
+   "statement": "Amazon Bedrock Guardrails 在 AgentCore Policy 中新增 redactInput、redactOutput、suppressOutput、interruptOutput 等效果。",
+   "evidence": [
+    "E1a4089fcdf"
+   ],
+   "addedAt": "2026-12-20T18:56:17.521Z"
+  },
+  {
+   "id": "F10",
+   "statement": "GitHub MCP server 新增 list_code_quality_findings 工具。",
+   "evidence": [
+    "Edd58c6bdee"
+   ],
+   "addedAt": "2026-12-20T18:56:17.521Z"
+  },
+  {
+   "id": "F11",
+   "statement": "Hugging Face 的 HiddenBench 实验中，四 agent 事实转发协议得分 95.9%，比独立投票高约 31 个百分点，消耗相当于 6.2 次独立尝试；普通消息板协议仅 36.9%。",
+   "evidence": [
+    "E0352cf304f",
+    "E156b086dab"
+   ],
+   "addedAt": "2026-12-20T18:57:56.770Z"
+  },
+  {
+   "id": "F12",
+   "statement": "同一 HiddenBench 任务下，等预算的单个看到全部事实的 agent 得分 94.2%。",
+   "evidence": [
+    "Ece36767eb9"
+   ],
+   "addedAt": "2026-12-20T18:57:56.770Z"
+  },
+  {
+   "id": "F13",
+   "statement": "acumen 的结果强烈依赖优化所用模型：用 GPT-6 Astra 优化的 skill 平均留出任务成功率仅 62%，加载率 56%。",
+   "evidence": [
+    "Ed4c42077d7"
+   ],
+   "addedAt": "2026-12-20T18:57:56.770Z"
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "Agent 的工程难点正在从模型能力转向运行时的可靠性、评测和权限控制。",
+   "kind": "inference",
+   "origin": "config",
+   "status": "supported",
+   "evidence": [
+    "E89d0520fe3",
+    "E3fa7992c3d",
+    "Ef72d1dde1d",
+    "E04ec3689ec"
+   ],
+   "addedAt": "2026-12-20T18:31:09.975Z",
+   "updatedAt": "2026-12-20T18:33:33.204Z"
+  },
+  {
+   "id": "H2",
+   "statement": "Agent 工程栈的真实验证难点正从模型能力转向运行时可靠性、评测与权限控制（H1）。",
+   "kind": "inference",
+   "origin": "agent",
+   "status": "open",
+   "evidence": [
+    "E41a51a9b64",
+    "E8687eff943",
+    "E627d622566"
+   ],
+   "addedAt": "2026-12-20T18:56:17.521Z",
+   "updatedAt": "2026-12-20T18:56:17.521Z"
+  },
+  {
+   "id": "H3",
+   "statement": "多 Agent 编排只在任务可拆分且相互独立时明显优于单 Agent，共享资源或强依赖任务的收益会被协调成本吞掉。",
+   "kind": "inference",
+   "origin": "agent",
+   "status": "supported",
+   "evidence": [
+    "E69376e5c67",
+    "E3b1fb7dadd",
+    "E67b0ab8009",
+    "Ece36767eb9",
+    "E0352cf304f",
+    "E156b086dab"
+   ],
+   "addedAt": "2026-12-20T18:56:17.521Z",
+   "updatedAt": "2026-12-20T18:57:56.770Z"
+  },
+  {
+   "id": "H4",
+   "statement": "指令/技能类上下文资产（agent skills）的价值取决于是否经过系统化的迭代评估；未经验证的生成式指令很可能无效，且优化质量受所用模型强烈影响，说明上下文工程正在向「资产评估化」演进。",
+   "kind": "inference",
+   "origin": "agent",
+   "status": "open",
+   "evidence": [
+    "E6f988cc924",
+    "E9c76be7885",
+    "Ed4c42077d7"
+   ],
+   "addedAt": "2026-12-20T18:57:56.770Z",
+   "updatedAt": "2026-12-20T18:57:56.770Z"
+  }
+ ],
+ "conflicts": [],
+ "blindSpots": [
+  {
+   "id": "B3",
+   "text": "没有任何关于多 Agent 优于单 Agent 的对照性证据",
+   "addedAt": "2026-12-20T18:33:33.204Z"
+  },
+  {
+   "id": "B4",
+   "text": "评测侧仍缺非厂商的独立 benchmarks 或故障案例披露，召回评测（recall-eval）本轮只看到评论区自述结果，且作者要求公开可复现数据",
+   "addedAt": "2026-12-20T18:56:17.521Z"
+  },
+  {
+   "id": "B5",
+   "text": "协议侧（MCP/A2A）仍完全缺少第三方采用规模与跨实现一致性数据",
+   "addedAt": "2026-12-20T18:56:17.521Z"
+  },
+  {
+   "id": "B6",
+   "text": "多 Agent 定量证据均来自单一厂商内部工作负载，缺少跨组织对照",
+   "addedAt": "2026-12-20T18:56:17.521Z"
+  },
+  {
+   "id": "B7",
+   "text": "尚未看到任何关于 agent 产出审查（质量验证）的工程方法学证据",
+   "addedAt": "2026-12-20T18:56:17.521Z"
+  },
+  {
+   "id": "B8",
+   "text": "仍缺真实生产事故与失败案例披露，护栏有效性无独立数据",
+   "addedAt": "2026-12-20T18:57:56.770Z"
+  },
+  {
+   "id": "B9",
+   "text": "MCP/A2A 仍无第三方采用规模与跨实现一致性定量数据",
+   "addedAt": "2026-12-20T18:57:56.770Z"
+  },
+  {
+   "id": "B10",
+   "text": "未见跨厂商通用的 agent 遥测语义约定（OpenTelemetry 等）证据",
+   "addedAt": "2026-12-20T18:57:56.770Z"
+  },
+  {
+   "id": "B11",
+   "text": "agent 产出审查（review/verify）的工程方法学仍缺证据（Q10 未解）",
+   "addedAt": "2026-12-20T18:57:56.770Z"
+  },
+  {
+   "id": "B12",
+   "text": "多 Agent 证据仍限于合成基准与单一厂商内部工作负载，缺跨组织生产对照",
+   "addedAt": "2026-12-20T18:57:56.770Z"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "工具与上下文协议（如 MCP）是否正在成为事实标准？",
+   "origin": "config",
+   "status": "open",
+   "addedAt": "2026-12-20T18:31:09.975Z"
+  },
+  {
+   "id": "Q2",
+   "text": "长时运行、记忆和状态管理有哪些被验证有效的工程方案？",
+   "origin": "config",
+   "status": "open",
+   "addedAt": "2026-12-20T18:31:09.975Z"
+  },
+  {
+   "id": "Q3",
+   "text": "Agent 的评测、可观测和安全护栏发展到了什么程度？",
+   "origin": "config",
+   "status": "open",
+   "addedAt": "2026-12-20T18:31:09.975Z"
+  },
+  {
+   "id": "Q4",
+   "text": "多 Agent 编排在哪些场景被证明优于单 Agent？",
+   "origin": "config",
+   "status": "resolved",
+   "addedAt": "2026-12-20T18:31:09.975Z",
+   "answer": "有初步定量答案：可拆分为相互独立部分的探索型任务扩展接近线性；修改相互依赖代码、共享单一硬件资源时扩展系数降至约 0.3–0.5 甚至遇瓶颈；单 Agent 内换更强模型有时优于扩编。证据来自 Anthropic 内部实验，属单一机构。",
+   "evidence": [
+    "E69376e5c67",
+    "E3b1fb7dadd",
+    "E67b0ab8009"
+   ],
+   "resolvedAt": "2026-12-20T18:56:17.521Z"
+  },
+  {
+   "id": "Q5",
+   "text": "是否有第三方数据量化 MCP 伺服端/客户端的采用规模与互操作一致性（例如跨 SDK 行为差异）？",
+   "origin": "agent",
+   "status": "open",
+   "addedAt": "2026-12-20T18:33:33.204Z"
+  },
+  {
+   "id": "Q6",
+   "text": "长时运行任务在 MCP Tasks 之外的工程实践（检查点、会话恢复）是否有被验证的方案？",
+   "origin": "agent",
+   "status": "open",
+   "addedAt": "2026-12-20T18:33:33.204Z"
+  },
+  {
+   "id": "Q7",
+   "text": "Agent 评测与可观测性是否存在跨厂商的通用遥测规范，还是各平台自成体系？",
+   "origin": "agent",
+   "status": "open",
+   "addedAt": "2026-12-20T18:33:33.204Z"
+  },
+  {
+   "id": "Q8",
+   "text": "是否存在跨组织的第三方数据检验多 Agent 扩展系数以及任务可分解性的判定方法？",
+   "origin": "agent",
+   "status": "open",
+   "addedAt": "2026-12-20T18:56:17.521Z"
+  },
+  {
+   "id": "Q9",
+   "text": "prompt cache 重写成本问题是否已进入主流可观测/成本归因产品的规范，如 OpenTelemetry 语义约定？",
+   "origin": "agent",
+   "status": "open",
+   "addedAt": "2026-12-20T18:56:17.521Z"
+  },
+  {
+   "id": "Q10",
+   "text": "agent 产出审查（review/verify）有哪些被验证的工程方案，例如独立评审 agent 或确定性验证器？",
+   "origin": "agent",
+   "status": "open",
+   "addedAt": "2026-12-20T18:56:17.521Z"
+  },
+  {
+   "id": "Q11",
+   "text": "agent skills 的评估框架（如 acumen）是否能推广到软件工程以外的高风险领域，是否有跨组织的复现数据？",
+   "origin": "agent",
+   "status": "open",
+   "addedAt": "2026-12-20T18:57:56.770Z"
+  },
+  {
+   "id": "Q12",
+   "text": "若单个 agent 在等上下文下已能匹敌最优多 agent 协议，生产系统在什么预算/延迟约束下仍应选择多 agent？",
+   "origin": "agent",
+   "status": "open",
+   "addedAt": "2026-12-20T18:57:56.770Z"
+  }
+ ],
+ "evolution": [
+  {
+   "id": "V1",
+   "at": "2026-12-20T18:33:33.204Z",
+   "runId": "ai-agent-20261220T183333Z",
+   "kind": "judgment",
+   "target": "J1",
+   "type": "formed",
+   "before": null,
+   "after": {
+    "statement": "工具与上下文协议进入标准化收敛期：MCP 已成为主流运行时的事实接入协议（会话续期、审批、任务轮询、技能分发等细节被纳入 SDK），A2A 作为 agent 间互操作协议开始被 SDK 内置与工作流平台支持；但两者都仍处于快速变动且部分特性标注实验性的阶段，跨实现的一致性尚未稳定。",
+    "confidence": "low",
+    "status": "active"
+   },
+   "reason": "多个独立项目在同期把 MCP 与 A2A 作为默认接入面并处理其可靠性细节，尚无第三方采用率数据。",
+   "evidence": [
+    "E89d0520fe3",
+    "Ea99acbe60f",
+    "E04ec3689ec",
+    "Ef72d1dde1d"
+   ],
+   "uncertainties": [
+    "缺少第三方采用率与互操作一致性的定量证据",
+    "A2A 目前多为可选或需手动开启的功能，实际使用面未知"
+   ],
+   "review": {
+    "verdict": "downgrade",
+    "note": "证据仅为单个 SDK（同一 github.com/openai 两个条目）与一个平台的更新日志，不能支撑 MCP 已成为主流运行时事实接入协议的概括，且原结论已标注 low，方向上可接受但表述偏强。"
+   }
+  },
+  {
+   "id": "V2",
+   "at": "2026-12-20T18:33:33.204Z",
+   "runId": "ai-agent-20261220T183333Z",
+   "kind": "judgment",
+   "target": "J2",
+   "type": "formed",
+   "before": null,
+   "after": {
+    "statement": "Agent 运行时与护栏的工程重心正从功能增加转向可靠性细节：审批粒度、工具调用上限、脱敏执行顺序、流式场景中的失败识别与成本归因成为主要更新点；长时任务的协议支持仍属实验阶段。",
+    "confidence": "low",
+    "status": "active"
+   },
+   "reason": "同期多个无关项目的更新主题高度一致，但仍以版本更新日志为主，缺乏事故或生产数据的直接证据。",
+   "evidence": [
+    "E89d0520fe3",
+    "E3fa7992c3d",
+    "Ef72d1dde1d",
+    "E04ec3689ec"
+   ],
+   "uncertainties": [
+    "版本日志无法反映真实生产事故的频率",
+    "成本归因与可观测性的成熟度缺少独立 평가"
+   ],
+   "review": {
+    "verdict": "downgrade",
+    "note": "四条更新均属版本日志，是各项目个案，未提供生产或事故数据，不足以支撑“工程重心转向”的行业级概括，宜进一步收窄到个案层面。"
+   }
+  },
+  {
+   "id": "V3",
+   "at": "2026-12-20T18:33:33.204Z",
+   "runId": "ai-agent-20261220T183333Z",
+   "kind": "hypothesis",
+   "target": "H1",
+   "type": "supported",
+   "before": {
+    "statement": "Agent 的工程难点正在从模型能力转向运行时的可靠性、评测和权限控制。",
+    "status": "open"
+   },
+   "after": {
+    "statement": "Agent 的工程难点正在从模型能力转向运行时的可靠性、评测和权限控制。",
+    "status": "supported"
+   },
+   "reason": "多个主流框架与平台的同期更新集中于审批、调用上限、脱敏执行顺序、会话续期与任务轮询等运行时细节，方向一致地支持该假设，但仍只是间接证据。",
+   "evidence": [
+    "E89d0520fe3",
+    "E3fa7992c3d",
+    "Ef72d1dde1d",
+    "E04ec3689ec"
+   ],
+   "uncertainties": [],
+   "review": null
+  },
+  {
+   "id": "V4",
+   "at": "2026-12-20T18:56:17.521Z",
+   "runId": "ai-agent-20261220T185617Z",
+   "kind": "judgment",
+   "target": "J3",
+   "type": "formed",
+   "before": null,
+   "after": {
+    "statement": "多 Agent 编排的收益强依赖任务可分解性：在独立、可并行的探索型任务上接近线性扩展，在共享单一资源或修改相互依赖的代码时收益迅速触及瓶颈甚至变成协调成本；在单 Agent 内提升模型能力有时比增加 Agent 数量更有效，因此编排的瓶颈是任务切分与协调开销，而非「是否需要多 Agent」。",
+    "confidence": "low",
+    "status": "active"
+   },
+   "reason": "Anthropic 内部受控实验首次给出扩展系数量化：四倍 Agent 换取约两倍速度（约 0.5），开放独立探索接近 1，共享单台显微镜从 8 增到 32 仅增约 20%；另有实验显示更强模型优于四个较弱 Agent。证据来自单一机构、且为厂商自述，故为中置信度。",
+   "evidence": [
+    "E69376e5c67",
+    "E3b1fb7dadd",
+    "E67b0ab8009"
+   ],
+   "uncertainties": [
+    "数据仅来自 Anthropic 内部研究员工作负载，外部泛化性未知",
+    "扩展系数是否受特定 harness 与协调机制影响未分辨",
+    "强弱模型对比的定量细节未在原文完整披露"
+   ],
+   "review": {
+    "verdict": "downgrade",
+    "note": "三项实验均来自同一机构同一篇 InfoQ 报道，属同源证据且为厂商自述，不能自称「首次给出」的独立量化；结论方向可接受但应明确限定为单机构观察，置信度不宜高于 low。"
+   }
+  },
+  {
+   "id": "V5",
+   "at": "2026-12-20T18:56:17.521Z",
+   "runId": "ai-agent-20261220T185617Z",
+   "kind": "judgment",
+   "target": "J4",
+   "type": "formed",
+   "before": null,
+   "after": {
+    "statement": "长时运行 Agent 的成本与上下文治理是独立于记忆的第三个维度：输入成本由 provider 的 prompt cache 命中与重写结构主导，而现有以命中率为核心的可观测面板会把高重写开销的 agent 判为健康，说明成本归因与可观测性尚缺有效规范。",
+    "confidence": "low",
+    "status": "active"
+   },
+   "reason": "单篇论文在单个开发者生产工作区 20 万+ 次调用中给出缓存写入占 9.3% token 却占 54–68% 输入成本的量化，并指出命中率面板的误报。单一来源、单一工作负载，低置信度。",
+   "evidence": [
+    "Efff870b071",
+    "E627d622566"
+   ],
+   "uncertainties": [
+    "仅为单一工作区样本，跨厂商缓存计价模型差异未知",
+    "该问题是否已被主流可观测产品解决未验证"
+   ],
+   "review": {
+    "verdict": "downgrade",
+    "note": "缓存成本量化是单一开发者工作负载的个案，命中率面板误报出自同一论文的推断，据此推为「成本治理是可观测性规范缺口」已超出证据，应降为个别观察。"
+   }
+  },
+  {
+   "id": "V6",
+   "at": "2026-12-20T18:56:17.521Z",
+   "runId": "ai-agent-20261220T185617Z",
+   "kind": "judgment",
+   "target": "J2",
+   "type": "refined",
+   "before": {
+    "statement": "Agent 运行时与护栏的工程重心正从功能增加转向可靠性细节：审批粒度、工具调用上限、脱敏执行顺序、流式场景中的失败识别与成本归因成为主要更新点；长时任务的协议支持仍属实验阶段。",
+    "confidence": "low",
+    "status": "active"
+   },
+   "after": {
+    "statement": "Agent 运行时与护栏的工程重心正从功能增加转向可靠性细节：除审批粒度、调用上限、脱敏执行顺序外，规模化部署的实践重点已扩展到可追溯身份、外部化权限控制、沙箱与默认阻断出站网关；但「审查 agent 产出」仍被认为比「限制其权限」更难，护栏有效性缺乏第三方评估。",
+    "confidence": "low",
+    "status": "active"
+   },
+   "reason": "Anthropic 规模化内部平台披露的治理实践补充了权限控制的具体形态，并明确把产出审查列为更难环节；AWS AgentCore Policy 新增 redact/suppress/interrupt 效果继续支持护栏细节化。「产出审查更难」属厂商观点，仅作补充。",
+   "evidence": [
+    "E41a51a9b64",
+    "E8687eff943",
+    "E1a4089fcdf"
+   ],
+   "uncertainties": [
+    "护栏有效性与事故频率仍无独立数据",
+    "产出审查困难的量化程度未知"
+   ],
+   "review": {
+    "verdict": "accept",
+    "note": "新增细节有 Anthropic 内部实践原文直接支撑，「审查更难」已如实标为厂商观点，且置信度保持 low，表述范围与证据相符。"
+   }
+  },
+  {
+   "id": "V7",
+   "at": "2026-12-20T18:56:17.521Z",
+   "runId": "ai-agent-20261220T185617Z",
+   "kind": "judgment",
+   "target": "J1",
+   "type": "reinforced",
+   "before": {
+    "statement": "工具与上下文协议进入标准化收敛期：MCP 已成为主流运行时的事实接入协议（会话续期、审批、任务轮询、技能分发等细节被纳入 SDK），A2A 作为 agent 间互操作协议开始被 SDK 内置与工作流平台支持；但两者都仍处于快速变动且部分特性标注实验性的阶段，跨实现的一致性尚未稳定。",
+    "confidence": "low",
+    "status": "active"
+   },
+   "after": {
+    "statement": "工具与上下文协议进入标准化收敛期：MCP 已成为主流运行时的事实接入协议（会话续期、审批、任务轮询、技能分发等细节被纳入 SDK），A2A 作为 agent 间互操作协议开始被 SDK 内置与工作流平台支持；但两者都仍处于快速变动且部分特性标注实验性的阶段，跨实现的一致性尚未稳定。",
+    "confidence": "low",
+    "status": "active"
+   },
+   "reason": "GitHub 在其官方 MCP server 继续新增工具，属对该判断的弱佐证；本轮未获得采用率或跨实现互操作一致性的第三方数据，置信度不提升。",
+   "evidence": [
+    "Edd58c6bdee"
+   ],
+   "uncertainties": [
+    "缺少第三方采用率与互操作一致性的定量证据；检索 Hacker News 无结果，Q5 仍未解答"
+   ],
+   "review": {
+    "verdict": "downgrade",
+    "note": "仅一条 GitHub 官方博客记录新增一个工具，只能支持「继续扩展」的弱迹象，不足以支撑「MCP 已成为主流运行时事实接入协议」「A2A 被 SDK 内置」等标准化收敛判断，且该引文未涉及 A2A。"
+   }
+  },
+  {
+   "id": "V8",
+   "at": "2026-12-20T18:57:56.770Z",
+   "runId": "ai-agent-20261220T185756Z",
+   "kind": "judgment",
+   "target": "J3",
+   "type": "reinforced",
+   "before": {
+    "statement": "多 Agent 编排的收益强依赖任务可分解性：在独立、可并行的探索型任务上接近线性扩展，在共享单一资源或修改相互依赖的代码时收益迅速触及瓶颈甚至变成协调成本；在单 Agent 内提升模型能力有时比增加 Agent 数量更有效，因此编排的瓶颈是任务切分与协调开销，而非「是否需要多 Agent」。",
+    "confidence": "low",
+    "status": "active"
+   },
+   "after": {
+    "statement": "多 Agent 编排的收益强依赖任务可分解性：在独立、可并行的探索型任务上接近线性扩展，在共享单一资源或修改相互依赖的代码时收益迅速触及瓶颈甚至变成协调成本；在单 Agent 内提升模型能力有时比增加 Agent 数量更有效，因此编排的瓶颈是任务切分与协调开销，而非「是否需要多 Agent」。",
+    "confidence": "low",
+    "status": "active"
+   },
+   "reason": "Hugging Face 的 HiddenBench 实验在 Anthropic 内部数据之外提供了独立、跨模型的第三方对照：事实转发协议 95.9%、普通消息板 36.9%、等预算单 agent 94.2%，既支持原判断（协调协议决定收益、单 agent 可匹敌），又补充了「上下文如何分发/是否共享错误线索」是与任务可分解性并列的另一维度。",
+   "evidence": [
+    "Ece36767eb9",
+    "E0352cf304f",
+    "E156b086dab"
+   ],
+   "uncertainties": [
+    "HiddenBench 为合成任务集，外部生产工作负载的泛化性未知",
+    "Anthropic 扩展系数量化仍无第三方复现",
+    "未分辨「单 agent 给定全部事实」在实际多源检索场景中是否总能实现"
+   ],
+   "review": {
+    "verdict": "downgrade",
+    "note": "三条证据同属 Hugging Face 同一实验（同源、非独立印证），且为单一作者基准的个案数据，从“任务可分解性”扩到“协调协议与上下文分发”维度并升到 medium 置信度，范围与置信度偏高；可保留为方向性补充。"
+   },
+   "note": "复核未认可新的表述，只记为佐证"
+  },
+  {
+   "id": "V9",
+   "at": "2026-12-20T18:57:56.770Z",
+   "runId": "ai-agent-20261220T185756Z",
+   "kind": "hypothesis",
+   "target": "H3",
+   "type": "supported",
+   "before": {
+    "statement": "多 Agent 编排只在任务可拆分且相互独立时明显优于单 Agent，共享资源或强依赖任务的收益会被协调成本吞掉。",
+    "status": "open"
+   },
+   "after": {
+    "statement": "多 Agent 编排只在任务可拆分且相互独立时明显优于单 Agent，共享资源或强依赖任务的收益会被协调成本吞掉。",
+    "status": "supported"
+   },
+   "reason": "HiddenBench 的独立第三方对照显示，分散证据场景下恰当协议优于独立投票、普通消息板远逊，且等预算单 Agent 几乎追平最优多 Agent，为该假设补充了跨模型证据。",
+   "evidence": [
+    "Ece36767eb9",
+    "E0352cf304f",
+    "E156b086dab"
+   ],
+   "uncertainties": [],
+   "review": null
+  }
+ ],
+ "lastResearch": {
+  "runId": "ai-agent-20261220T185756Z",
+  "at": "2026-12-20T18:57:56.770Z",
+  "outcome": "updated",
+  "summary": "本轮首次拿到协议与成本之外的独立第三方证据：Hugging Face 的 HiddenBench 实验显示多 agent 收益高度依赖协调协议（事实转发 95.9% vs 普通消息板 36.9%），且单 agent 在等预算下已几乎持平最优多 agent 方案，为 J3 补充了外部对照；acumen 论文显示无评估的 skill/指令资产相对无 skill 基线无显著提升、经迭代评估优化后大幅提升且强烈依赖优化所用模型，说明上下文/技能资产的「评估驱动」是独立工程环节。Bedrock AgentCore 推出 agent 级成本可见性，部分缓解了 J4 的「无产品规范」疑虑，但未见覆盖缓存重写，J4 维持低置信度。",
+  "reason": "",
+  "signals": 8,
+  "evidenceAdded": 6,
+  "changes": [
+   "V8",
+   "V9"
+  ],
+  "rejected": 2,
+  "review": "done",
+  "usage": {
+   "inputTokens": 45519,
+   "outputTokens": 3057,
+   "totalTokens": 48576
+  }
+ },
+ "runs": {
+  "count": 3,
+  "lastRunAt": "2026-12-20T18:57:56.770Z",
+  "lastSuccessAt": "2026-12-20T18:57:56.770Z",
+  "failures": null
+ },
+ "seen": [
+  "4b8e06d0341a24f248",
+  "9451ea7c9c3b68783e",
+  "708a575a4eef05bceb",
+  "7b4dbe75a8002eab7e",
+  "f0c50586a242549f84",
+  "65defd162382fce043",
+  "294a61db7b60870288",
+  "92fa5120a6201f2edd",
+  "070642dd7d36dc371d",
+  "cee2ecbd5e93c15028",
+  "ab4df9383b8b78b792",
+  "b93c531ed134c40aac",
+  "bb0e2008d1b368f8d9",
+  "880328a11d5333b87c",
+  "b2e96acd791438b54f",
+  "b355c5e935ce38a895",
+  "4ba6db00779d586934",
+  "21a5a6dde58cec658e",
+  "c2c23f1f5815f8544b",
+  "1a79b5f58ccb40f1ac",
+  "aa7a76484e1dbfacc7",
+  "32836d06ce36e44c29",
+  "8a6efe97d08757679e",
+  "c508be4d0d9aaab862"
+ ],
+ "humanInputs": [],
+ "counters": {
+  "J": 4,
+  "F": 13,
+  "H": 4,
+  "C": 0,
+  "B": 12,
+  "Q": 12,
+  "V": 9
+ }
+}

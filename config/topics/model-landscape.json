@@ -1,0 +1,129 @@
+{
+  "id": "model-landscape",
+  "title": "全球大模型能力与竞争格局",
+  "definition": "中美及其他地区主要模型厂商在能力、价格、开放程度和生态上的相对位置及其变化。",
+  "goal": "跟踪前沿模型的能力差距是在拉大还是收敛，开源与闭源、中国与美国厂商的竞争态势如何演变，并区分基准成绩与实际可用性。",
+  "coreQuestions": [
+    "头部闭源模型之间的能力差距正在扩大还是收敛？",
+    "开源与开放权重模型与闭源前沿相比处于什么位置？",
+    "中国厂商在能力、价格和生态上的竞争策略是什么，效果如何？",
+    "价格、上下文长度、推理成本的变化对开发者意味着什么？"
+  ],
+  "scope": {
+    "description": "模型发布与版本更新、公开基准与第三方评测、定价与 API 策略、开放权重与许可证、算力与推理成本。",
+    "include": [
+      {
+        "term": "gpt",
+        "weight": 1.5
+      },
+      {
+        "term": "gemini",
+        "weight": 1.5
+      },
+      {
+        "term": "claude",
+        "weight": 1.5
+      },
+      {
+        "term": "deepseek",
+        "weight": 2
+      },
+      {
+        "term": "qwen",
+        "weight": 2
+      },
+      {
+        "term": "千问",
+        "weight": 2
+      },
+      {
+        "term": "kimi",
+        "weight": 2
+      },
+      {
+        "term": "llama",
+        "weight": 1
+      },
+      {
+        "term": "mistral",
+        "weight": 1.5
+      },
+      {
+        "term": "grok",
+        "weight": 1.5
+      },
+      {
+        "term": "glm",
+        "weight": 1.5
+      },
+      {
+        "term": "模型",
+        "weight": 0.5
+      },
+      {
+        "term": "大模型",
+        "weight": 2
+      },
+      {
+        "term": "benchmark",
+        "weight": 1.5
+      },
+      {
+        "term": "基准",
+        "weight": 1.5
+      },
+      {
+        "term": "open weights",
+        "weight": 2
+      },
+      {
+        "term": "开源模型",
+        "weight": 2
+      },
+      {
+        "term": "reasoning",
+        "weight": 0.5
+      },
+      {
+        "term": "推理",
+        "weight": 0.5
+      },
+      {
+        "term": "多模态",
+        "weight": 0.5
+      },
+      {
+        "term": "multimodal",
+        "weight": 0.5
+      },
+      {
+        "term": "pricing",
+        "weight": 1.5
+      },
+      {
+        "term": "降价",
+        "weight": 2
+      },
+      {
+        "term": "context window",
+        "weight": 1.5
+      },
+      {
+        "term": "frontier",
+        "weight": 1.5
+      },
+      {
+        "term": "model",
+        "weight": 0.5
+      }
+    ],
+    "exclude": ["llama.cpp b"],
+    "minScore": 3,
+    "excludeSources": ["arxiv-cv"]
+  },
+  "cadenceHours": 12,
+  "maxSignals": 8,
+  "priors": [
+    "头部模型在通用基准上的差距正在缩小，竞争重心向价格、工具生态和特定场景可靠性转移。"
+  ]
+}

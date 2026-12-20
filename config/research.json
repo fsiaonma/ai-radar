@@ -1,0 +1,12 @@
+{
+  "maxTopicsPerRun": 2,
+  "dailyTokenBudget": 600000,
+  "maxSteps": 10,
+  "maxToolCalls": 14,
+  "maxReads": 3,
+  "maxExternalSearches": 2,
+  "runTimeoutMs": 300000,
+  "maxFailuresPerDay": 2,
+  "minIndependentForRevision": 2,
+  "externalSearch": true
+}
