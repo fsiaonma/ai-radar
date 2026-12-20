@@ -1,0 +1,404 @@
+{
+ "date": "2026-12-21",
+ "generatedAt": "2026-12-20T18:34:25.873Z",
+ "since": "2026-12-18T18:31:39.379Z",
+ "mode": "agent",
+ "revision": 4,
+ "headline": "工具协议趋于标准化、模型竞争转向单位任务成本，编码 Agent 的约束与验收正成为专门的工程问题。",
+ "sections": {
+  "changes": [
+   {
+    "text": "工具与上下文协议进入标准化收敛期：MCP 成为主流运行时接入协议，A2A 开始被 SDK 与工作流平台支持，但跨实现一致性尚未稳定。",
+    "refs": [
+     {
+      "topic": "ai-agent",
+      "topicTitle": "AI Agent 技术与工程体系演进",
+      "type": "evolution",
+      "id": "V1",
+      "evidence": [
+       "E89d0520fe3",
+       "Ea99acbe60f",
+       "E04ec3689ec",
+       "Ef72d1dde1d"
+      ]
+     }
+    ]
+   },
+   {
+    "text": "Agent 运行时与护栏的重心从增加功能转向可靠性细节，审批粒度、工具调用上限与脱敏执行顺序成为主要更新点。",
+    "refs": [
+     {
+      "topic": "ai-agent",
+      "topicTitle": "AI Agent 技术与工程体系演进",
+      "type": "evolution",
+      "id": "V2",
+      "evidence": [
+       "E89d0520fe3",
+       "E3fa7992c3d",
+       "Ef72d1dde1d",
+       "E04ec3689ec"
+      ]
+     }
+    ]
+   },
+   {
+    "text": "OpenAI Agents SDK 为 MCP 增加过期会话续期与按 agent 审批本地工具调用，并新增可选的类型化 A2A 客户端。",
+    "refs": [
+     {
+      "topic": "ai-agent",
+      "topicTitle": "AI Agent 技术与工程体系演进",
+      "type": "fact",
+      "id": "F1",
+      "evidence": [
+       "E89d0520fe3"
+      ]
+     },
+     {
+      "topic": "ai-agent",
+      "topicTitle": "AI Agent 技术与工程体系演进",
+      "type": "fact",
+      "id": "F2",
+      "evidence": [
+       "Ea99acbe60f"
+      ]
+     }
+    ]
+   },
+   {
+    "text": "Dify 可在工作流中调度符合 A2A 协议的外部 Agent 服务；MCP TypeScript SDK 新增实验性事件订阅与可由客户端轮询的任务返回。",
+    "refs": [
+     {
+      "topic": "ai-agent",
+      "topicTitle": "AI Agent 技术与工程体系演进",
+      "type": "fact",
+      "id": "F3",
+      "evidence": [
+       "E04ec3689ec"
+      ]
+     },
+     {
+      "topic": "ai-agent",
+      "topicTitle": "AI Agent 技术与工程体系演进",
+      "type": "fact",
+      "id": "F4",
+      "evidence": [
+       "Ef72d1dde1d"
+      ]
+     }
+    ]
+   },
+   {
+    "text": "LangChain 修正个人信息处理中间件执行顺序，使输出在流式发送或写入存储前完成脱敏。",
+    "refs": [
+     {
+      "topic": "ai-agent",
+      "topicTitle": "AI Agent 技术与工程体系演进",
+      "type": "fact",
+      "id": "F5",
+      "evidence": [
+       "E3fa7992c3d"
+      ]
+     }
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "text": "Agent 工程难点从模型能力转向运行时的可靠性、评测与权限控制，多个框架同期更新集中在运行时细节，方向一致但仍是间接证据。",
+    "refs": [
+     {
+      "topic": "ai-agent",
+      "topicTitle": "AI Agent 技术与工程体系演进",
+      "type": "evolution",
+      "id": "V3",
+      "evidence": [
+       "E89d0520fe3",
+       "E3fa7992c3d",
+       "Ef72d1dde1d",
+       "E04ec3689ec"
+      ]
+     }
+    ]
+   },
+   {
+    "text": "通用基准差距缩小、竞争向价格与工具生态转移的判断得到支持，但“差距缩小”一半尚缺跨厂商直接对比证据。",
+    "refs": [
+     {
+      "topic": "model-landscape",
+      "topicTitle": "全球大模型能力与竞争格局",
+      "type": "evolution",
+      "id": "V3",
+      "evidence": [
+       "E93307337d2",
+       "Ed3b3f6b704",
+       "E8239165a20",
+       "Efc37566a85",
+       "Ea8895bbebe"
+      ]
+     }
+    ]
+   },
+   {
+    "text": "重复性编码与样板任务比需求澄清、架构取舍和结果验收更易被自动化的假设得到支持，证据以自述与实践记录为主。",
+    "refs": [
+     {
+      "topic": "programmer-career",
+      "topicTitle": "AI 时代程序员的职业出路",
+      "type": "evolution",
+      "id": "V3",
+      "evidence": [
+       "E3169c32683",
+       "E1ebe810bbb",
+       "Ef4d19e2787"
+      ]
+     }
+    ]
+   }
+  ],
+  "revisit": [],
+  "disputes": [],
+  "career": [
+   {
+    "text": "如果编码 Agent 持续接管跨仓库多步实现与样板代码，工程师可把精力放在定义约束、设计验收和审查结果上，而非重复编码。",
+    "refs": [
+     {
+      "topic": "programmer-career",
+      "topicTitle": "AI 时代程序员的职业出路",
+      "type": "evolution",
+      "id": "V1",
+      "evidence": [
+       "E1ebe810bbb",
+       "Eeec2b89b48",
+       "E3169c32683",
+       "Ef4d19e2787",
+       "E55115a1b25",
+       "E6b7b65c4a1"
+      ]
+     },
+     {
+      "topic": "programmer-career",
+      "topicTitle": "AI 时代程序员的职业出路",
+      "type": "evolution",
+      "id": "V3",
+      "evidence": [
+       "E3169c32683",
+       "E1ebe810bbb",
+       "Ef4d19e2787"
+      ]
+     }
+    ]
+   },
+   {
+    "text": "如果仓库级任务成功不等于可信交付，那么把可验证测试、规格说明和评审规则写清的能力，可能比多写代码更能区分工程师水平。",
+    "refs": [
+     {
+      "topic": "programmer-career",
+      "topicTitle": "AI 时代程序员的职业出路",
+      "type": "fact",
+      "id": "F1",
+      "evidence": [
+       "E6b7b65c4a1"
+      ]
+     }
+    ]
+   },
+   {
+    "text": "如果针对编码 Agent 配置文件的攻击真实存在，维护 Agent 依赖的配置、权限与脱敏顺序就可能成为开发流程中的常规职责。",
+    "refs": [
+     {
+      "topic": "programmer-career",
+      "topicTitle": "AI 时代程序员的职业出路",
+      "type": "fact",
+      "id": "F2",
+      "evidence": [
+       "Ed9cfa792b7"
+      ]
+     },
+     {
+      "topic": "ai-agent",
+      "topicTitle": "AI Agent 技术与工程体系演进",
+      "type": "fact",
+      "id": "F5",
+      "evidence": [
+       "E3fa7992c3d"
+      ]
+     }
+    ]
+   },
+   {
+    "text": "如果审查规则本身可以用历史 PR 回测，工程师的一项新工作可能是迭代规则文件，而不是只依赖固定强度的代码审查。",
+    "refs": [
+     {
+      "topic": "ai-coding",
+      "topicTitle": "AI Coding 与软件工程范式演进",
+      "type": "evolution",
+      "id": "V1",
+      "evidence": [
+       "E2f40bda41f",
+       "Ef3cd5e766b"
+      ]
+     },
+     {
+      "topic": "ai-coding",
+      "topicTitle": "AI Coding 与软件工程范式演进",
+      "type": "fact",
+      "id": "F1",
+      "evidence": [
+       "E2f40bda41f"
+      ]
+     }
+    ]
+   },
+   {
+    "text": "如果厂商竞相降低单位任务成本与端到端耗时，开发者选型时可更多比较单任务账单和等待时间，而不只看基准分数。",
+    "refs": [
+     {
+      "topic": "model-landscape",
+      "topicTitle": "全球大模型能力与竞争格局",
+      "type": "evolution",
+      "id": "V1",
+      "evidence": [
+       "E93307337d2",
+       "Ed3b3f6b704",
+       "E8239165a20",
+       "Efc37566a85"
+      ]
+     },
+     {
+      "topic": "model-landscape",
+      "topicTitle": "全球大模型能力与竞争格局",
+      "type": "fact",
+      "id": "F3",
+      "evidence": [
+       "E93307337d2"
+      ]
+     },
+     {
+      "topic": "model-landscape",
+      "topicTitle": "全球大模型能力与竞争格局",
+      "type": "fact",
+      "id": "F5",
+      "evidence": [
+       "E8239165a20"
+      ]
+     }
+    ]
+   }
+  ],
+  "live": [
+   {
+    "text": "MCP 与 A2A 会成为开发者默认依赖的稳定标准，还是长期停留在快速变动、部分实验性的状态？",
+    "refs": [
+     {
+      "topic": "ai-agent",
+      "topicTitle": "AI Agent 技术与工程体系演进",
+      "type": "evolution",
+      "id": "V1",
+      "evidence": [
+       "E89d0520fe3",
+       "Ea99acbe60f",
+       "E04ec3689ec",
+       "Ef72d1dde1d"
+      ]
+     },
+     {
+      "topic": "ai-agent",
+      "topicTitle": "AI Agent 技术与工程体系演进",
+      "type": "fact",
+      "id": "F4",
+      "evidence": [
+       "Ef72d1dde1d"
+      ]
+     }
+    ]
+   },
+   {
+    "text": "长时运行任务在 MCP Tasks 之外的检查点与会话恢复，有没有被验证过的工程方案？",
+    "refs": [
+     {
+      "topic": "ai-agent",
+      "topicTitle": "AI Agent 技术与工程体系演进",
+      "type": "question",
+      "id": "Q6",
+      "evidence": []
+     }
+    ]
+   },
+   {
+    "text": "Agent 评测与可观测性会走向跨厂商通用遥测规范，还是各平台长期自成体系？",
+    "refs": [
+     {
+      "topic": "ai-agent",
+      "topicTitle": "AI Agent 技术与工程体系演进",
+      "type": "question",
+      "id": "Q7",
+      "evidence": []
+     }
+    ]
+   },
+   {
+    "text": "用历史 PR 回测审查规则，能否证明规则文件真的改善了编程 Agent 的审查效果？",
+    "refs": [
+     {
+      "topic": "ai-coding",
+      "topicTitle": "AI Coding 与软件工程范式演进",
+      "type": "fact",
+      "id": "F1",
+      "evidence": [
+       "E2f40bda41f"
+      ]
+     },
+     {
+      "topic": "ai-coding",
+      "topicTitle": "AI Coding 与软件工程范式演进",
+      "type": "question",
+      "id": "Q7",
+      "evidence": []
+     },
+     {
+      "topic": "ai-coding",
+      "topicTitle": "AI Coding 与软件工程范式演进",
+      "type": "evolution",
+      "id": "V1",
+      "evidence": [
+       "E2f40bda41f",
+       "Ef3cd5e766b"
+      ]
+     }
+    ]
+   },
+   {
+    "text": "除厂商自述外，有没有第三方数据能说明编程 Agent 在真实代码库中的交付质量？",
+    "refs": [
+     {
+      "topic": "ai-coding",
+      "topicTitle": "AI Coding 与软件工程范式演进",
+      "type": "question",
+      "id": "Q5",
+      "evidence": []
+     },
+     {
+      "topic": "ai-coding",
+      "topicTitle": "AI Coding 与软件工程范式演进",
+      "type": "evolution",
+      "id": "V1",
+      "evidence": [
+       "E2f40bda41f",
+       "Ef3cd5e766b"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "stats": {
+  "runs": 4,
+  "updated": 4,
+  "noUpdate": 0
+ },
+ "usage": {
+  "inputTokens": 3244,
+  "outputTokens": 1202,
+  "totalTokens": 4446
+ }
+}

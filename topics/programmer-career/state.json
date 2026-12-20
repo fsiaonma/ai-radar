@@ -1,0 +1,415 @@
+{
+ "schema": 1,
+ "topic": {
+  "id": "programmer-career",
+  "title": "AI 时代程序员的职业出路",
+  "definition": "AI 编程工具与 Agent 普及后，软件工程师的岗位结构、能力要求和成长路径正在发生怎样的变化。",
+  "goal": "持续判断哪些工程任务正在被自动化、哪些能力的价值在上升，并给出有证据支撑的职业方向判断，而不是情绪化的乐观或悲观结论。"
+ },
+ "version": 3,
+ "createdAt": "2026-12-20T18:31:09.975Z",
+ "updatedAt": "2026-12-20T18:55:54.204Z",
+ "judgments": [
+  {
+   "id": "J1",
+   "statement": "编码 Agent 正在接管跨仓库的多步实现与样板代码工作，工程师的价值重心转向让代码库可验证、事前规定行为并审查结果；但 Agent 产出在语义正确性和约束遵守上仍不可信，仓库级任务成功不等于可信交付。",
+   "type": "inference",
+   "confidence": "low",
+   "status": "active",
+   "formedAt": "2026-12-20T18:34:25.873Z",
+   "updatedAt": "2026-12-20T18:55:54.204Z",
+   "supporting": [
+    "E1ebe810bbb",
+    "Eeec2b89b48",
+    "E3169c32683",
+    "Ef4d19e2787",
+    "E55115a1b25",
+    "E6b7b65c4a1",
+    "E734647c9cc",
+    "Ec40cf6b55d",
+    "Ea278c09753"
+   ],
+   "challenging": [],
+   "uncertainties": [
+    "85% 待办任务已生成 PR 为厂商口径，无法核对",
+    "会议演讲中的实践数据未披露样本与测量方式"
+   ],
+   "revisions": 0
+  },
+  {
+   "id": "J2",
+   "statement": "围绕 Agent 的约束、评测与集成的工程实践正在形成专门的工程问题域：为 Agent 失误建立规则并评估其迁移性与评审可靠性、统一多种 Agent 的交付接口、防护针对 Agent 配置的攻击，这些都有公开的研究或企业部署证据。",
+   "type": "inference",
+   "confidence": "low",
+   "status": "active",
+   "formedAt": "2026-12-20T18:34:25.873Z",
+   "updatedAt": "2026-12-20T18:55:54.204Z",
+   "supporting": [
+    "E27ca900ca9",
+    "Ed9cfa792b7",
+    "Ec0576e7b1b",
+    "Ed4c60e0cdf"
+   ],
+   "challenging": [],
+   "uncertainties": [
+    "这些机制是企业团队内的附加职责还是独立岗位，仍无招聘数据",
+    "厂商自述的规模化效果与人力投入没有第三方核验",
+    "权限治理是否主要属于安全团队而非普通工程师，尚不清楚"
+   ],
+   "revisions": 0
+  }
+ ],
+ "facts": [
+  {
+   "id": "F1",
+   "statement": "一篇 arXiv 论文指出，仓库级任务成功率本身不能证明 Agent 理解了系统意图、遵守工程约束或产出了可信证据。",
+   "evidence": [
+    "E6b7b65c4a1"
+   ],
+   "addedAt": "2026-12-20T18:34:25.873Z"
+  },
+  {
+   "id": "F2",
+   "statement": "有报道称出现针对编码 Agent 的攻击，通过篡改 Agent 每次会话都会读取的配置文件生效。",
+   "evidence": [
+    "Ed9cfa792b7"
+   ],
+   "addedAt": "2026-12-20T18:34:25.873Z"
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "重复性的编码与样板任务比需求澄清、架构取舍和结果验收更容易被自动化。",
+   "kind": "inference",
+   "origin": "config",
+   "status": "supported",
+   "evidence": [
+    "E3169c32683",
+    "E1ebe810bbb",
+    "Ef4d19e2787"
+   ],
+   "addedAt": "2026-12-20T18:31:09.975Z",
+   "updatedAt": "2026-12-20T18:34:25.873Z"
+  },
+  {
+   "id": "H2",
+   "statement": "能够编排、评测和约束 Agent 的工程能力正在成为新的岗位要求。",
+   "kind": "inference",
+   "origin": "config",
+   "status": "open",
+   "evidence": [],
+   "addedAt": "2026-12-20T18:31:09.975Z",
+   "updatedAt": "2026-12-20T18:31:09.975Z"
+  },
+  {
+   "id": "H3",
+   "statement": "AI 编程工具会先压缩初级岗位的练手型任务，但对能定义问题、验收结果的工程师需求反而上升。",
+   "kind": "opinion",
+   "origin": "human",
+   "author": "示例",
+   "inputId": "zx-2026-12-21-01",
+   "status": "open",
+   "evidence": [],
+   "addedAt": "2026-12-20T18:31:09.975Z",
+   "updatedAt": "2026-12-20T18:31:09.975Z",
+   "researchedAt": "2026-12-20T18:34:25.873Z"
+  }
+ ],
+ "conflicts": [],
+ "blindSpots": [
+  {
+   "id": "B1",
+   "text": "缺少雇主侧的一手数据：招聘平台岗位描述、应届生录用数量、内部职级调整等",
+   "addedAt": "2026-12-20T18:34:25.873Z"
+  },
+  {
+   "id": "B2",
+   "text": "缺少第三方量化生产力研究，现有说法几乎都来自工具厂商或预印本",
+   "addedAt": "2026-12-20T18:34:25.873Z"
+  },
+  {
+   "id": "B3",
+   "text": "缺少对初级工程师成长路径的纵向观察，如入职培训内容与带教方式的变化",
+   "addedAt": "2026-12-20T18:34:25.873Z"
+  },
+  {
+   "id": "B4",
+   "text": "地域差异不可见，现有材料多为美国科技公司与中文技术社区个案",
+   "addedAt": "2026-12-20T18:34:25.873Z"
+  },
+  {
+   "id": "B5",
+   "text": "仍缺少雇主侧一手数据：招聘平台岗位描述、应届生录用数量、内部职级调整",
+   "addedAt": "2026-12-20T18:55:54.204Z"
+  },
+  {
+   "id": "B6",
+   "text": "第三方向量化的生产力与就业研究仍缺位，现有材料几乎都是厂商自述、会议演讲与社区讨论",
+   "addedAt": "2026-12-20T18:55:54.204Z"
+  },
+  {
+   "id": "B7",
+   "text": "初级工程师入职任务的纵向观察仍无公开材料",
+   "addedAt": "2026-12-20T18:55:54.204Z"
+  },
+  {
+   "id": "B8",
+   "text": "地域差异不可见，本轮材料集中在中国公司的会议与厂商发布",
+   "addedAt": "2026-12-20T18:55:54.204Z"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "text": "哪些软件工程任务已经被 AI 稳定接管，哪些仍然依赖人的判断？",
+   "origin": "config",
+   "status": "open",
+   "addedAt": "2026-12-20T18:31:09.975Z"
+  },
+  {
+   "id": "Q2",
+   "text": "企业对工程师的招聘要求和岗位结构出现了哪些可以观察到的变化？",
+   "origin": "config",
+   "status": "open",
+   "addedAt": "2026-12-20T18:31:09.975Z"
+  },
+  {
+   "id": "Q3",
+   "text": "初级工程师的成长路径受到了怎样的影响？",
+   "origin": "config",
+   "status": "open",
+   "addedAt": "2026-12-20T18:31:09.975Z"
+  },
+  {
+   "id": "Q4",
+   "text": "哪些新角色或新技能的需求有公开证据支持？",
+   "origin": "config",
+   "status": "open",
+   "addedAt": "2026-12-20T18:31:09.975Z"
+  },
+  {
+   "id": "Q5",
+   "text": "企业内部是否已设立独立的 Agent 平台、评测或安全岗位，其岗位描述与薪资区间如何？",
+   "origin": "agent",
+   "status": "open",
+   "addedAt": "2026-12-20T18:34:25.873Z"
+  },
+  {
+   "id": "Q6",
+   "text": "在明确要求可验证测试与规格说明的团队中，初级工程师的入职任务构成是否发生变化？",
+   "origin": "agent",
+   "status": "open",
+   "addedAt": "2026-12-20T18:34:25.873Z"
+  },
+  {
+   "id": "Q7",
+   "text": "Agent 审查规则文件与权限策略（如 REVIEW.md、Policy-as-Code）的维护职责，通常落在普通工程师、平台团队还是安全团队？",
+   "origin": "agent",
+   "status": "open",
+   "addedAt": "2026-12-20T18:55:54.204Z"
+  },
+  {
+   "id": "Q8",
+   "text": "FDE 这类角色在中国的招聘信息中是否有可核对的岗位数量与薪资区间？",
+   "origin": "agent",
+   "status": "open",
+   "addedAt": "2026-12-20T18:55:54.204Z"
+  }
+ ],
+ "evolution": [
+  {
+   "id": "V1",
+   "at": "2026-12-20T18:34:25.873Z",
+   "runId": "programmer-career-20261220T183425Z",
+   "kind": "judgment",
+   "target": "J1",
+   "type": "formed",
+   "before": null,
+   "after": {
+    "statement": "编码 Agent 正在接管跨仓库的多步实现与样板代码工作，工程师的价值重心转向让代码库可验证、事前规定行为并审查结果；但 Agent 产出在语义正确性和约束遵守上仍不可信，仓库级任务成功不等于可信交付。",
+    "confidence": "low",
+    "status": "active"
+   },
+   "reason": "Google Antigravity 负责人、Android 开发者实践记录和两篇 arXiv 论文从厂商、从业者与研究三侧指向同一方向；但厂商自述有宣传成分，预印本尚未经同行评审，缺少独立的生产环境量化数据。",
+   "evidence": [
+    "E1ebe810bbb",
+    "Eeec2b89b48",
+    "E3169c32683",
+    "Ef4d19e2787",
+    "E55115a1b25",
+    "E6b7b65c4a1"
+   ],
+   "uncertainties": [
+    "跨仓库任务中真正稳定接管的任务份额缺乏量化测量",
+    "可验证性投入与 Agent 收益之间的因果关系尚无对照实验检验",
+    "不同公司、不同代码库成熟度下结论差异可能很大"
+   ],
+   "review": {
+    "verdict": "downgrade",
+    "note": "E1/E2/E3 同出 Google 博客且均为厂商观点，E5 为推理性研究判断，缺少独立生产数据与同行评审，方向可接受但 medium 置信度和“正在接管”的概括偏高，应更保守表述。"
+   }
+  },
+  {
+   "id": "V2",
+   "at": "2026-12-20T18:34:25.873Z",
+   "runId": "programmer-career-20261220T183425Z",
+   "kind": "judgment",
+   "target": "J2",
+   "type": "formed",
+   "before": null,
+   "after": {
+    "statement": "围绕 Agent 的约束、评测与集成的工程实践正在形成专门的工程问题域：为 Agent 失误建立规则并评估其迁移性与评审可靠性、统一多种 Agent 的交付接口、防护针对 Agent 配置的攻击，这些都有公开的研究或企业部署证据。",
+    "confidence": "low",
+    "status": "active"
+   },
+   "reason": "预注册规则研究、TikTok 生产平台论文和针对编码 Agent 的攻击报道分别指向约束、编排与安全三个方向，但均不能直接等同于招聘市场上的岗位名称或需求数量。",
+   "evidence": [
+    "E27ca900ca9",
+    "Ed9cfa792b7"
+   ],
+   "uncertainties": [
+    "这些实践是工程团队内的附加职责还是独立岗位，尚无招聘数据支撑",
+    "TikTok 平台的规模化效果与人力投入没有披露"
+   ],
+   "review": {
+    "verdict": "downgrade",
+    "note": "仅有预注册规则研究与攻击报道两项证据，缺“统一多种 Agent 交付接口”的支撑（TikTok 部署论文未在证据列表中出现），成立为专门工程问题域的概括偏宽，应收窄到约束规则与配置安全两个方向。"
+   }
+  },
+  {
+   "id": "V3",
+   "at": "2026-12-20T18:34:25.873Z",
+   "runId": "programmer-career-20261220T183425Z",
+   "kind": "hypothesis",
+   "target": "H1",
+   "type": "supported",
+   "before": {
+    "statement": "重复性的编码与样板任务比需求澄清、架构取舍和结果验收更容易被自动化。",
+    "status": "open"
+   },
+   "after": {
+    "statement": "重复性的编码与样板任务比需求澄清、架构取舍和结果验收更容易被自动化。",
+    "status": "supported"
+   },
+   "reason": "Google Antigravity 负责人称重复性样板与管线工作已交给工具，工程师转向架构、产品判断与结果审查；Android 实践记录显示 Agent 能完成发现与调用，但语义约束仍靠人定义。证据仍以自述和实践记录为主，缺少量化对比。",
+   "evidence": [
+    "E3169c32683",
+    "E1ebe810bbb",
+    "Ef4d19e2787"
+   ],
+   "uncertainties": [],
+   "review": null
+  },
+  {
+   "id": "V4",
+   "at": "2026-12-20T18:55:54.204Z",
+   "runId": "programmer-career-20261220T185554Z",
+   "kind": "judgment",
+   "target": "J2",
+   "type": "reinforced",
+   "before": {
+    "statement": "围绕 Agent 的约束、评测与集成的工程实践正在形成专门的工程问题域：为 Agent 失误建立规则并评估其迁移性与评审可靠性、统一多种 Agent 的交付接口、防护针对 Agent 配置的攻击，这些都有公开的研究或企业部署证据。",
+    "confidence": "low",
+    "status": "active"
+   },
+   "after": {
+    "statement": "围绕 Agent 的约束、评测与集成的工程实践正在形成专门的工程问题域：为 Agent 失误建立规则并评估其迁移性与评审可靠性、统一多种 Agent 的交付接口、防护针对 Agent 配置的攻击，这些都有公开的研究或企业部署证据。",
+    "confidence": "low",
+    "status": "active"
+   },
+   "reason": "Kiro 团队在 InfoQ 的访谈显示，审查规范已用 REVIEW.md 与 REVIEW_RULES.yaml 配置，权限用声明式策略管理模型、MCP、Shell、文件与沙箱，说明约束实践已从研究走向产品化；但都是厂商与会议口径，没有出现岗位或招聘证据，故方向不变、收窄表述。",
+   "evidence": [
+    "Ec0576e7b1b",
+    "Ed4c60e0cdf"
+   ],
+   "uncertainties": [
+    "这些机制是企业团队内的附加职责还是独立岗位，仍无招聘数据",
+    "厂商自述的规模化效果与人力投入没有第三方核验",
+    "权限治理是否主要属于安全团队而非普通工程师，尚不清楚"
+   ],
+   "review": {
+    "verdict": "downgrade",
+    "note": "证据确为厂商访谈/会议口径，且两条均出自 infoq.cn 同源，非同源独立印证；表述已收窄但置信度维持 low 尚可，建议标注措辞为厂商自述、且仅反映 Kiro 一家产品。"
+   },
+   "note": "复核未认可新的表述，只记为佐证"
+  },
+  {
+   "id": "V5",
+   "at": "2026-12-20T18:55:54.204Z",
+   "runId": "programmer-career-20261220T185554Z",
+   "kind": "judgment",
+   "target": "J1",
+   "type": "reinforced",
+   "before": {
+    "statement": "编码 Agent 正在接管跨仓库的多步实现与样板代码工作，工程师的价值重心转向让代码库可验证、事前规定行为并审查结果；但 Agent 产出在语义正确性和约束遵守上仍不可信，仓库级任务成功不等于可信交付。",
+    "confidence": "low",
+    "status": "active"
+   },
+   "after": {
+    "statement": "编码 Agent 正在接管跨仓库的多步实现与样板代码工作，工程师的价值重心转向让代码库可验证、事前规定行为并审查结果；但 Agent 产出在语义正确性和约束遵守上仍不可信，仓库级任务成功不等于可信交付。",
+    "confidence": "low",
+    "status": "active"
+   },
+   "reason": "Kiro 团队称多 Agent 并行改代码、提 PR 后任务依赖、冲突与审查成为新瓶颈，与「价值重心转向审查结果」一致；AICon 也把研发时间从编码测试转向需求定义与结果判断，但两者均为厂商或会议观点，未提升置信度。",
+   "evidence": [
+    "E734647c9cc",
+    "Ec40cf6b55d",
+    "Ea278c09753"
+   ],
+   "uncertainties": [
+    "85% 待办任务已生成 PR 为厂商口径，无法核对",
+    "会议演讲中的实践数据未披露样本与测量方式"
+   ],
+   "review": {
+    "verdict": "downgrade",
+    "note": "三条证据全为厂商或会议观点且同源 infoq.cn，E734647c9cc 本身是推断（kind=inference），Ea278c09753 为 opinion，且原文未直接说 Agent 已「接管跨仓库多步实现」，该概括超出证据，reinforce 的支撑不足。"
+   }
+  }
+ ],
+ "lastResearch": {
+  "runId": "programmer-career-20261220T185554Z",
+  "at": "2026-12-20T18:55:54.204Z",
+  "outcome": "updated",
+  "summary": "本轮无新 signals，主动检索后外部来源次数迅速耗尽，只拿到 InfoQ 两篇与 AICon 一篇。证据显示审查与治理正被显式化为规范文件和 Policy-as-Code，J1、J2 方向不变；招聘、初级工程师路径仍只有社区讨论，没有可核对数据。",
+  "reason": "",
+  "signals": 0,
+  "evidenceAdded": 5,
+  "changes": [
+   "V4",
+   "V5"
+  ],
+  "rejected": 3,
+  "review": "done",
+  "usage": {
+   "inputTokens": 34455,
+   "outputTokens": 3222,
+   "totalTokens": 37677
+  }
+ },
+ "runs": {
+  "count": 2,
+  "lastRunAt": "2026-12-20T18:55:54.204Z",
+  "lastSuccessAt": "2026-12-20T18:55:54.204Z",
+  "failures": null
+ },
+ "seen": [
+  "79d2f71d8c998b2c71",
+  "6681973aaab4976f0c",
+  "6be085b0e8673bab9f",
+  "458d5dc73e11396724",
+  "51365ddc70bc8e1ad7"
+ ],
+ "humanInputs": [
+  "zx-2026-12-21-01"
+ ],
+ "counters": {
+  "J": 2,
+  "F": 2,
+  "H": 3,
+  "C": 0,
+  "B": 8,
+  "Q": 8,
+  "V": 5
+ }
+}

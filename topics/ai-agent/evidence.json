@@ -1,0 +1,543 @@
+[
+ {
+  "id": "E89d0520fe3",
+  "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.28.0",
+  "title": "OpenAI Agents SDK v0.28.0",
+  "sourceName": "OpenAI Agents SDK",
+  "tier": "project",
+  "independence": "github.com/openai",
+  "publishedAt": "2026-12-18T17:09:32.000Z",
+  "quote": "mcp: add opt-in renewal for expired Streamable HTTP sessions mcp: support per-agent approval for local MCP tool calls",
+  "claim": "OpenAI Agents SDK 为 MCP 增加了会话续期与按 agent 审批本地 MCP 工具调用，说明 MCP 已进入权限审批与会话可靠性细节层面。",
+  "kind": "fact",
+  "relations": [
+   {
+    "judgment": "J1",
+    "stance": "supports"
+   },
+   {
+    "judgment": "J2",
+    "stance": "supports"
+   }
+  ],
+  "via": "signal",
+  "itemId": "4b8e06d0341a24f248",
+  "recordedAt": "2026-12-20T18:33:33.204Z",
+  "runId": "ai-agent-20261220T183333Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 2,
+   "stale": false
+  }
+ },
+ {
+  "id": "Ea99acbe60f",
+  "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.28.0",
+  "title": "OpenAI Agents SDK v0.28.0",
+  "sourceName": "OpenAI Agents SDK",
+  "tier": "project",
+  "independence": "github.com/openai",
+  "publishedAt": "2026-12-18T17:09:32.000Z",
+  "quote": "add an optional typed A2A client for Python agents",
+  "claim": "OpenAI Agents SDK 引入了可选的类型化 A2A 客户端，A2A 作为 agent 间互操作协议开始被主流运行时内置。",
+  "kind": "fact",
+  "relations": [
+   {
+    "judgment": "J1",
+    "stance": "supports"
+   }
+  ],
+  "via": "signal",
+  "itemId": "4b8e06d0341a24f248",
+  "recordedAt": "2026-12-20T18:33:33.204Z",
+  "runId": "ai-agent-20261220T183333Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 2,
+   "stale": false
+  }
+ },
+ {
+  "id": "E04ec3689ec",
+  "url": "https://github.com/langgenius/dify/releases/tag/1.21.0",
+  "title": "Dify 1.21.0 支持限制单个工具调用次数，试行接入外部 Agent",
+  "sourceName": "Dify",
+  "tier": "project",
+  "independence": "github.com/langgenius",
+  "publishedAt": "2026-12-10T16:00:00.000Z",
+  "quote": "选择开启外部 Agent 功能的部署还可以在工作流中调度符合 A2A 协议的服务",
+  "claim": "Dify 在工作流中支持调度符合 A2A 协议的外部服务，但列为选择开启的功能。",
+  "kind": "fact",
+  "relations": [
+   {
+    "judgment": "J1",
+    "stance": "supports"
+   },
+   {
+    "judgment": "J2",
+    "stance": "supports"
+   }
+  ],
+  "via": "signal",
+  "itemId": "708a575a4eef05bceb",
+  "recordedAt": "2026-12-20T18:33:33.204Z",
+  "runId": "ai-agent-20261220T183333Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 10,
+   "stale": false
+  }
+ },
+ {
+  "id": "Ef72d1dde1d",
+  "url": "https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/v2.6.0",
+  "title": "MCP TypeScript SDK 2.6.0",
+  "sourceName": "MCP TypeScript SDK",
+  "tier": "project",
+  "independence": "github.com/modelcontextprotocol",
+  "publishedAt": "2026-12-17T19:00:23.000Z",
+  "quote": "New (experimental) Events (SEP-3415): subscribe to server events by polling, push or webhook. Tasks: tools can return a task that the client polls. Skills: serve them with extensions: [skills].",
+  "claim": "MCP TypeScript SDK 增加实验性事件订阅与可轮询任务，长时运行任务仍处在实验阶段。",
+  "kind": "fact",
+  "relations": [
+   {
+    "judgment": "J1",
+    "stance": "supports"
+   },
+   {
+    "judgment": "J2",
+    "stance": "supports"
+   }
+  ],
+  "via": "archive",
+  "itemId": "32836d06ce36e44c29",
+  "recordedAt": "2026-12-20T18:33:33.204Z",
+  "runId": "ai-agent-20261220T183333Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 2,
+   "stale": false
+  }
+ },
+ {
+  "id": "E3fa7992c3d",
+  "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.7.0",
+  "title": "LangChain 1.7.0 弃用 Agent 的 v3 事件流钩子",
+  "sourceName": "LangChain",
+  "tier": "project",
+  "independence": "github.com/langchain-ai",
+  "publishedAt": "2026-12-15T00:01:27.000Z",
+  "quote": "修正了个人信息处理中间件的执行顺序，让输出在流式发送或写入存储之前完成脱敏",
+  "claim": "LangChain 修复了脱敏中间件在流式输出与存储前的执行顺序问题，说明护栏类能力仍在补基础缺陷。",
+  "kind": "fact",
+  "relations": [
+   {
+    "judgment": "J2",
+    "stance": "supports"
+   }
+  ],
+  "via": "signal",
+  "itemId": "65defd162382fce043",
+  "recordedAt": "2026-12-20T18:33:33.204Z",
+  "runId": "ai-agent-20261220T183333Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 5,
+   "stale": false
+  }
+ },
+ {
+  "id": "E69376e5c67",
+  "url": "https://www.infoq.cn/article/INmb8ZohQKDDrtoMf9Bk",
+  "title": "4.3 万个 Agent 同时开工：Anthropic 用八个月内部数据，给出“智能体规模化”第一份定量答案",
+  "sourceName": "InfoQ 中文",
+  "tier": "media",
+  "independence": "infoq.cn",
+  "publishedAt": "2026-12-17T10:10:02.000Z",
+  "quote": "四倍数量的 Agent 换来了约两倍的速度，因此团队扩展系数约为 0.5",
+  "claim": "Anthropic 受控实验显示，4 倍 Agent 数量只换来约 2 倍速度，扩展系数约 0.5。",
+  "kind": "fact",
+  "relations": [
+   {
+    "judgment": "J3",
+    "stance": "supports"
+   }
+  ],
+  "via": "signal",
+  "itemId": "880328a11d5333b87c",
+  "recordedAt": "2026-12-20T18:56:17.521Z",
+  "runId": "ai-agent-20261220T185617Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 3,
+   "stale": false
+  }
+ },
+ {
+  "id": "E3b1fb7dadd",
+  "url": "https://www.infoq.cn/article/INmb8ZohQKDDrtoMf9Bk",
+  "title": "4.3 万个 Agent 同时开工：Anthropic 用八个月内部数据，给出“智能体规模化”第一份定量答案",
+  "sourceName": "InfoQ 中文",
+  "tier": "media",
+  "independence": "infoq.cn",
+  "publishedAt": "2026-12-17T10:10:02.000Z",
+  "quote": "在一个开放式科学研究项目中，约 40 个 Agent 在 35 小时内提交了约 400 项研究结果，是约 20 个 Agent 在相同时间内提交结果数量的两倍。",
+  "claim": "在可拆分、彼此独立的探索型任务上，多 Agent 接近线性扩展。",
+  "kind": "fact",
+  "relations": [
+   {
+    "judgment": "J3",
+    "stance": "supports"
+   }
+  ],
+  "via": "signal",
+  "itemId": "880328a11d5333b87c",
+  "recordedAt": "2026-12-20T18:56:17.521Z",
+  "runId": "ai-agent-20261220T185617Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 3,
+   "stale": false
+  }
+ },
+ {
+  "id": "E67b0ab8009",
+  "url": "https://www.infoq.cn/article/INmb8ZohQKDDrtoMf9Bk",
+  "title": "4.3 万个 Agent 同时开工：Anthropic 用八个月内部数据，给出“智能体规模化”第一份定量答案",
+  "sourceName": "InfoQ 中文",
+  "tier": "media",
+  "independence": "infoq.cn",
+  "publishedAt": "2026-12-17T10:10:02.000Z",
+  "quote": "将 Agent 从 8 个增加至 32 个，观测数量仅增加约 20%；而为 16 个 Agent 增加第二台显微镜，观测数量则增加了约三分之二。",
+  "claim": "在共享单一硬件资源时，增加 Agent 数量收益迅速触及瓶颈。",
+  "kind": "fact",
+  "relations": [
+   {
+    "judgment": "J3",
+    "stance": "supports"
+   }
+  ],
+  "via": "signal",
+  "itemId": "880328a11d5333b87c",
+  "recordedAt": "2026-12-20T18:56:17.521Z",
+  "runId": "ai-agent-20261220T185617Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 3,
+   "stale": false
+  }
+ },
+ {
+  "id": "E41a51a9b64",
+  "url": "https://www.infoq.cn/article/INmb8ZohQKDDrtoMf9Bk",
+  "title": "4.3 万个 Agent 同时开工：Anthropic 用八个月内部数据，给出“智能体规模化”第一份定量答案",
+  "sourceName": "InfoQ 中文",
+  "tier": "media",
+  "independence": "infoq.cn",
+  "publishedAt": "2026-12-17T10:10:02.000Z",
+  "quote": "目前，Anthropic 内部每个 Agent 都拥有可追溯的身份，其操作权限由外部系统控制。Agent 在沙箱中运行代码，网络网关默认阻断出站流量，仅允许访问经过批准的网站。",
+  "claim": "大规模生产部署下采用可追溯身份、外部权限控制、沙箱与默认阻断出站网关等护栏。",
+  "kind": "fact",
+  "relations": [
+   {
+    "judgment": "J2",
+    "stance": "extends"
+   }
+  ],
+  "via": "signal",
+  "itemId": "880328a11d5333b87c",
+  "recordedAt": "2026-12-20T18:56:17.521Z",
+  "runId": "ai-agent-20261220T185617Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 3,
+   "stale": false
+  }
+ },
+ {
+  "id": "E8687eff943",
+  "url": "https://www.infoq.cn/article/INmb8ZohQKDDrtoMf9Bk",
+  "title": "4.3 万个 Agent 同时开工：Anthropic 用八个月内部数据，给出“智能体规模化”第一份定量答案",
+  "sourceName": "InfoQ 中文",
+  "tier": "media",
+  "independence": "infoq.cn",
+  "publishedAt": "2026-12-17T10:10:02.000Z",
+  "quote": "相比限制 Agent 的操作权限，审查 Agent 的工作更加困难。",
+  "claim": "在规模化部署中，审查 Agent 产出的困难大于限制其操作权限。",
+  "kind": "opinion",
+  "relations": [
+   {
+    "judgment": "J2",
+    "stance": "extends"
+   }
+  ],
+  "via": "signal",
+  "itemId": "880328a11d5333b87c",
+  "recordedAt": "2026-12-20T18:56:17.521Z",
+  "runId": "ai-agent-20261220T185617Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 3,
+   "stale": false
+  }
+ },
+ {
+  "id": "Efff870b071",
+  "url": "https://arxiv.org/abs/2612.25352",
+  "title": "Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills",
+  "sourceName": "arXiv · 人工智能",
+  "tier": "research",
+  "independence": "arxiv.org/2612.25352",
+  "publishedAt": "2026-12-17T05:00:00.000Z",
+  "quote": "Across 206,753 model calls and 14,022 sessions recorded in a single developer's production workspace on an agent harness for coding and productivity work between July and November 2026, 89.9% of prompt tokens were served from cache. Cache writes were only 9.3% of prompt tokens, yet they accounted for 54-68% of input sp",
+  "claim": "在生产 harness 环境中，缓存写入仅占 prompt token 的 9.3%，却占输入成本的 54–68%。",
+  "kind": "fact",
+  "relations": [
+   {
+    "judgment": "J4",
+    "stance": "supports"
+   }
+  ],
+  "via": "signal",
+  "itemId": "cee2ecbd5e93c15028",
+  "recordedAt": "2026-12-20T18:56:17.521Z",
+  "runId": "ai-agent-20261220T185617Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 3,
+   "stale": false
+  }
+ },
+ {
+  "id": "E627d622566",
+  "url": "https://arxiv.org/abs/2612.25352",
+  "title": "Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills",
+  "sourceName": "arXiv · 人工智能",
+  "tier": "research",
+  "independence": "arxiv.org/2612.25352",
+  "publishedAt": "2026-12-17T05:00:00.000Z",
+  "quote": "A hit-rate dashboard reports such an agent as healthy while most of its input budget goes to rewrites.",
+  "claim": "现有可观测面板会用命中率把高缓存重写开销的 agent 报告为健康，说明成本可观测存在盲区。",
+  "kind": "inference",
+  "relations": [
+   {
+    "judgment": "J4",
+    "stance": "supports"
+   }
+  ],
+  "via": "signal",
+  "itemId": "cee2ecbd5e93c15028",
+  "recordedAt": "2026-12-20T18:56:17.521Z",
+  "runId": "ai-agent-20261220T185617Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 3,
+   "stale": false
+  }
+ },
+ {
+  "id": "E1a4089fcdf",
+  "url": "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/",
+  "title": "Introducing support for new effects with Amazon Bedrock Guardrails in Amazon Bedrock AgentCore Policy authoring",
+  "sourceName": "AWS 机器学习",
+  "tier": "official",
+  "independence": "amazon.com",
+  "publishedAt": "2026-12-15T19:38:01.000Z",
+  "quote": "Amazon Bedrock Guardrails now supports four new effects in AgentCore Policy: redactInput, redactOutput, suppressOutput, and interruptOutput.",
+  "claim": "云厂商把脱敏、抑制、打断等护栏效果加入 Agent 策略，并用自然语言表达、翻译成策略。",
+  "kind": "fact",
+  "relations": [
+   {
+    "judgment": "J2",
+    "stance": "supports"
+   },
+   {
+    "judgment": "J2",
+    "stance": "extends"
+   }
+  ],
+  "via": "signal",
+  "itemId": "b2e96acd791438b54f",
+  "recordedAt": "2026-12-20T18:56:17.521Z",
+  "runId": "ai-agent-20261220T185617Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 4,
+   "stale": false
+  }
+ },
+ {
+  "id": "Edd58c6bdee",
+  "url": "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/",
+  "title": "List GitHub Code Quality findings with the GitHub MCP server",
+  "sourceName": "GitHub Copilot",
+  "tier": "official",
+  "independence": "github.blog",
+  "publishedAt": "2026-12-17T21:38:38.000Z",
+  "quote": "The GitHub MCP server now includes a list_code_quality_findings tool, so your AI agents can find and triage GitHub Code Quality findings in a repository without you looking up finding numbers first.",
+  "claim": "GitHub 在其官方 MCP server 持续新增工具，扩展 agent 可直接调用的能力。",
+  "kind": "fact",
+  "relations": [
+   {
+    "judgment": "J1",
+    "stance": "supports"
+   }
+  ],
+  "via": "signal",
+  "itemId": "b355c5e935ce38a895",
+  "recordedAt": "2026-12-20T18:56:17.521Z",
+  "runId": "ai-agent-20261220T185617Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 2,
+   "stale": false
+  }
+ },
+ {
+  "id": "Ece36767eb9",
+  "url": "https://huggingface.co/blog/training-swarms-part-2",
+  "title": "多智能体何时值得沟通？实验比较共享线索和独立投票",
+  "sourceName": "Hugging Face",
+  "tier": "research",
+  "independence": "huggingface.co",
+  "publishedAt": "2026-12-10T16:00:00.000Z",
+  "quote": "For another point of comparison, a single agent given all the facts at equal budget scored 94.2%.",
+  "claim": "在等预算下，单个看到全部事实的 agent 得分 94.2%，与最优四 agent 沟通协议（95.9%）几乎持平。",
+  "kind": "fact",
+  "relations": [
+   {
+    "judgment": "J3",
+    "stance": "supports"
+   }
+  ],
+  "via": "signal",
+  "itemId": "aa7a76484e1dbfacc7",
+  "recordedAt": "2026-12-20T18:57:56.770Z",
+  "runId": "ai-agent-20261220T185756Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 10,
+   "stale": false
+  }
+ },
+ {
+  "id": "E0352cf304f",
+  "url": "https://huggingface.co/blog/training-swarms-part-2",
+  "title": "多智能体何时值得沟通？实验比较共享线索和独立投票",
+  "sourceName": "Hugging Face",
+  "tier": "research",
+  "independence": "huggingface.co",
+  "publishedAt": "2026-12-10T16:00:00.000Z",
+  "quote": "In the fact-forwarding protocol, the agents were told the facts were split and asked to pass along their own evidence. They scored 95.9% , about 31 percentage points above independent pass@n, while spending the equivalent of 6.2 independent attempts.",
+  "claim": "多 agent 收益取决于协调协议：事实转发协议得 95.9%，比独立投票高约31个百分点，但花费相当于6.2次独立尝试。",
+  "kind": "fact",
+  "relations": [
+   {
+    "judgment": "J3",
+    "stance": "supports"
+   }
+  ],
+  "via": "signal",
+  "itemId": "aa7a76484e1dbfacc7",
+  "recordedAt": "2026-12-20T18:57:56.770Z",
+  "runId": "ai-agent-20261220T185756Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 10,
+   "stale": false
+  }
+ },
+ {
+  "id": "E156b086dab",
+  "url": "https://huggingface.co/blog/training-swarms-part-2",
+  "title": "多智能体何时值得沟通？实验比较共享线索和独立投票",
+  "sourceName": "Hugging Face",
+  "tier": "research",
+  "independence": "huggingface.co",
+  "publishedAt": "2026-12-10T16:00:00.000Z",
+  "quote": "Across those decisions, the ordinary blackboard, where agents send messages, scored 36.9% . That was enough to beat the independent vote.",
+  "claim": "普通消息板协议仅得 36.9%，说明同一任务下不同协调协议结果差异巨大。",
+  "kind": "fact",
+  "relations": [
+   {
+    "judgment": "J3",
+    "stance": "supports"
+   }
+  ],
+  "via": "signal",
+  "itemId": "aa7a76484e1dbfacc7",
+  "recordedAt": "2026-12-20T18:57:56.770Z",
+  "runId": "ai-agent-20261220T185756Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 10,
+   "stale": false
+  }
+ },
+ {
+  "id": "E6f988cc924",
+  "url": "https://arxiv.org/abs/2612.27552",
+  "title": "acumen: optimizing package-specific agentic skills",
+  "sourceName": "arXiv · 人工智能",
+  "tier": "research",
+  "independence": "arxiv.org/2612.27552",
+  "publishedAt": "2026-12-18T05:00:00.000Z",
+  "quote": "Skills generated from the codebase with a single prompt, without further optimization, provided no significant improvement over the no-skill baseline.",
+  "claim": "未经迭代优化的代码库生成式 skill 相对无 skill 基线没有显著提升。",
+  "kind": "fact",
+  "relations": [],
+  "via": "signal",
+  "itemId": "4ba6db00779d586934",
+  "recordedAt": "2026-12-20T18:57:56.770Z",
+  "runId": "ai-agent-20261220T185756Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 2,
+   "stale": false
+  }
+ },
+ {
+  "id": "E9c76be7885",
+  "url": "https://arxiv.org/abs/2612.27552",
+  "title": "acumen: optimizing package-specific agentic skills",
+  "sourceName": "arXiv · 人工智能",
+  "tier": "research",
+  "independence": "arxiv.org/2612.27552",
+  "publishedAt": "2026-12-18T05:00:00.000Z",
+  "quote": "skills optimized using Claude Fable 5.1 increased mean held-out task success across models from 54% without skills to 93% and the mean skill loading rate from 45% with unoptimized skills to 85%",
+  "claim": "经迭代评估优化的 skill 把七款模型的平均留出任务成功率从54%提到93%，加载率从45%提到85%。",
+  "kind": "fact",
+  "relations": [],
+  "via": "signal",
+  "itemId": "4ba6db00779d586934",
+  "recordedAt": "2026-12-20T18:57:56.770Z",
+  "runId": "ai-agent-20261220T185756Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 2,
+   "stale": false
+  }
+ },
+ {
+  "id": "Ed4c42077d7",
+  "url": "https://arxiv.org/abs/2612.27552",
+  "title": "acumen: optimizing package-specific agentic skills",
+  "sourceName": "arXiv · 人工智能",
+  "tier": "research",
+  "independence": "arxiv.org/2612.27552",
+  "publishedAt": "2026-12-18T05:00:00.000Z",
+  "quote": "Outcomes depended strongly on the optimization model, with skills optimized using GPT-6 Astra achieving mean held-out task success of only 62% and a mean skill loading rate of 56%.",
+  "claim": "优化所用模型对结果影响很大：用 GPT-6 Astra 优化的 skill 平均成功率仅62%。",
+  "kind": "fact",
+  "relations": [],
+  "via": "signal",
+  "itemId": "4ba6db00779d586934",
+  "recordedAt": "2026-12-20T18:57:56.770Z",
+  "runId": "ai-agent-20261220T185756Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 2,
+   "stale": false
+  }
+ }
+]
