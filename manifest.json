@@ -18,8 +18,8 @@
     "reserved": 0
    },
    "news": {
-    "input": 6585,
-    "output": 3685,
+    "input": 7517,
+    "output": 4184,
     "reserved": 0
    },
    "trending": {
@@ -325,6 +325,46 @@
    "97db1f0bf651c795e85b7f843a4a3f022f7508223c460e9e1cdf4e7ce8e457d2": {
     "title": "美国FTC与司法部要求反向收购须接受反垄断审查",
     "summary": "FTC与司法部联合声明，涉及人才与技术打包收购的反向收购交易需纳入反垄断监管流程。"
+   },
+   "9c1abc265dbcf9658443f22bb252f3952a1a8d017223bb3748631100cdb95977": {
+    "title": "EFF呼吁谷歌允许所有人关闭搜索中的AI，并推出AI移除浏览器扩展",
+    "summary": "电子前哨基金会发布免费浏览器扩展，可从谷歌和必应搜索结果中移除AI生成摘要。"
+   },
+   "9a7469cf5b77ac2e0e092162dd897dd148e97a67d0ff8ef6ecddcb99c4eb3d1e": {
+    "title": "Anthropic主张放缓AI发展节奏，华尔街却押注加速",
+    "summary": "Anthropic与安全研究者、立法者共同呼吁限制大模型发展速度，而华尔街预期其将达万亿级营收。"
+   },
+   "617886e8b923a3e7a0f03065a262ed846f64e5809715504665f0c9b59907598a": {
+    "title": "GitHub Copilot多个模型于2026年12月18日停用",
+    "summary": "GitHub宣布自2026年12月18日起，在Copilot所有功能中停用若干旧模型。"
+   },
+   "fe111d038f43b637ac030ef42ca57b92f45064e7df26aa79e847efb72ef874ae": {
+    "title": "GLM 5.4上线Amazon Bedrock",
+    "summary": "智谱AI最新旗舰模型GLM 5.4已正式接入Amazon Bedrock平台，支持控制台试用、Python调用及OpenCode集成。"
+   },
+   "590262a484e83554a5771a431df7f42e4400f47736634f36caadf8441645e699": {
+    "title": "Gemini Helium正式集成GitHub Copilot",
+    "summary": "Google Gemini Helium模型已在GitHub Copilot中全面可用，支持基于工具调用的智能编码任务。"
+   },
+   "8c7e9943a30ae4e142ceace8381ea095777e5394655cdea70f2e3e7a087df545": {
+    "title": "Amazon SageMaker AI推理推荐新增数值性能目标支持",
+    "summary": "SageMaker现支持设置具体延迟、吞吐量或成本数值目标，替代原有方向性优化策略。"
+   },
+   "3104fa26156d76f8e6676f20b3fb797f8c713b7ffc95df3aa7475d0c883decf9": {
+    "title": "Anthropic发布Python SDK v2.23.0",
+    "summary": "新版SDK新增Claude Science产品筛选、连接器文件上传下载统计、用户标记请求计数等分析功能。"
+   },
+   "f6b547046a262fdd1c99231172974c7a8bfef46a621ade62aeafe2ee66b7182b": {
+    "title": "Amazon Bedrock AgentCore推出AI代理级成本可见性功能",
+    "summary": "AgentCore Observability首次提供运行时AI代理成本归因与预估能力，应对动态执行路径带来的成本不确定性。"
+   },
+   "9db67b5f471ded6798853623e795a258e3575df6fc7f5b7c4c13cdb60cb801de": {
+    "title": "OpenAI Agents SDK发布v0.28.0版本",
+    "summary": "新版本增加Python代理的A2A客户端类型支持、语音流水线合成限制选项，以及流式运行中模型与防护失败识别能力。"
+   },
+   "465b70997ffc5a74ea8bdd955dfd594bd3b65d9c5a0d71856996d57f7569ba16": {
+    "title": "OpenAI Python SDK发布v3.74.0版本",
+    "summary": "该版本新增实时语音eagerness参数、音频委托与WebRTC视频支持，增强响应工具更新保留能力。"
    }
   },
   "projects": {
