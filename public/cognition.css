@@ -19,11 +19,19 @@
   color: var(--body);
   line-height: 1.75;
 }
-/* The brief's title stays on one line. The sentence under it carries the detail. */
-.cg-headline {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+/* The brief's date switch sits opposite its label. */
+.cg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cg-head .cg-eyebrow {
+  margin: 0;
+}
+.cg-head .report-picker {
+  flex: none;
+  font-variant-numeric: tabular-nums;
 }
 .cg-hero > .cg-summary {
   color: var(--ink);
@@ -420,29 +428,6 @@
 .cg-back svg {
   transform: rotate(180deg);
 }
-.cg-dates {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px !important;
-  align-items: center;
-}
-.cg-dates span {
-  color: var(--muted);
-  font-size: 13px;
-}
-.cg-dates a {
-  padding: 3px 10px;
-  border-radius: 7px;
-  background: var(--soft);
-  color: var(--body);
-  font-size: 13px;
-  text-decoration: none;
-}
-.cg-dates a.current {
-  background: var(--wash);
-  color: var(--accent);
-}
 .cg-table {
   overflow-x: auto;
 }
@@ -477,10 +462,6 @@
   }
   .cg-hero h1 {
     font-size: 23px;
-  }
-  /* A phone cannot fit the title on one line, and cutting it would hide the point. */
-  .cg-headline {
-    white-space: normal;
   }
   .cg-detail h1 {
     font-size: 21px;

@@ -17,6 +17,7 @@ import {
   writeCognitionFiles,
 } from '../lib/cognition/index.mjs';
 import { briefMarkdown, digestBrief, editedBrief } from '../lib/cognition/brief.mjs';
+import { saveBrief } from '../lib/cognition/state.mjs';
 import { defaultSettings } from '../lib/cognition/topics.mjs';
 import { perceive } from '../lib/cognition/perceive.mjs';
 import { findSecrets, injectionRisk, neutralize, redactSecrets } from '../lib/cognition/sanitize.mjs';
@@ -586,6 +587,17 @@ test('the daily brief is assembled only from recorded research', async (t) => {
   const again = await runBrief({ dir, topics: [topic], now: start + 2 * HOUR, edit });
   assert.equal(again.generatedAt, brief.generatedAt);
   assert.equal(requests.length, 1);
+  // A brief saved in the older format is rewritten once by the editor, over the same period.
+  const { format, summary, ...old } = brief;
+  await saveBrief(dir, old);
+  const broken = async () => ({ output: 'not json', usage });
+  assert.equal((await runBrief({ dir, topics: [topic], now: start + 2 * HOUR, edit: broken })).revision, 1);
+  assert.equal((await runBrief({ dir, topics: [topic], now: start + 2 * HOUR })).revision, 1);
+  const upgraded = await runBrief({ dir, topics: [topic], now: start + 2 * HOUR, edit });
+  assert.deepEqual([upgraded.revision, upgraded.since, upgraded.mode], [2, brief.since, 'agent']);
+  assert.match(upgraded.summary, /工程师改做验收/);
+  await runBrief({ dir, topics: [topic], now: start + 3 * HOUR, edit });
+  assert.equal(requests.length, 2);
   // Without a model the brief is a plain digest of the same records, and with no research there is none.
   const plain = await workspace(t);
   assert.equal(await runBrief({ dir: plain, topics: [topic], now: start }), null);
@@ -668,22 +680,26 @@ test('the reader shows judgments, evidence and history from the snapshot alone a
   const reader = view(snapshot);
   assert.equal(reader.available(), true);
   const home = reader.home();
-  assert.match(home, /1 个议题正在被持续研究/);
+  assert.match(home, /<h1>本期 1 个议题有新变化<\/h1>/);
   assert.match(home, /href="#topic\/demo"/);
   assert.match(home, /评审正在转向 Agent 初审。/);
   // The brief opens the page, the topics follow, and its remaining sections stay folded.
   assert.match(home, /近期变化[\s\S]*形成新判断[\s\S]*长期议题[\s\S]*<details[\s\S]*代码评审流程正在如何变化/);
   assert.match(home, /href="briefs\/2026-12-10\.md"/);
-  // Earlier briefs are reached from the dates under the title, shown from the first brief on.
-  assert.match(home, /历史简报<\/span><a href="#insight\/2026-12-10" class="current">12-10<\/a>/);
+  // Earlier briefs are reached from the date switch in the corner, shown from the first brief on.
+  assert.match(home, /<select class="report-select" id="edition"[^>]*><option value="2026-12-10" selected>2026-12-10 · 最新</);
   const later = structuredClone(snapshot);
   later.briefs.unshift({ ...later.briefs[0], date: '2026-12-11', headline: '第二天' });
-  assert.match(view(later).home('2026-12-10'), /2026-12-10 简报[\s\S]*href="#insight\/2026-12-11">12-11<\/a><a href="#insight\/2026-12-10" class="current">/);
+  assert.match(view(later).home('2026-12-10'), /2026-12-10 简报[\s\S]*<option value="2026-12-11">2026-12-11 · 最新<\/option><option value="2026-12-10" selected>2026-12-10</);
+  // A title too long for one line becomes the explanation under a short generated title.
+  const wordy = structuredClone(snapshot);
+  wordy.briefs[0].headline = '工具协议趋于标准化、模型竞争转向单位任务成本，编码 Agent 的约束与验收正成为专门的工程问题。';
+  assert.match(view(wordy).home(), /<h1>本期 1 个议题有新变化<\/h1>\s*<p class="cg-summary">工具协议趋于标准化/);
   // The list of changes names its real origin, and an edited brief explains its title.
   assert.match(home, /本期均来自「演示议题」/);
   const explained = structuredClone(snapshot);
   Object.assign(explained.briefs[0], { headline: '评审分工出现变化', summary: '初审交给 <b>Agent</b>。' });
-  assert.match(view(explained).home(), /class="cg-headline"[^>]*>评审分工出现变化<\/h1>\s*<p class="cg-summary">初审交给 &lt;b&gt;Agent/);
+  assert.match(view(explained).home(), /<h1>评审分工出现变化<\/h1>\s*<p class="cg-summary">初审交给 &lt;b&gt;Agent/);
   const page = reader.topic('demo');
   const headings = ['当前结论', '最近变化', '已知事实', '待验证的假设', '争议', '下一步研究方向', '全部变化记录', '研究记录'];
   for (const heading of headings) assert.ok(page.includes(heading), heading);

@@ -194,7 +194,6 @@ const cognition = (() => {
     const brief = data.briefs.find((b) => b.date === date) || data.briefs[0];
     const part = (key) => brief?.sections?.[key] || [];
     const more = MORE.filter(([key]) => part(key).length);
-    const headline = brief?.headline || list.length + ' 个议题正在被持续研究';
     // Say where the changes really come from: one busy topic can account for all of them.
     const sources = [...new Set(part('changes').flatMap((item) => item.refs.map((r) => r.topic)))].filter(find);
     const origin =
@@ -203,23 +202,27 @@ const cognition = (() => {
         : sources.length
           ? '本期均来自「' + find(sources[0]).title + '」'
           : '';
+    // The title is one short line. A long sentence from an older brief is shown as the explanation instead.
+    const short = [...(brief?.headline || '')].length <= 24;
+    const headline =
+      (short && brief?.headline) ||
+      (sources.length ? '本期 ' + sources.length + ' 个议题有新变化' : list.length + ' 个议题正在被持续研究');
+    const summary = brief?.summary || (short ? '' : brief.headline);
+    const dates =
+      brief &&
+      `<span class="report-picker"><select class="report-select" id="edition" aria-label="选择简报日期">${data.briefs
+        .map(
+          (b, i) =>
+            `<option value="${esc(b.date)}"${b === brief ? ' selected' : ''}>${esc(b.date)}${i ? '' : ' · 最新'}</option>`,
+        )
+        .join('')}</select>${icon('down', 18)}</span>`;
     return `<section class="cg-hero">
-        <p class="cg-eyebrow">趋势洞察${brief ? ' · ' + esc(brief.date) + ' 简报' : ''}</p>
-        <h1 class="cg-headline" title="${esc(headline)}">${esc(headline)}</h1>
-        ${brief?.summary ? `<p class="cg-summary">${esc(brief.summary)}</p>` : ''}
+        <div class="cg-head"><p class="cg-eyebrow">趋势洞察${brief ? ' · ' + esc(brief.date) + ' 简报' : ''}</p>${dates || ''}</div>
+        <h1>${esc(headline)}</h1>
+        ${summary ? `<p class="cg-summary">${esc(summary)}</p>` : ''}
         <p class="cg-note">AI 每天阅读新资讯，更新对 ${list.length} 个长期议题的判断。这里先给结论，依据和研究过程可以展开查看。</p>
         <p class="cg-foot"><span>更新于 ${when(data.generatedAt)}</span>
           ${brief ? `<a href="briefs/${esc(brief.date)}.md" ${external}>下载简报</a>` : ''}</p>
-        ${
-          brief
-            ? `<p class="cg-dates"><span>历史简报</span>${data.briefs
-                .map(
-                  (b) =>
-                    `<a href="#insight/${esc(b.date)}"${b === brief ? ' class="current"' : ''}>${esc(b.date.slice(5))}</a>`,
-                )
-                .join('')}${data.briefs.length > 1 ? '' : '<span>每天 08:00 后新增一份，之后可在这里切换</span>'}</p>`
-            : ''
-        }
       </section>
       ${part('changes').length ? block('近期变化', origin, briefItems(part('changes'))) : ''}
       ${block(
