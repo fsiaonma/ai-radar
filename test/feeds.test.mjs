@@ -175,6 +175,58 @@ test('InfoQ only includes AI stories, The Verge Atom drops footer links', async 
   assert.equal(items[1].summary, 'Details.');
 });
 
+test('domestic sources read public JSON lists, keep AI stories and build reader links', async (t) => {
+  reply(
+    t,
+    JSON.stringify({
+      articles: [
+        { title: '机器人登顶精细操作', slug: '2026-12-21-3', publishedAt: '2026/12/21 11:03', content: '摘要...' },
+        { title: '缺少链接', slug: '../x', publishedAt: '2026/12/21 11:03' },
+      ],
+    }),
+    '<rss>' +
+      item('阿里云预测明年 AI 市场', 'https://36kr.com/p/1?f=rss') +
+      item('A股三大指数集体收涨', 'https://36kr.com/newsflashes/2?f=rss').replace('示例', '人工智能板块') +
+      '</rss>',
+    JSON.stringify({
+      posts: [
+        { id: 375704, title: '「中杯模型」成为 AI 竞争焦点', abstract: '旗舰慢下来。', published_at: '2026-12-21T14:05:47.663+08:00' },
+        { id: 375705, title: '星舰试飞取消', abstract: '燃料泄漏。', published_at: '2026-12-21T14:05:47.663+08:00' },
+      ],
+    }),
+    '{"data":[' +
+      '{"target":{"id":2116216257628353300,"type":"question","title":"如何看待 DeepSeek 频繁宕机？","excerpt":"<b>报道</b>","created":1797325273,"url":"https://api.zhihu.com/questions/2116216257628353155"}},' +
+      '{"target":{"type":"question","title":"为什么古生物都长得比较吓人?","created":1797325273,"url":"https://api.zhihu.com/questions/570157975"}}]}',
+  );
+  const { items, status } = await collect({
+    sources: ['jiqizhixin', '36kr', 'geekpark', 'zhihu'].map(src),
+    concurrency: 1,
+  });
+  assert.ok(status.every((s) => s.ok));
+  assert.deepEqual(
+    items.map(({ url, publishedAt, summary }) => [url, publishedAt, summary]),
+    [
+      ['https://www.jiqizhixin.com/articles/2026-12-21-3', '2026-12-21T03:03:00.000Z', '摘要…'],
+      ['https://36kr.com/p/1', '2026-12-15T12:00:00.000Z', '测试 & 示例'],
+      ['https://www.geekpark.net/news/375704', '2026-12-21T06:05:47.663Z', '旗舰慢下来。'],
+      ['https://www.zhihu.com/question/2116216257628353155', '2026-12-15T09:01:13.000Z', '报道'],
+    ],
+  );
+});
+
+test('a JSON source that answers with a challenge page is reported, not read as empty', async (t) => {
+  reply(t, '<html>verify</html>', '{"data":[]}');
+  const { items, status } = await collect({ sources: ['geekpark', 'zhihu'].map(src), concurrency: 1 });
+  assert.deepEqual(items, []);
+  assert.deepEqual(
+    status.map((s) => [s.ok, s.error]),
+    [
+      [false, '未识别到 JSON 列表'],
+      [false, '未识别到 知乎热榜 列表'],
+    ],
+  );
+});
+
 test('GitHub pressure stays bounded without changing source order', async (t) => {
   let active = 0;
   let peak = 0;

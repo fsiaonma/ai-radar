@@ -165,3 +165,13 @@ test('keeps desktop and CLI builds with the same version separate', () => {
   };
   assert.equal(ranked(release, desktop).length, 2);
 });
+
+test('bulk listings rank below a comparable story from a source that publishes less', () => {
+  const paper = { kind: '研究', category: '研究', title: 'A study of agents' };
+  const [lab, listing] = ranked(
+    sample({ ...paper, sourceId: 'mit', url: 'https://example.org/lab' }),
+    sample({ ...paper, sourceId: 'arxiv-ai', title: 'Another study of agents', url: 'https://example.org/listing' }),
+  );
+  assert.equal(lab.sourceId, 'mit');
+  assert.equal(lab.score - listing.score, 12);
+});

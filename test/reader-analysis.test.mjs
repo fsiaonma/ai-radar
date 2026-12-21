@@ -47,7 +47,8 @@ async function render(t, guide, edition = issue) {
   await writeDailyFiles(out, daily);
   const markdown = await readFile(join(out, 'news/2026-12/ai-news-2026-12-15.md'), 'utf8');
   const placeholder = () => '';
-  const html = runInNewContext(`${code}\nreports.daily()`, {
+  // The edition, followed by the employment report that the career topic shows for it.
+  const html = runInNewContext(`${code}\nreports.daily() + reports.employment('')`, {
     URL,
     data: { daily },
     esc: (value) => String(value).replaceAll('<', '&lt;').replaceAll('>', '&gt;'),
@@ -166,10 +167,11 @@ test('employment report exposes navigable sections, dated evidence, roles and jo
   assert.ok(html.indexOf('程序员就业趋势') > html.indexOf('构建工具'));
   assert.equal((html.match(/class="role-reading"/g) || []).length, 6);
   assert.equal((html.match(/class="market-point"/g) || []).length, 31);
-  for (const jump of ['career', 'roles', 'stories']) {
-    assert.ok(html.includes('href="#daily/' + issue.date + '/' + jump + '"'));
-    assert.ok(html.includes('id="' + jump + '"'));
-  }
+  for (const anchor of ['career', 'roles', 'stories']) assert.ok(html.includes('id="' + anchor + '"'));
+  // The edition keeps one line that leads to the report, and the report links back.
+  assert.ok(html.includes('href="#topic/programmer-career/career/' + issue.date + '"'));
+  assert.ok(html.includes('href="#daily/' + issue.date + '"'));
+  assert.equal((html.match(/id="career"/g) || []).length, 1);
 });
 
 test('an unusable sample or invalid career citation never hides the rest of the edition', async (t) => {

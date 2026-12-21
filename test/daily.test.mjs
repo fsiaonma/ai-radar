@@ -129,3 +129,20 @@ test('no duplicate version trains, changelog scaffolding, private signatures or 
   assert.ok(issue.stories.find((s) => s.sourceId === 'source-4').summary.length <= 120);
   assert.equal(issue.stories.find((s) => s.sourceId === 'source-5').summary, '');
 });
+
+test('a quiet day never gives one outlet a third story', () => {
+  const items = rank(
+    [
+      ...Array.from({ length: 5 }, (_, i) => row(i, { sourceId: 'media', sourceName: '媒体' })),
+      row(5, { sourceId: 'wire', sourceName: '通讯社' }),
+      row(6, { sourceId: 'wire', sourceName: '通讯社' }),
+      row(7),
+    ],
+    { now },
+  );
+  const [issue] = updateDaily({ items, now });
+  assert.deepEqual(
+    issue.stories.map((s) => s.sourceId).sort(),
+    ['media', 'media', 'source-7', 'wire', 'wire'],
+  );
+});

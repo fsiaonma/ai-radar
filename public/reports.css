@@ -826,7 +826,6 @@ footer {
 }
 
 /* Daily employment report */
-.edition-jumps,
 .employment-title,
 .board-links,
 .market-axis {
@@ -834,11 +833,6 @@ footer {
   align-items: center;
   flex-wrap: wrap;
 }
-.edition-jumps {
-  margin-top: 14px;
-  gap: 6px 22px;
-}
-.edition-jumps a,
 .board-links a,
 .job-sources summary {
   display: inline-flex;
@@ -848,7 +842,6 @@ footer {
   font-size: 13px;
   font-weight: 600;
 }
-.edition-jumps a:hover,
 .employment a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -1063,9 +1056,6 @@ footer {
   margin-bottom: 16px;
 }
 @media (max-width: 580px) {
-  .edition-jumps {
-    gap: 6px 13px;
-  }
   .employment-index {
     padding: 12px 14px;
   }
@@ -1095,5 +1085,77 @@ footer {
   }
   .month-cell {
     gap: 4px;
+  }
+}
+
+/* One line in each edition leads to the employment report under the career topic. */
+.career-teaser {
+  display: flex;
+  align-items: baseline;
+  gap: 6px 14px;
+  padding: 14px 34px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.career-teaser b,
+.career-teaser em {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 600;
+}
+.career-teaser b svg {
+  align-self: center;
+}
+.career-teaser span {
+  display: -webkit-box;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--body);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.career-teaser:hover em {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.career-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 34px;
+  border-bottom: 1px solid var(--border);
+  background: var(--soft);
+  color: var(--body);
+  font-size: 13px;
+}
+.career-bar a {
+  color: var(--accent);
+}
+.career-paper .dev-guide {
+  border-bottom: 0;
+}
+@media (max-width: 700px) {
+  .career-teaser {
+    flex-wrap: wrap;
+    padding: 12px 18px;
+  }
+  .career-teaser span {
+    flex-basis: 100%;
+    order: 3;
+  }
+  .career-teaser em {
+    margin-left: auto;
+  }
+  .career-bar {
+    padding: 10px 18px;
   }
 }

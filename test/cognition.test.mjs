@@ -626,18 +626,24 @@ test('the reader shows judgments, evidence and history from the snapshot alone a
   assert.match(home, /1 个议题正在被持续研究/);
   assert.match(home, /href="#topic\/demo"/);
   assert.match(home, /评审正在转向 Agent 初审。/);
-  assert.match(home, /近期认知变化[\s\S]*形成判断[\s\S]*为什么变化/);
-  assert.match(home, /接下来值得关注的问题[\s\S]*代码评审流程正在如何变化/);
+  // The brief opens the page, the topics follow, and its remaining sections stay folded.
+  assert.match(home, /近期变化[\s\S]*形成新判断[\s\S]*长期议题[\s\S]*<details[\s\S]*代码评审流程正在如何变化/);
+  assert.match(home, /href="briefs\/2026-12-10\.md"/);
   const page = reader.topic('demo');
-  for (const heading of ['核心判断与证据', '最近一次研究', '已知事实', '尚未验证的假设', '争议与不确定性', '下一步研究方向', '认知演变时间线', '研究记录'])
-    assert.ok(page.includes(heading), heading);
+  const headings = ['当前结论', '最近变化', '已知事实', '待验证的假设', '争议', '下一步研究方向', '全部变化记录', '研究记录'];
+  for (const heading of headings) assert.ok(page.includes(heading), heading);
+  // Conclusions and the latest change are read first. The research trail is one fold below them.
+  const trail = page.indexOf('<details class="cg-process">');
+  assert.ok(page.indexOf('最近变化') < trail && trail < page.indexOf('已知事实'));
+  assert.match(page.slice(0, trail), /形成判断[\s\S]*原因/);
+  // Internal identifiers are for the state files, not for readers.
+  assert.doesNotMatch(home + page, /<code>/);
   assert.match(reader.topic('demo'), /置信度 低/);
   assert.match(page, /置信度 低/);
   assert.match(page, /样本只有一个/);
   assert.match(page, /没有缺陷率数据/);
-  assert.doesNotMatch(home + page + reader.brief(), /<img src=x|<script>|javascript:/);
+  assert.doesNotMatch(home + page, /<img src=x|<script>|javascript:/);
   assert.match(page, /&lt;script&gt;alert\(2\)/);
-  assert.match(reader.brief(), /今日最值得关注的行业变化[\s\S]*值得进一步思考的问题/);
   assert.match(reader.topic('nope'), /没有找到这个议题/);
   // A malformed or older snapshot never replaces what is on screen.
   assert.equal(reader.update({ schema: 1, topics: 'x' }), false);

@@ -190,7 +190,8 @@ $('theme').onclick = () => {
 $('sources-link').innerHTML = icon('rss');
 $('saved-link').innerHTML = icon('bookmark');
 $('lens').innerHTML = icon('search', 17);
-let detailId = '';
+let detailId = '',
+  edition = '';
 let route = 'home',
   cat = '全部',
   sort = '推荐',
@@ -200,6 +201,8 @@ let route = 'home',
   period = 0,
   busy = false,
   updating = false;
+// Runs of one source that the reader chose to expand, keyed by the first hidden item.
+const unfolded = new Set();
 const sourceCount = () => data.sources.filter((s) => s.ok).length;
 const isNew = (i) => time(i.firstSeenAt || i.publishedAt) > (previous || firstVisit) && !seen.has(i.id);
 function find(id) {
@@ -316,8 +319,40 @@ function list() {
   else if (route !== 'saved') items.sort((a, b) => b.score - a.score);
   return items;
 }
+// arXiv's three category feeds arrive as one batch.
+const family = (i) => (i.sourceId.startsWith('arxiv-') ? 'arxiv' : i.sourceId);
+// A source that publishes in bursts keeps two rows. The rest of the run waits behind one line.
+function folded(items) {
+  if (route === 'saved' || data.sources.some((s) => s.id === filter)) return items.map((item) => ({ item }));
+  const rows = [];
+  for (let start = 0, end; start < items.length; start = end) {
+    end = start + 1;
+    while (end < items.length && family(items[end]) === family(items[start])) end++;
+    const run = items.slice(start, end);
+    const open = run.length < 4 || unfolded.has(run[2].id);
+    for (const item of open ? run : run.slice(0, 2)) rows.push({ item });
+    if (!open) rows.push({ rest: run.slice(2) });
+  }
+  return rows;
+}
+function fold(rest) {
+  const [i] = rest;
+  return (
+    '<button class="fold" data-unfold="' +
+    i.id +
+    '">' +
+    logo(i.sourceId, i.sourceName) +
+    '<span>' +
+    esc(family(i) === 'arxiv' ? 'arXiv' : i.sourceName) +
+    ' 还有 ' +
+    rest.length +
+    ' 条</span><b>展开' +
+    icon('down', 14) +
+    '</b></button>'
+  );
+}
 function feed() {
-  const items = list();
+  const items = folded(list());
   const opt = route === 'saved' ? ['收藏时间', '最新'] : ['推荐', '最新'];
   const title =
     route === 'saved'
@@ -392,7 +427,10 @@ function feed() {
     controls +
     '</div>' +
     (items.length
-      ? items.slice(0, limit).map(story).join('') + more
+      ? items
+          .slice(0, limit)
+          .map((row) => (row.rest ? fold(row.rest) : story(row.item)))
+          .join('') + more
       : '<div class="empty">' +
         icon('bookmark', 26) +
         '<h3>' +
@@ -676,12 +714,10 @@ function screen() {
     '</button>';
   const study =
     route === 'insight'
-      ? cognition.home()
+      ? cognition.home(detailId)
       : route === 'topic'
-        ? cognition.topic(detailId)
-        : route === 'brief'
-          ? cognition.brief(detailId)
-          : '';
+        ? cognition.topic(detailId, edition)
+        : '';
   root.innerHTML =
     study ||
     (route === 'daily'
@@ -811,6 +847,7 @@ function reset() {
   filter = '';
   limit = 12;
   period = 0;
+  unfolded.clear();
 }
 function jump(hash) {
   if (reader.open) reader.close();
@@ -826,7 +863,12 @@ function jump(hash) {
 function navigate() {
   if (reader.open) reader.close();
   reset();
-  const [section, param, days] = location.hash.slice(1).split('/');
+  const [section, param, days, extra] = location.hash.slice(1).split('/');
+  // The employment report moved from each edition to the career topic. Old links keep working.
+  if (section === 'daily' && ['career', 'roles'].includes(days)) {
+    location.replace('#topic/' + cognition.career + '/' + days + '/' + param);
+    return;
+  }
   let value = '';
   try {
     value = decodeURIComponent(param || '');
@@ -834,11 +876,13 @@ function navigate() {
   search.value = section === 'find' ? value : '';
   if (section === 'find' && [7, 30, 90].includes(Number(days))) period = Number(days);
   // Preserve the existing links to news, topics and past editions.
-  route = ['home', 'sources', 'saved', 'radar', 'daily', 'trending', 'insight', 'topic', 'brief'].includes(section)
+  // The daily brief now opens the insight page, so #brief links land there.
+  route = ['home', 'sources', 'saved', 'radar', 'daily', 'trending', 'insight', 'topic'].includes(section)
     ? section
-    : section ? 'home' : 'daily';
+    : section === 'brief' ? 'insight' : section ? 'home' : 'daily';
   if (route === 'home') sort = '最新';
   detailId = value;
+  edition = /^\d{4}-\d\d-\d\d$/.test(extra || '') ? extra : '';
   reports.navigate(route, value);
   if (section === 'source' && data.sources.some((s) => s.id === value)) {
     filter = value;
@@ -849,11 +893,10 @@ function navigate() {
     sort = '最新';
   }
   screen();
-  if (
-    ((section === 'daily' && ['career', 'roles', 'stories'].includes(days)) || section === 'topic') &&
-    /^[a-z]+$/.test(days || '') &&
-    $(days)
-  ) {
+  if (section === 'topic' && /^[a-z]+$/.test(days || '') && $(days)) {
+    // The research trail is collapsed until a link points into it.
+    const trail = $(days).closest('details');
+    if (trail) trail.open = true;
     $(days).scrollIntoView({ block: 'start' });
   } else window.scrollTo(0, 0);
 }
@@ -931,9 +974,15 @@ document.addEventListener('click', (e) => {
     screen();
     return;
   }
+  if (d.unfold) {
+    unfolded.add(d.unfold);
+    screen();
+    return;
+  }
   if (d.sort) {
     sort = d.sort;
     limit = 12;
+    unfolded.clear();
     screen();
     return;
   }
@@ -951,6 +1000,10 @@ document.addEventListener('click', (e) => {
   if (article) detail(find(article.dataset.id));
 });
 root.addEventListener('change', (e) => {
+  if (e.target.id === 'career-edition') {
+    jump('#topic/' + cognition.career + '/career' + (e.target.value ? '/' + e.target.value : ''));
+    return;
+  }
   if (e.target.id === 'edition' || e.target.id === 'observation') {
     jump('#' + route + (e.target.value ? '/' + encodeURIComponent(e.target.value) : ''));
     return;
@@ -1066,7 +1119,7 @@ async function checkCognition() {
       redirect: 'error',
       signal: AbortSignal.timeout(20000),
     });
-    return cognition.update(next) && ['insight', 'topic', 'brief'].includes(route);
+    return cognition.update(next) && ['insight', 'topic'].includes(route);
   } catch {
     return false;
   }

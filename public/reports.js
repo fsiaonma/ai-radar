@@ -255,13 +255,13 @@ const reports = (() => {
     </section>`;
   }
 
-  function developerGuide(issue) {
+  // The validated career reading of an edition, with a resolver for its citations.
+  function reading(issue) {
     const { analysis, stories } = issue;
-    if (!analysis || !Array.isArray(stories) || !stories.length) return employmentReport(issue);
+    if (!analysis || !Array.isArray(stories) || !stories.length) return {};
     // Resolve citations exclusively against this edition, never against model-provided URLs.
     const sources = new Map(stories.map((story, i) => [story.id, { story, number: rankText(i + 1) }]));
-    if (sources.size !== stories.length || !stories.every((story) => urlOK(story.url)))
-      return employmentReport(issue);
+    if (sources.size !== stories.length || !stories.every((story) => urlOK(story.url))) return {};
     const cited = (refs) => Array.isArray(refs) && refs.length && refs.every((id) => sources.has(id));
     const links = (ids) =>
       ids
@@ -282,7 +282,25 @@ const reports = (() => {
       report.roles.every((r, i) => r?.name === roleLabels[i] && r.impact && r.project && cited(r.refs))
         ? report
         : null;
-    return employmentReport(issue, career, career ? links : undefined);
+    return career ? { career, links } : {};
+  }
+  function developerGuide(issue) {
+    const { career, links } = reading(issue);
+    return employmentReport(issue, career, links);
+  }
+  // Shown under the career topic. Each edition keeps its own figures and citations.
+  function employment(date) {
+    const issues = (data.daily || []).filter((issue) => developerGuide(issue));
+    const issue = issues.find((i) => i.date === date) || issues[0];
+    if (!issue) return '';
+    const dates = issues.map((i, index) => [index ? i.date : '', i.date + (index ? '' : ' · 最新')]);
+    return `<div class="edition-paper career-paper">
+      <div class="career-bar">
+        <span>数据与解读按期生成，引用的是当期<a href="#daily/${issue.date}">今日精选</a>的报道</span>
+        ${issues.length > 1 ? picker('career-edition', '选择期数', dates, issue === issues[0] ? '' : issue.date) : ''}
+      </div>
+      ${developerGuide(issue)}
+    </div>`;
   }
   function daily() {
     const editions = data.daily || [];
@@ -292,10 +310,11 @@ const reports = (() => {
         ? blank('这期精选未收录', '这里可以回看最近 30 期精选。', '#daily', '阅读最新一期')
         : blank('今日精选', '暂时没有已发布的精选，先浏览最新资讯。', '#home', '查看资讯');
     const { date: day, stories } = issue;
-    const report = developerGuide(issue);
-    const sections = [
-      ['stories', '精选资讯'], ['career', '就业趋势'], ['roles', '分岗建议'],
-    ].filter(([id]) => id === 'stories' || report.includes('id="' + id + '"'));
+    const teaser = developerGuide(issue)
+      ? `<a class="career-teaser" href="#topic/programmer-career/career/${day}"><b>${icon('trending', 16)}就业趋势</b>
+          <span>${esc(reading(issue).career?.outlook || issue.employmentReading || '本期招聘数据已更新。')}</span>
+          <em>查看数据与分岗建议${icon('arrow', 14)}</em></a>`
+      : '';
     const weekdays = '日一二三四五六'[new Date(day).getUTCDay()];
     const file = 'news/' + day.slice(0, 7) + '/ai-news-' + day + '.md';
     const fullList = editions.map((e, index) => [
@@ -316,9 +335,8 @@ const reports = (() => {
             <div class="print-date"><time datetime="${day}">${fullDate(day)}</time>星期${weekdays}</div>
             <div class="edition-count">从 ${issue.sourceCount} 个来源的 ${number(issue.total)} 条资讯中精选 ${stories.length} 条</div>
             <p>${esc(issue.overview)}</p>
-            ${sections.length > 1 ? `<div class="edition-jumps">${sections.map(([id, label]) =>
-              `<a href="#daily/${day}/${id}">${label}${icon('down', 14)}</a>`).join('')}</div>` : ''}
           </div>
+          ${teaser}
           <div class="edition-stories" id="stories">
             ${stories
               .map(
@@ -335,7 +353,6 @@ const reports = (() => {
               )
               .join('')}
           </div>
-          ${report}
         </article>
         <aside class="archive-side">
           ${
@@ -455,6 +472,7 @@ const reports = (() => {
   return {
     preview,
     daily,
+    employment,
     trending,
     valid,
     navigate(route, param) {
