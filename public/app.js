@@ -77,6 +77,38 @@ function toast(msg) {
 function hasSummary(i) {
   return Boolean(i.summary) && !/^点击查看原文[>＞]*$/.test(i.summary);
 }
+// A version tag from a GitHub releases feed. Its notes are written for maintainers, not readers.
+const release = (i) => Boolean(i.version) && !i.curated && /\/releases\/tag\//.test(i.url);
+const semver = (i) => String(i.version).match(/(\d+)\.(\d+)\.(\d+)/);
+// Patch releases, per-commit builds and single-package tags of a monorepo are routine.
+function routine(i) {
+  if (!release(i)) return false;
+  const v = semver(i);
+  return !v || Number(v[3]) > 0 || /@[^/]+@/.test(i.version);
+}
+// The news list leaves routine releases out. They stay on the project's source page and in search.
+const news = (items) => items.filter((i) => !routine(i));
+function headline(i) {
+  if (!routine(i)) return i.title;
+  const version = String(i.version).replace(/^v/, '');
+  return i.sourceName + ' 发布 ' + version;
+}
+// Routine notes are commit subjects run together. Name what they contain instead of pasting them.
+function digest(i) {
+  if (!routine(i) || !hasSummary(i)) return i.summary;
+  const text = i.summary;
+  const count = (re) => (text.match(re) || []).length;
+  const feats = count(/(?:^|\s)feat(?:\([^)]*\))?!?:/gi);
+  const fixes = count(/(?:^|\s)fix(?:\([^)]*\))?!?:/gi);
+  const breaking = /breaking changes?|⚠/i.test(text);
+  const parts = [feats && feats + ' 项新功能', fixes && fixes + ' 项修复'].filter(Boolean);
+  return (
+    (breaking ? '含不兼容改动，升级前请看说明。' : '') +
+    (parts.length ? '本次更新包括 ' + parts.join('、') + '。' : '本次为常规更新。') +
+    '完整改动见发布说明。'
+  );
+}
+const listed = (i) => (release(i) ? digest(i) : i.summary);
 let data = window.RADAR;
 // Only the local Node server exposes the collector. A Pages deployment can
 // live under any path and is always read-only, including a local subpath preview.
@@ -220,7 +252,7 @@ function related(i, q) {
 function fresh() {
   const now = time(data.lastSuccess) || Date.now();
   const pool = data.items.filter((i) => time(i.publishedAt) > now - 7 * DAY);
-  const recent = pool.length >= 3 ? pool : data.items;
+  const recent = news(pool.length >= 3 ? pool : data.items);
   const picks = [];
   const add = (i) => {
     if (i && !picks.some((j) => i.sourceId === j.sourceId)) picks.push(i);
@@ -326,9 +358,9 @@ function story(i) {
     bookmark(i) +
     '</div>' +
     '<h3><button class="story">' +
-    esc(i.title) +
+    esc(headline(i)) +
     '</button></h3>' +
-    (hasSummary(i) ? '<p>' + esc(i.summary) + '</p>' : '') +
+    (hasSummary(i) ? '<p>' + esc(listed(i)) + '</p>' : '') +
     '<div class="details"><span class="score" title="根据实用性、来源、变化程度、时效与佐证评分">' +
     icon('activity', 15) +
     i.score +
@@ -343,8 +375,15 @@ function story(i) {
   );
 }
 function list() {
-  let items = route === 'saved' ? Object.keys(saved).reverse().map(find) : data.items.slice();
+  let items =
+    route === 'saved'
+      ? Object.keys(saved).reverse().map(find)
+      : filter && data.sources.some((s) => s.id === filter)
+        ? data.items.slice()
+        : news(data.items);
   const query = search.value.trim();
+  // Search covers every release, including the routine ones the news list leaves out.
+  if (query && route !== 'saved') items = data.items.slice();
   if (query) items = items.filter((i) => related(i, query));
   if (period) items = items.filter((i) => inPeriod(i, period) && mentions(i, query));
   if (cat !== '全部') items = items.filter((i) => i.category === cat);
@@ -353,6 +392,10 @@ function list() {
   else if (filter === 'cn') items = items.filter((i) => /\p{Script=Han}/u.test(i.title));
   else if (filter) items = items.filter((i) => i.sourceId === filter);
   if (sort === '最新') items.sort((a, b) => time(b.publishedAt) - time(a.publishedAt));
+  else
+    items.sort(
+      (a, b) => b.score - a.score || time(b.publishedAt) - time(a.publishedAt) || a.id.localeCompare(b.id),
+    );
   if (route === 'home' && sort === '推荐' && !query && !filter && cat === '全部') {
     const ids = new Set(
       fresh()
@@ -377,7 +420,7 @@ function feed() {
           ? '近 ' + period + ' 天'
           : '搜索结果'
         : '资讯动态';
-  const newCount = data.items.filter(isNew).length;
+  const newCount = news(data.items).filter(isNew).length;
   const opts = [
     ['', '全部内容'],
     ['cn', '中文标题'],
@@ -684,7 +727,7 @@ function screen() {
     else a.removeAttribute('aria-current');
   });
   const h = route === 'home' && !search.value.trim() && !filter;
-  const count = data.items.filter(isNew).length;
+  const count = news(data.items).filter(isNew).length;
   const changes =
     route === 'home' && !queryActive() && count
       ? '<button class="changes" data-new>上次访问后新增 ' +
@@ -784,16 +827,21 @@ function detail(i) {
     (i.version && !i.curated ? ' 更新' : '') +
     '</div>' +
     '<h2 id="article-title">' +
-    esc(i.title) +
-    '</h2><div class="keywords">' +
+    esc(headline(i)) +
+    '</h2>' +
+    (headline(i) !== i.title ? '<p class="meta">' + esc(i.title) + '</p>' : '') +
+    '<div class="keywords">'
     i.tags.map((t) => '<button data-topic="' + esc(t) + '"># ' + esc(t) + '</button>').join('') +
     '</div>' +
     (hasSummary(i)
       ? '<h3>' +
-        (i.ai ? 'AI 摘要' : i.curated ? '发生了什么' : '原文摘录') +
+        (i.ai ? 'AI 摘要' : i.curated ? '发生了什么' : release(i) ? '更新内容' : '原文摘录') +
         '</h3><p>' +
-        esc(i.summary) +
-        '</p>'
+        esc(listed(i)) +
+        '</p>' +
+        (listed(i) !== i.summary
+          ? '<details><summary>查看原始更新说明</summary><p>' + esc(i.summary) + '</p></details>'
+          : '')
       : '<p>此来源没有提供可用摘要，详情请查看原文。</p>') +
     (i.impact
       ? '<div class="take"><h3>对开发者的影响</h3><p>' +

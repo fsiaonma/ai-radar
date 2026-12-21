@@ -126,6 +126,27 @@ test('failed sources cannot take down healthy ones or create invented timestamps
   );
 });
 
+test('monorepo package tags stay out of the Vercel AI SDK feed', async (t) => {
+  const vercel = (tag, body) =>
+    entry(encodeURIComponent(tag), 'Vercel AI SDK ' + tag)
+      .replace('openai/codex', 'vercel/ai')
+      .replace('openai/codex', 'vercel/ai')
+      .replace('Faster loading', body);
+  reply(
+    t,
+    '<feed>' +
+      vercel('@ai-sdk/workflow@2.0.138', 'Patch Changes 7a83415 : fix(workflow): forward custom data') +
+      vercel('ai@6.0.1', 'Patch Changes Updated dependencies') +
+      vercel('ai@6.1.0', 'Adds a workflow helper') +
+      '</feed>',
+  );
+  const { items } = await collect({ sources: [src('vercel-ai')] });
+  assert.deepEqual(
+    items.map((i) => i.version),
+    ['ai@6.1.0'],
+  );
+});
+
 test('exclude internal builds and package aliases from stable release coverage', async (t) => {
   reply(
     t,
