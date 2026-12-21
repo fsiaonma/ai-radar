@@ -1,5 +1,57 @@
 [
  {
+  "id": "ai-agent-20261221T084121Z",
+  "at": "2026-12-21T08:41:21.295Z",
+  "signals": [
+   {
+    "itemId": "f6813f4bfe59083969",
+    "title": "无人在环：让AI智能体自己为机器人搭建Harness，最难精细操作任务登顶，真机零样本部署",
+    "url": "https://www.jiqizhixin.com/articles/2026-12-21-3"
+   },
+   {
+    "itemId": "7f133503e0180fc8bf",
+    "title": "Amnesic Orchestration: Multi-Model Agentic Mathematical Discovery on Small Token Budgets",
+    "url": "https://arxiv.org/abs/2612.29781"
+   },
+   {
+    "itemId": "5e2758b84df0336d2e",
+    "title": "Vercel AI SDK @ai-sdk/workflow-harness@1.0.212",
+    "url": "https://github.com/vercel/ai/releases/tag/%40ai-sdk%2Fworkflow-harness%401.0.212"
+   },
+   {
+    "itemId": "066deb3757b9919eb5",
+    "title": "亚马逊云科技 re:Invent 2026 回顾：AI 智能体、基础设施和数据库成为焦点",
+    "url": "https://www.infoq.cn/article/bIikPAJSot8dNbNGew9h"
+   },
+   {
+    "itemId": "3c17409fe1a61eb8f8",
+    "title": "LangGraph 检查点组件 4.4.0 停止支持 Python 3.10",
+    "url": "https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.0"
+   },
+   {
+    "itemId": "a205ac898cafd478a4",
+    "title": "Pydantic AI v2.83.0 (2026-12-19)",
+    "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.83.0"
+   },
+   {
+    "itemId": "d8557bb5aed9ab61c7",
+    "title": "OpenAI Agents SDK v0.27.0",
+    "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.27.0"
+   },
+   {
+    "itemId": "f050989bd1e9c4e8e9",
+    "title": "How Databox built personalization into Genie with Amazon Bedrock AgentCore Memory",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-databox-built-personalization-into-genie-with-amazon-bedrock-agentcore-memory/"
+   }
+  ],
+  "quarantined": 0,
+  "outcome": "failed",
+  "error": "模型调用未完成",
+  "durationMs": 7774,
+  "tools": [],
+  "elpis": {}
+ },
+ {
   "id": "ai-agent-20261221T080607Z",
   "at": "2026-12-21T08:06:07.382Z",
   "signals": [
