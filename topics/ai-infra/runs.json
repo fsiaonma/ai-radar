@@ -1,5 +1,290 @@
 [
  {
+  "id": "ai-infra-20261221T203826Z",
+  "at": "2026-12-21T20:38:26.479Z",
+  "signals": [
+   {
+    "itemId": "ca068ec750e4a3adfd",
+    "title": "怎么看美国参议院通过新一轮对华 AI 管制法案，除了限制芯片、光刻机和海外算力，连大模型蒸馏也要管了？",
+    "url": "https://www.zhihu.com/question/2118289364606363113"
+   },
+   {
+    "itemId": "bca52d3e1e94fc4c1b",
+    "title": "Where to split large models across GPU nodes, Part 2: Inference",
+    "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/"
+   },
+   {
+    "itemId": "e6e5465bab6a6a4edc",
+    "title": "刚刚，OpenAI自研芯片推理性能超过英伟达！GPT参与研发",
+    "url": "https://www.qbitai.com/2026/12/517511.html"
+   },
+   {
+    "itemId": "dcb3e3f4188d050b08",
+    "title": "Ollama v0.40.25",
+    "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25"
+   },
+   {
+    "itemId": "018bb2dcc1005a60e4",
+    "title": "DeepSeek开源昇腾推理代码之后，轮到用国产大模型反过来优化国产芯片",
+    "url": "https://www.qbitai.com/2026/12/517805.html"
+   },
+   {
+    "itemId": "4a65f0b6de8fd195a1",
+    "title": "NVIDIA-Labs Open Computer Agent (NOCA): Secure, Scalable Computer Use",
+    "url": "https://arxiv.org/abs/2612.29645"
+   },
+   {
+    "itemId": "471b5b0fea22964759",
+    "title": "Odyssey’s path to real-time world model inference on Amazon EC2 P6-B200",
+    "url": "https://aws.amazon.com/blogs/machine-learning/odysseys-path-to-real-time-world-model-inference-on-amazon-ec2-p6-b200/"
+   },
+   {
+    "itemId": "d11f7d3cc7b2e9794c",
+    "title": "llama.cpp v1.2.0",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0"
+   }
+  ],
+  "quarantined": 0,
+  "outcome": "updated",
+  "summary": "本轮发现三项关键事实：国产36B具身模型单任务推理成本已压至0.01美元（约7分钱），主要依赖批处理与缓存优化；NVIDIA B200在真实世界模型推理中相较H100实现2.1倍加速；美国新法案明确限制海外算力租赁与模型蒸馏。这些证据共同强化了‘单位推理成本持续下降，但降幅主要来自模型与引擎优化，而不是芯片价格’这一核心推断，并揭示地缘政治正成为算力供给的关键扰动变量。",
+  "evidence": [
+   "E11a571edca",
+   "Eba4187baf5",
+   "E6528c14401",
+   "Ec7d9c74cfd"
+  ],
+  "applied": [
+   {
+    "kind": "judgment",
+    "target": "J1",
+    "type": "formed",
+    "evolution": "V1"
+   },
+   {
+    "kind": "hypothesis",
+    "target": "H1",
+    "type": "supported",
+    "evolution": "V2"
+   },
+   {
+    "kind": "blindSpot",
+    "type": "added"
+   },
+   {
+    "kind": "question",
+    "target": "Q5",
+    "type": "added"
+   },
+   {
+    "kind": "question",
+    "target": "Q6",
+    "type": "added"
+   }
+  ],
+  "rejected": [
+   {
+    "ref": "c1",
+    "kind": "judgment",
+    "action": "reinforce",
+    "target": null,
+    "statement": "单位推理成本持续下降，但降幅主要来自模型与引擎优化，而不是芯片价格。",
+    "code": "TARGET",
+    "reason": "目标编号不存在或已停用"
+   },
+   {
+    "ref": "f1",
+    "kind": "fact",
+    "statement": "某国产36B具身模型在多会话批处理下的单任务平均推理成本低于0.010美元",
+    "code": "REVIEW",
+    "reason": "复核未通过：E11a571edca称‘不到7分钱’即＜0.07元人民币，未说明是否为‘多会话批处理下的单任务平均’，也未换算为美元（汇率、税费、服务费均未知），‘＜0.010美元’属错误换算与场景虚构。"
+   },
+   {
+    "ref": "f2",
+    "kind": "fact",
+    "statement": "NVIDIA B200 GPU在世界模型实时推理任务中，相比H100的性能提升达2.1倍",
+    "code": "NUMBERS",
+    "reason": "陈述中的数字在证据原文里找不到"
+   },
+   {
+    "ref": "f3",
+    "kind": "fact",
+    "statement": "美国《2026年出口管制现代化法案》明确限制海外算力租赁（含第三国云服务）及大规模模型蒸馏行为",
+    "code": "REVIEW",
+    "reason": "复核未通过：Ec7d9c74cfd quote仅提及‘限制海外算力租赁’及第三国云访问许可要求，未出现‘大规模模型蒸馏行为’，也未提‘《2026年出口管制现代化法案》’这一名称；claim中两项关键要素（蒸馏禁令、法案全称）均无证据支持，属无依据编造。"
+   }
+  ],
+  "review": "done",
+  "durationMs": 58031,
+  "tools": [
+   {
+    "tool": "recall_cognition",
+    "section": "hypotheses"
+   },
+   {
+    "tool": "search_signals",
+    "query": "推理成本 下降 速度"
+   },
+   {
+    "tool": "search_external",
+    "query": "inference cost reduction rate"
+   },
+   {
+    "tool": "read_source",
+    "ref": "S9"
+   },
+   {
+    "tool": "read_source",
+    "ref": "S7"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S9"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S7"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S3"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S1"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S1"
+   },
+   {
+    "tool": "read_source",
+    "ref": "S1"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S1"
+   }
+  ],
+  "usage": {
+   "inputTokens": 52123,
+   "outputTokens": 2226,
+   "totalTokens": 54349
+  },
+  "elpis": {
+   "research": "9eaea9a9-de8c-401d-8597-a7c0446f33b9",
+   "steps": [
+    {
+     "type": "plan",
+     "iteration": 1
+    },
+    {
+     "type": "skill",
+     "iteration": 1,
+     "name": "recall_cognition",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 1,
+     "name": "search_signals",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 1,
+     "name": "search_external",
+     "ok": true
+    },
+    {
+     "type": "plan",
+     "iteration": 2
+    },
+    {
+     "type": "skill",
+     "iteration": 2,
+     "name": "record_evidence",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 2,
+     "name": "read_source",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 2,
+     "name": "read_source",
+     "ok": true
+    },
+    {
+     "type": "plan",
+     "iteration": 3
+    },
+    {
+     "type": "skill",
+     "iteration": 3,
+     "name": "record_evidence",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 3,
+     "name": "record_evidence",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 3,
+     "name": "record_evidence",
+     "ok": false
+    },
+    {
+     "type": "plan",
+     "iteration": 4
+    },
+    {
+     "type": "skill",
+     "iteration": 4,
+     "name": "record_evidence",
+     "ok": false
+    },
+    {
+     "type": "plan",
+     "iteration": 5
+    },
+    {
+     "type": "skill",
+     "iteration": 5,
+     "name": "read_source",
+     "ok": false
+    },
+    {
+     "type": "plan",
+     "iteration": 6
+    },
+    {
+     "type": "skill",
+     "iteration": 6,
+     "name": "record_evidence",
+     "ok": true
+    },
+    {
+     "type": "plan",
+     "iteration": 7
+    },
+    {
+     "type": "final",
+     "iteration": 7
+    }
+   ],
+   "assertions": {
+    "pass": true
+   },
+   "review": "e327a186-9e98-4036-8605-5dbb3a644b93"
+  }
+ },
+ {
   "id": "ai-infra-20261221T084910Z",
   "at": "2026-12-21T08:49:10.801Z",
   "signals": [

@@ -1,45 +1,25 @@
 {
  "schema": 1,
  "usage": {
-  "date": "2026-12-21",
-  "tokens": 48541,
-  "runs": 7
+  "date": "2026-12-22",
+  "tokens": 54349,
+  "runs": 2
  },
- "updatedAt": "2026-12-21T12:14:54.471Z",
+ "updatedAt": "2026-12-21T20:38:26.479Z",
  "briefs": [
   "2026-12-21"
  ],
  "ledger": {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "modules": {
-   "daily": {
-    "input": 7598,
-    "output": 1480,
+   "research": {
+    "input": 72842,
+    "output": 2729,
     "reserved": 0
    },
    "news": {
-    "input": 9303,
-    "output": 5227,
-    "reserved": 0
-   },
-   "trending": {
-    "input": 1465,
-    "output": 748,
-    "reserved": 0
-   },
-   "radar": {
-    "input": 1574,
-    "output": 299,
-    "reserved": 0
-   },
-   "research": {
-    "input": 81470,
-    "output": 3240,
-    "reserved": 0
-   },
-   "brief": {
-    "input": 9573,
-    "output": 2660,
+    "input": 964,
+    "output": 487,
     "reserved": 0
    }
   }
@@ -405,6 +385,46 @@
    "b0ef45875aa048e1257bde384068a245b5153f8f7d6f3cdb12c9a8a4e7b514d2": {
     "title": "NVIDIA Nemotron 3.5 Transcribe 探索阿拉伯语 ASR 中提示语言影响",
     "summary": "研究指出在阿拉伯语自动语音识别任务中，Nemotron 3.5 Transcribe 的提示语言选择显著影响模型表现。"
+   },
+   "31775591453456e980c10dc329be802100b10ddb50d1e7e46635ef813688eeda": {
+    "title": "Google删除AI搜索流量下降博客称系编辑失误",
+    "summary": "Google称已删除的Google Cloud博客因表述过于宽泛，未反映搜索团队官方立场。"
+   },
+   "26af37353e46e3f5388a36ed2df92a333bb85fba14a2af99840bba7161457357": {
+    "title": "Anthropic在AWS推出Claude Opus 5.6与Sonnet 5.6模型",
+    "summary": "Claude Opus 5.6和Sonnet 5.6已在Amazon Bedrock及Claude平台上线。"
+   },
+   "6a6c853847353653972b7535c0fe33ee72b2b49d47565d0edab0c7d306701131": {
+    "title": "SnapLogic基于Amazon Bedrock AgentCore推出AI驱动ETL迁移工具SLIM",
+    "summary": "SnapLogic发布SLIM工具，利用AgentCore自动化五阶段遗留ETL系统迁移。"
+   },
+   "365575dc6d27fba4bde8feb2855532401c84c4946f7360ed1da0979969f31377": {
+    "title": "Anthropic发布Python SDK v2.24.0支持新Claude模型",
+    "summary": "新版SDK新增对claude-opus-5-6、claude-sonnet-5-6等模型的支持。"
+   },
+   "9c647b32c896658108a2a865f49e97af7a71d671b45b807b06e8cf78103c2560": {
+    "title": "Anthropic发布增强3D能力的新版Sonnet与Opus模型",
+    "summary": "Anthropic推出具备增强3D技能的Claude Sonnet 5.6与Opus 5.6模型。"
+   },
+   "206df71ac9267262abe3eab04c3659933d9219c371bd4cde11a3ea2e49dfd006": {
+    "title": "AWS发布第五代弹性网卡EFAv5",
+    "summary": "EFAv5基于Nitro系统，支持P7n UltraServers等多款EC2实例。"
+   },
+   "72bd0235e0a2d637f7ba9f11560d804546c02e6248c3105eeae225bdad340897": {
+    "title": "AWS用Bedrock与Redshift实现金融文档无标识关联规则发现",
+    "summary": "方案利用生成式AI一次性从样本中发现金融审计所需的文档关联规则。"
+   },
+   "2cabb1257704e6e052dcd3b6b81261afdf3c1a0e7956e17201fecc0c711becdb": {
+    "title": "Anthropic新模型引发AI研究限制争议",
+    "summary": "Anthropic发布Claude Opus 5.6与Sonnet 5.6，但其对AI研究的限制条款引发争议。"
+   },
+   "053943fa57448abfaca4d01f04572cbe984225b7aa025aed7b36af900119e6b8": {
+    "title": "TrendAI联合AWS优化网络安全LLM长上下文推理性能",
+    "summary": "通过优化，网络安全LLM在us-east-1区域P95延迟由214秒降至25秒。"
+   },
+   "3279fcf2f8625f1d30ffe1d4a3ffcd3289283d26f723885c5908f5afb116d5f1": {
+    "title": "macOS开源本地AI应用cross-app-local-ai支持文本语音与记忆功能",
+    "summary": "cross-app-local-ai为macOS原生应用，支持全设备运行文本生成、语音识别与合成。"
    }
   },
   "projects": {
