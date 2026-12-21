@@ -3,9 +3,9 @@
  "usage": {
   "date": "2026-12-21",
   "tokens": 48541,
-  "runs": 5
+  "runs": 6
  },
- "updatedAt": "2026-12-21T08:49:10.801Z",
+ "updatedAt": "2026-12-21T11:24:30.532Z",
  "briefs": [
   "2026-12-21"
  ],
@@ -18,13 +18,13 @@
     "reserved": 0
    },
    "news": {
-    "input": 7517,
-    "output": 4184,
+    "input": 8353,
+    "output": 4757,
     "reserved": 0
    },
    "trending": {
-    "input": 787,
-    "output": 427,
+    "input": 1465,
+    "output": 748,
     "reserved": 0
    },
    "radar": {
@@ -365,6 +365,46 @@
    "465b70997ffc5a74ea8bdd955dfd594bd3b65d9c5a0d71856996d57f7569ba16": {
     "title": "OpenAI Python SDK发布v3.74.0版本",
     "summary": "该版本新增实时语音eagerness参数、音频委托与WebRTC视频支持，增强响应工具更新保留能力。"
+   },
+   "bd144600729cf65f8279d0815ed776aebff2b25ed701b451079b267f8e95e43a": {
+    "title": "LangGraph Prebuilt 1.2.0 发布，支持工具调用命名",
+    "summary": "LangGraph Prebuilt 升级至 1.2.0，新增 ToolNode 配置中为工具调用命名功能；LangGraph 同步更新至 1.3.5。"
+   },
+   "317e516e969973d031d3f0604122b619823cb999c4ba766106baab8662194ed9": {
+    "title": "谷歌发布 2026 年度研究回顾，聚焦智能体时代突破",
+    "summary": "谷歌回顾 2026 年在智能体技术领域的研究进展，强调其对工作、创作与问题解决方式的变革影响。"
+   },
+   "ab9a1867f3bf3f06201843f9d0d5ed02070f5966b27cf4caab6f844434af30cc": {
+    "title": "Concerto Biosciences 推出手机尺寸芯片分析微生物组合",
+    "summary": "Concerto Biosciences 使用便携式芯片完成 7500 万种微生物组合分析，用于开发疗法及其它产品。"
+   },
+   "5befa6894e020f92a9edff063e173c8676782dc5c21861d1520433f13d7dff8e": {
+    "title": "OpenAI 在 ChatGPT 中上线实时视频通话功能",
+    "summary": "用户可通过手机摄像头向 ChatGPT 实时展示周围环境，获得基于所见内容的即时回应。"
+   },
+   "df76683600b9d3eac0d732437ce4f155e0391bbf9f1e86d19ed64ac139b6beee": {
+    "title": "GitHub 为企业用户提供 Copilot 移动端独立策略控制",
+    "summary": "GitHub 企业管理员现可单独配置团队在 GitHub Mobile 中使用 Copilot 的权限，该策略已正式可用。"
+   },
+   "ae92094194317b20eadb17bbc0717894b48d0fa5aab6d0ae0765a17298fb6051": {
+    "title": "Anthropic 邀请科学家验证 Claude 生成的数万项生物学猜想",
+    "summary": "Anthropic 称其 Claude 智能体产出数万条生物学“发现”，现开放给科研人员实地验证这些猜想。"
+   },
+   "56dca9645d0b332e91eec3db5afe22227692dfb4c1b7c9de53d3824762fe10c6": {
+    "title": "OpenAI 发布人类监督 AI 研究的评估方法",
+    "summary": "OpenAI 提出衡量人类对智能体辅助科研监督程度的方法，追踪 Codex 实验设计决策及研究人员识别率。"
+   },
+   "9d1cd82a4253f05da05fa9e753901d9a5057198b4e712cf42e6a81114f3cb01e": {
+    "title": "OpenAI 推出 GPT-Live-1.2，支持全双工视频交互",
+    "summary": "GPT-Live-1.2 实现 ChatGPT 与 OpenAI API 的全双工视频能力，可边看边听边实时响应。"
+   },
+   "5fe2bb41bc187baf4d08aa93228d3b0d5221d749a367df897e3db707d15067c1": {
+    "title": "OpenAI 公布 ChatGPT 智能 UI 构建技术细节",
+    "summary": "OpenAI 介绍 Intelligent UI 实现路径，涵盖新响应格式、服务端编译器、客户端运行时及平台原生渲染器。"
+   },
+   "b0ef45875aa048e1257bde384068a245b5153f8f7d6f3cdb12c9a8a4e7b514d2": {
+    "title": "NVIDIA Nemotron 3.5 Transcribe 探索阿拉伯语 ASR 中提示语言影响",
+    "summary": "研究指出在阿拉伯语自动语音识别任务中，Nemotron 3.5 Transcribe 的提示语言选择显著影响模型表现。"
    }
   },
   "projects": {
@@ -379,7 +419,15 @@
    "fastrepl/anarlog": "Anarlog 是本地优先的私密会议 AI 笔记工具，满足开发者对离线、无 Bot、数据自主的会议记录需求。",
    "immich-app/immich": "Immich 是高性能自托管影音管理系统，面向注重隐私与本地存储的个人及团队用户。",
    "openhackai/OpenHack": "OpenHack 是开源渗透测试工具集，为安全工程师提供模块化、可扩展的实战化红队工作流支持。",
-   "debpalash/VoiceStudio": "VoiceStudio 实现全本地语音克隆与多语种音视频处理，替代云端语音服务，保障语音数据不出设备。"
+   "debpalash/VoiceStudio": "VoiceStudio 实现全本地语音克隆与多语种音视频处理，替代云端语音服务，保障语音数据不出设备。",
+   "HKUDS/Vibe-Trading": "Vibe-Trading 为个人交易者提供可自主运行的AI代理，解决自动化策略执行与市场响应延迟问题。",
+   "NVIDIA/garak": "Garak 帮助开发者在部署前识别大语言模型中的安全漏洞，降低LLM应用上线后的攻击面风险。",
+   "scenario-labs/skills": "Scenario Labs 的 Skills 工具链帮AI代理开发者统一调用多模态生成模型，解决跨模态任务中模型选型、成本控制与品牌一致性难题。",
+   "affaan-m/ECC": "ECC 系统帮AI编程代理开发者优化运行性能，集成记忆、安全与技能调度能力，适配Claude Code等主流编码代理环境。",
+   "HuskerMinion/techo5": "techo5 固件让 Echo Show 5 变成本地化语音控制终端，帮隐私敏感用户摆脱云端语音助手依赖，实现离线Home Assistant集成。",
+   "deepseek-ai/3FS": "3FS 分布式文件系统帮AI训练团队应对高吞吐IO瓶颈，解决大规模参数模型训练中数据加载慢、扩展性差的问题。",
+   "ZhuLinsen/daily_stock_analysis": "daily_stock_analysis 帮个人投资者实现零成本多市场股票分析，整合行情、新闻与推送，降低实时决策的信息获取门槛。",
+   "MengTo/Skills": "Skills 库帮设计师和开发者快速为AI编码代理添加实用功能，解决Codex、Cursor等工具原生能力不足导致的开发断点问题。"
   },
   "editions": {
    "2026-12-21": {
