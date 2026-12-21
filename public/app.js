@@ -187,6 +187,8 @@ $('theme').onclick = () => {
   store('dark', d);
   theme(d);
 };
+$('sources-link').innerHTML = icon('rss');
+$('saved-link').innerHTML = icon('bookmark');
 $('lens').innerHTML = icon('search', 17);
 let detailId = '';
 let route = 'home',
@@ -194,7 +196,6 @@ let route = 'home',
   sort = '推荐',
   filter = '',
   limit = 12,
-  page = 0,
   range = 7,
   period = 0,
   busy = false,
@@ -248,86 +249,6 @@ function related(i, q) {
     .trim()
     .split(/\s+/)
     .every((part) => t.includes(part));
-}
-function fresh() {
-  const now = time(data.lastSuccess) || Date.now();
-  const pool = data.items.filter((i) => time(i.publishedAt) > now - 7 * DAY);
-  const recent = news(pool.length >= 3 ? pool : data.items);
-  const picks = [];
-  const add = (i) => {
-    if (i && !picks.some((j) => i.sourceId === j.sourceId)) picks.push(i);
-  };
-  // Three distinct areas first. Hand-picked covers give way to later news automatically.
-  for (const id of ['claude-code', 'deepseek', 'gradium'])
-    add(recent.find((i) => i.sourceId === id && i.curated && now - time(i.publishedAt) < 3 * DAY));
-  for (const i of [...recent.filter((i) => i.curated || i.ai), ...recent]) {
-    add(i);
-    if (picks.length >= 9) break;
-  }
-  return picks;
-}
-function art(i, k) {
-  let label = i.sourceName,
-    theme = ['iris', 'mint', 'red', 'aqua', 'clay', 'sea'][k % 6],
-    mark = '';
-  if (i.sourceId === 'gradium') {
-    theme = 'voice';
-    label = 'Phonon';
-    mark =
-      '<span class="wave">' +
-      [9, 20, 31, 16, 26, 12].map((v) => '<i style="height:' + v + 'px"></i>').join('') +
-      '</span>';
-  } else if (i.sourceId === 'deepseek') {
-    theme = 'sea';
-    label = '';
-    mark =
-      '<img src="logos/deepseek-color.svg" alt=""><img class="word" src="logos/deepseek-text.svg" alt="DeepSeek">';
-  } else {
-    if (i.sourceId === 'claude-code') theme = 'clay';
-    if (images[i.sourceId]) mark = '<img src="logos/' + images[i.sourceId] + '.svg" alt="">';
-  }
-  return '<div class="art ' + theme + '"><div class="graphic">' + mark + esc(label) + '</div></div>';
-}
-function highlights() {
-  const picks = fresh(),
-    count = Math.min(3, picks.length);
-  if (!count) return '';
-  const current = data.lastSuccess && Date.now() - time(data.lastSuccess) < DAY;
-  const offset = page * (matchMedia('(max-width:700px)').matches ? 1 : 3);
-  let cards = '';
-  for (let k = 0; k < count; k++) {
-    const index = (offset + k) % picks.length,
-      i = picks[index];
-    cards +=
-      '<article class="feature clickable" data-id="' +
-      i.id +
-      '">' +
-      art(i, index) +
-      '<div class="copy"><h3><button class="story">' +
-      esc(i.title) +
-      '</button></h3><div class="meta">' +
-      source(i) +
-      '<span class="dot"></span>' +
-      date(time(i.publishedAt)) +
-      bookmark(i) +
-      '</div></div></article>';
-  }
-  return (
-    '<section class="featured"><div class="headline"><h1>' +
-    icon('sparkle', 24) +
-    (current ? '今日精选' : '近期精选') +
-    '</h1><span class="calendar">' +
-    date(Date.now()) +
-    ' · 星期' +
-    '日一二三四五六'[new Date(Date.now() + 28800000).getUTCDay()] +
-    '</span><div class="switch"><button class="iconbtn" aria-label="上一组精选" data-page="-1">' +
-    icon('prev', 17) +
-    '</button><button class="iconbtn" aria-label="下一组精选" data-page="1">' +
-    icon('next', 17) +
-    '</button></div></div><div class="cards">' +
-    cards +
-    '</div></section>'
-  );
 }
 function tabs() {
   return (
@@ -385,28 +306,14 @@ function list() {
   // Search covers every release, including the routine ones the news list leaves out.
   if (query && route !== 'saved') items = data.items.slice();
   if (query) items = items.filter((i) => related(i, query));
-  if (period) items = items.filter((i) => inPeriod(i, period) && mentions(i, query));
+  if (period) items = news(items).filter((i) => inPeriod(i, period) && mentions(i, query));
   if (cat !== '全部') items = items.filter((i) => i.category === cat);
   if (filter === 'follow') items = items.filter((i) => follows.has(i.sourceId));
   else if (filter === 'new') items = items.filter(isNew);
   else if (filter === 'cn') items = items.filter((i) => /\p{Script=Han}/u.test(i.title));
   else if (filter) items = items.filter((i) => i.sourceId === filter);
   if (sort === '最新') items.sort((a, b) => time(b.publishedAt) - time(a.publishedAt));
-  else
-    items.sort(
-      (a, b) => b.score - a.score || time(b.publishedAt) - time(a.publishedAt) || a.id.localeCompare(b.id),
-    );
-  if (route === 'home' && sort === '推荐' && !query && !filter && cat === '全部') {
-    const ids = new Set(
-      fresh()
-        .slice(0, 3)
-        .map((i) => i.id),
-    );
-    const duplicate = items.filter((i) => ids.has(i.id));
-    items = items.filter((i) => !ids.has(i.id));
-    // Keep features near the top after rotating the carousel, without repeating them in the first screen.
-    items.splice(6, 0, ...duplicate);
-  }
+  else if (route !== 'saved') items.sort((a, b) => b.score - a.score);
   return items;
 }
 function feed() {
@@ -516,7 +423,7 @@ function mentions(i, name) {
 function topics(days) {
   const end = time(data.lastSuccess) || Date.now();
   const start = time(day(end)) - (days - 1) * DAY;
-  const periodItems = data.items.filter((i) => time(i.publishedAt) >= start && time(i.publishedAt) <= end);
+  const periodItems = news(data.items).filter((i) => time(i.publishedAt) >= start && time(i.publishedAt) <= end);
   const names = [
     'Agent',
     'Claude',
@@ -654,6 +561,10 @@ function radar() {
     ' 天的资讯中有 ' +
     count +
     ' 个跟踪词出现。曲线表示每天提及该词的本站文章数，未收录时计为 0。点击话题查看相关文章。</p>' +
+    (data.radar?.rows?.length ? `<section class="weekly"><h2>技术阶段观察 · ${esc(data.radar.date)}</h2>
+      <p>阶段为研究推断，文章数量只反映本站关注度。</p>
+      ${data.radar.rows.map(r => `<article><strong>${esc(r.name)}</strong> <span class="pill">${esc(r.stage)}</span>
+        <p>${esc(r.reason)}</p>${r.ids.map(find).filter(Boolean).map(i => `<button class="story" data-id="${esc(i.id)}">${esc(i.title)}</button>`).join('')}</article>`).join('')}</section>` : '') +
     '<div class="trends">' +
     ts.map(topic).join('') +
     '</div>'
@@ -781,7 +692,7 @@ function screen() {
           ? radar()
           : route === 'sources'
             ? sources()
-            : (h ? highlights().replace('<div class="switch">', sync + '<div class="switch">') : '') +
+            : (h ? '<div class="sectiontitle"><h1>最新资讯</h1>' + sync + '</div>' : '') +
               changes +
               '<div class="layout">' +
               feed() +
@@ -830,7 +741,7 @@ function detail(i) {
     esc(headline(i)) +
     '</h2>' +
     (headline(i) !== i.title ? '<p class="meta">' + esc(i.title) + '</p>' : '') +
-    '<div class="keywords">'
+    '<div class="keywords">' +
     i.tags.map((t) => '<button data-topic="' + esc(t) + '"># ' + esc(t) + '</button>').join('') +
     '</div>' +
     (hasSummary(i)
@@ -899,7 +810,6 @@ function reset() {
   sort = '推荐';
   filter = '';
   limit = 12;
-  page = 0;
   period = 0;
 }
 function jump(hash) {
@@ -923,12 +833,11 @@ function navigate() {
   } catch {}
   search.value = section === 'find' ? value : '';
   if (section === 'find' && [7, 30, 90].includes(Number(days))) period = Number(days);
-  // Cognition is the landing view; the news feed stays one tap away.
+  // Preserve the existing links to news, topics and past editions.
   route = ['home', 'sources', 'saved', 'radar', 'daily', 'trending', 'insight', 'topic', 'brief'].includes(section)
     ? section
-    : section || !cognition.available()
-      ? 'home'
-      : 'insight';
+    : section ? 'home' : 'daily';
+  if (route === 'home') sort = '最新';
   detailId = value;
   reports.navigate(route, value);
   if (section === 'source' && data.sources.some((s) => s.id === value)) {
@@ -997,15 +906,6 @@ document.addEventListener('click', (e) => {
       .querySelectorAll('[data-follow="' + d.follow + '"]')
       .forEach((b) => (b.outerHTML = follow(d.follow)));
     if (filter === 'follow') screen();
-    return;
-  }
-  if ('page' in d) {
-    const picks = fresh(),
-      step = matchMedia('(max-width:700px)').matches ? 1 : 3;
-    const pages = Math.ceil(picks.length / step);
-    page = (page + Number(d.page) + pages) % pages;
-    screen();
-    document.querySelector('[data-page="' + d.page + '"]')?.focus({ preventScroll: true });
     return;
   }
   if (d.topic)

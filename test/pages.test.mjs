@@ -114,9 +114,9 @@ test('fresh runners persist the Beijing morning issue and hourly charts even wit
   const morning = await run('08:00');
   assert.deepEqual(
     morning.daily.map((i) => i.date),
-    ['2026-12-15'],
+    ['2026-12-16'],
   );
-  const file = join(morning.out, 'news/2026-12/ai-news-2026-12-15.md');
+  const file = join(morning.out, 'news/2026-12/ai-news-2026-12-16.md');
   assert.match(await readFile(file, 'utf8'), /Item 1/);
   const next = await run('08:17', 103);
   assert.deepEqual(next.daily, morning.daily);

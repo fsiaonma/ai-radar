@@ -91,7 +91,7 @@ test('an Elpis Job calls the history Skill, publishes a cited guide once and reu
   });
   const first = await runRadar(options);
   const issue = first.daily[0];
-  assert.equal(issue.date, '2026-12-16');
+  assert.equal(issue.date, '2026-12-17');
   assert.equal(first.daily[1].analysis, undefined);
   assert.deepEqual(
     requests.map((req) => req.role),
@@ -103,7 +103,7 @@ test('an Elpis Job calls the history Skill, publishes a cited guide once and reu
   assert.equal(issue.careerRequested, undefined);
   assert.deepEqual(issue.analysis.career.refs, issue.analysis.refs);
   assert.deepEqual(issue.analysis.actions[0].refs, [issue.stories[0].id]);
-  const md = await readFile(join(options.dir, 'news/2026-12/ai-news-2026-12-16.md'), 'utf8');
+  const md = await readFile(join(options.dir, 'news/2026-12/ai-news-2026-12-17.md'), 'utf8');
   assert.ok(md.includes(issue.analysis.career.outlook));
   assert.doesNotMatch(md, /程序员指南/);
   assert.match(md, /原文 02/);
@@ -131,7 +131,7 @@ test('invalid model output leaves the base edition intact and retries once acros
     assert.doesNotMatch(raw, /sensitive provider output|guideFailures/);
   }
   assert.equal(calls, 2);
-  assert.deepEqual((await load(options.dir)).guideFailures, { date: '2026-12-16', count: 2 });
+  assert.deepEqual((await load(options.dir)).guideFailures, { date: '2026-12-17', count: 2 });
 });
 
 test('GitHub receives a safe failure annotation without API error text or model output', async (t) => {

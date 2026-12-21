@@ -17,24 +17,24 @@ const row = (n, extra = {}) => ({
   ...extra,
 });
 
-test('08:00 Beijing publishes the preceding day using publication time, including date-only news', () => {
+test('08:00 Beijing publishes the preceding 24 hours using publication time, including date-only news', () => {
   const items = rank(
     [
-      row(0, { publishedAt: '2026-12-14T15:59:59Z' }),
-      row(1, { publishedAt: '2026-12-14T16:00:00Z' }),
+      row(0, { publishedAt: '2026-12-14T23:59:59Z' }),
+      row(1, { publishedAt: '2026-12-15T00:00:00Z' }),
       row(2),
-      row(3, { publishedAt: '2026-12-15T15:59:59.999Z' }),
-      row(4, { publishedAt: '2026-12-15T16:00:00Z' }),
+      row(3, { publishedAt: '2026-12-15T23:59:59.999Z' }),
+      row(4, { publishedAt: '2026-12-16T00:00:00Z' }),
     ],
     { now },
   );
   const previous = updateDaily({ items, now: now - 1 });
   assert.deepEqual(
     previous.map((issue) => issue.date),
-    ['2026-12-14'],
+    ['2026-12-15'],
   );
   const [issue, earlier] = updateDaily({ items, now, previous });
-  assert.equal(issue.date, '2026-12-15');
+  assert.equal(issue.date, '2026-12-16');
   assert.equal(issue.generatedAt, '2026-12-16T00:00:00.000Z');
   assert.deepEqual(issue.stories.map((s) => s.sourceId).sort(), ['source-1', 'source-2', 'source-3']);
   assert.deepEqual(earlier, previous[0]);
@@ -55,7 +55,7 @@ test('issues are immutable, missed days are caught up and no empty issues are fa
   const issues = updateDaily({ items: later, now: now + 3 * day, previous });
   assert.deepEqual(
     issues.map((x) => x.date),
-    ['2026-12-18', '2026-12-16', '2026-12-15'],
+    ['2026-12-19', '2026-12-17', '2026-12-16'],
   );
   assert.equal(issues[2].headline, row(0).title);
   assert.deepEqual(updateDaily({ items: [], now: now + 4 * day, previous: issues }), issues);
@@ -71,11 +71,11 @@ test('first run bootstraps at most 7 complete days, archive retains at most 30 e
   );
   const first = updateDaily({ items, now: now - 31 * day });
   assert.equal(first.length, 7);
-  assert.equal(first[0].date, '2026-11-14');
+  assert.equal(first[0].date, '2026-11-15');
   const archive = updateDaily({ items, now, previous: first });
   assert.equal(archive.length, 30);
-  assert.equal(archive[0].date, '2026-12-15');
-  assert.equal(archive.at(-1).date, '2026-11-16');
+  assert.equal(archive[0].date, '2026-12-16');
+  assert.equal(archive.at(-1).date, '2026-11-17');
 });
 
 test('daily highlights favor standalone Chinese coverage and preserve sources across categories', () => {

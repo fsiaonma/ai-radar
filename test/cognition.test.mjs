@@ -637,7 +637,7 @@ test('the reader shows judgments, evidence and history from the snapshot alone a
   assert.match(page, /没有缺陷率数据/);
   assert.doesNotMatch(home + page + reader.brief(), /<img src=x|<script>|javascript:/);
   assert.match(page, /&lt;script&gt;alert\(2\)/);
-  assert.match(reader.brief(), /今日最值得关注的行业变化[\s\S]*适合直播讨论的核心问题/);
+  assert.match(reader.brief(), /今日最值得关注的行业变化[\s\S]*值得进一步思考的问题/);
   assert.match(reader.topic('nope'), /没有找到这个议题/);
   // A malformed or older snapshot never replaces what is on screen.
   assert.equal(reader.update({ schema: 1, topics: 'x' }), false);

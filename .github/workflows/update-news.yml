@@ -5,8 +5,8 @@ on:
   schedule:
     # Hourly project observation, with the second news run available for retries.
     # The first successful run after 00:00 UTC also creates the Beijing morning digest.
-    - cron: '17 * * * *'
-    - cron: '47 * * * *'
+    - cron: '0 * * * *'
+    - cron: '30 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -46,7 +46,7 @@ jobs:
         env:
           RADAR_DAILY_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
           # Topic research is skipped, and the last saved cognition republished, when no key is set.
-          RADAR_RESEARCH_API_KEY: ${{ secrets.RADAR_RESEARCH_API_KEY || secrets.DASHSCOPE_API_KEY }}
+          RADAR_RESEARCH_API_KEY: ${{ secrets.RADAR_RESEARCH_API_KEY || (vars.RADAR_RESEARCH_BASE_URL == '' && secrets.DASHSCOPE_API_KEY) || '' }}
           RADAR_RESEARCH_BASE_URL: ${{ vars.RADAR_RESEARCH_BASE_URL }}
           RADAR_RESEARCH_MODEL: ${{ vars.RADAR_RESEARCH_MODEL }}
         run: node scripts/pages.mjs

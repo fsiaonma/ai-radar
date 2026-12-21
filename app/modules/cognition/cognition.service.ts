@@ -8,11 +8,13 @@ import {
   type Step,
 } from '@fsiaonma/elpis/nest';
 import brief from '../../agents/brief-editor.agent';
+import editor from '../../agents/news-editor.agent';
 import reviewer from '../../agents/cognition-reviewer.agent';
 import { topicAgentName } from '../../cognition/topic-agent';
 import type { AgentOutcome, CycleOptions, Usage } from '../../../lib/cognition/index.mjs';
 
 export interface ResearchInput {
+  publishReadings?: (ask: (packet: Record<string, unknown>) => Promise<string>, snapshot: unknown) => Promise<void>;
   /** Working copy of the cognitive state. Restored from and saved to the data branch. */
   dir?: string;
   /** Where to write cognition.json, cognition.js and the Markdown exports. */
@@ -117,6 +119,12 @@ export class CognitionService {
     });
     const snapshot = await lib.cognitionSnapshot({ dir, topics, now });
     if (input.out) await lib.writeCognitionFiles(input.out, snapshot);
+    if (input.publishReadings && !input.offline && this.config.get('ai.llm.models.daily.apiKey')) {
+      await input.publishReadings(async (packet) => {
+        const result = await this.ask(editor.name, packet, AbortSignal.any([signal, AbortSignal.timeout(90000)]));
+        return result.output;
+      }, snapshot);
+    }
     return { cycle, brief: report, snapshot };
   }
 

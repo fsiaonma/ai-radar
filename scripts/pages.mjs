@@ -6,7 +6,13 @@ import { validHiring } from '../lib/hiring.mjs';
 import { validHiringCn } from '../lib/hiring-cn.mjs';
 import { validMarket } from '../lib/market.mjs';
 import { runRadar, runResearch } from '../lib/run.mjs';
+import { writeDailyFiles } from '../lib/daily-files.mjs';
+import { loadManifest, saveManifest } from '../lib/cognition/state.mjs';
+import { readings } from '../lib/readings.mjs';
+import meter from '../lib/meter.cjs';
 import {
+  bootstrapCognition,
+  beijingDay,
   cognitionSnapshot,
   failureReason,
   loadTopics,
@@ -57,14 +63,21 @@ export async function validate(dir) {
   }
   if (!ids.size || !object.lastSuccess || !object.sources.length) throw new Error('快照为空。');
   for (const edition of object.daily) {
+    const statsDate = edition.statsDate || edition.date;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(edition.date) || !edition.stories.length) throw new Error('日报异常');
-    if (edition.market && !validMarket(edition.market, edition.date)) throw new Error('日报就业指数无效');
-    if (edition.hiring && !validHiring(edition.hiring, edition.date)) throw new Error('日报招聘样本无效');
-    if (edition.hiringCn && !validHiringCn(edition.hiringCn, edition.date)) throw new Error('日报国内招聘样本无效');
+    if (edition.market && !validMarket(edition.market, statsDate)) throw new Error('日报就业指数无效');
+    if (edition.hiring && !validHiring(edition.hiring, statsDate)) throw new Error('日报招聘样本无效');
+    if (edition.hiringCn && !validHiringCn(edition.hiringCn, statsDate)) throw new Error('日报国内招聘样本无效');
     if (edition.analysis) {
       const { generatedAt, ...guide } = edition.analysis;
       if (!Number.isFinite(Date.parse(generatedAt))) throw new Error('程序员指南时间无效');
-      validateAnalysis(guide, edition);
+      // The employment analyst cited the original excerpts before editorial translation.
+      validateAnalysis(guide, {
+        ...edition,
+        stories: edition.stories.map(s => s.originalTitle
+          ? { ...s, title: s.originalTitle, summary: s.originalSummary }
+          : s),
+      });
     }
     const path = join(dir, 'news', edition.date.slice(0, 7), 'ai-news-' + edition.date + '.md');
     if (!(await stat(path)).size) throw new Error('缺少日报文件');
@@ -137,7 +150,13 @@ export async function makePages({
   await mkdir(stage);
   // No private working state, environment, API, or server files are included.
   for (const file of assets) await cp(join(publicDir, file), join(stage, file), { recursive: true });
-  const state = await runRadar({
+  const cognitionDir = join(dir, 'cognition');
+  await bootstrapCognition(cognitionDir, join(seed, 'cognition-seed'));
+  const previous = await loadManifest(cognitionDir);
+  const date = beijingDay(now);
+  const ledger = previous.ledger?.date === date ? previous.ledger : { date, modules: {} };
+  const cache = previous.readings || {};
+  const state = await meter.run(ledger, () => runRadar({
     offline,
     dir,
     seedDir: seed,
@@ -146,14 +165,18 @@ export async function makePages({
     collector,
     trendingCollector,
     now,
-  });
+  }));
   // News first, then the Topic Agents read it. A research failure never blocks the news:
   // the site is rebuilt from the cognition that was last persisted.
-  const cognitionDir = join(dir, 'cognition');
   const topics = await loadTopics(research.topicsDir);
   let studied = null;
+  let edited = false;
   try {
-    studied = await runResearch({
+    studied = await meter.run(ledger, () => meter.scope('research', () => runResearch({
+      publishReadings: async (ask, snapshot) => {
+        await readings(state, cache, now, ask, snapshot);
+        edited = true;
+      },
       dir: cognitionDir,
       out: stage,
       seedDir: join(seed, 'cognition-seed'),
@@ -161,7 +184,7 @@ export async function makePages({
       now,
       offline,
       ...research,
-    });
+    })));
   } catch (error) {
     console.warn(
       (process.env.GITHUB_ACTIONS === 'true' ? '::warning title=议题研究::' : '') +
@@ -174,6 +197,17 @@ export async function makePages({
       console.warn('已保存的认知状态无法读取，本次只发布资讯。');
     }
   }
+  if (!edited) await readings(state, cache, now);
+  if (!offline) {
+    const manifest = await loadManifest(cognitionDir);
+    await saveManifest(cognitionDir, { ...manifest, ledger, readings: cache });
+  }
+  const cost = Object.entries(meter.limits).map(([name, limit]) => {
+    const { input = 0, output = 0, reserved = 0 } = ledger.modules[name] || {};
+    return `- ${name}：输入 ${input}，输出 ${output}，未确认预留 ${reserved}，预算 ${limit}`;
+  }).join('\n');
+  await writeDailyFiles(stage, state.daily);
+  await writeFile(join(stage, 'snapshot.js'), 'window.RADAR=' + JSON.stringify(state).replaceAll('<', '\\u003c') + ';\n');
   const ok = state.sources.filter((s) => s.ok);
   const failed = state.sources.filter((s) => !s.ok);
   const issue = state.daily[0];
@@ -189,7 +223,7 @@ export async function makePages({
     state.items.length +
     ' 条。\n\n' +
     (issue
-      ? 'AI 行业日报 · ' +
+      ? '今日精选 · ' +
         issue.date +
         ' · 精选 ' +
         issue.stories.length +
@@ -216,6 +250,7 @@ export async function makePages({
     ? researchSummary(studied, topics)
     : '- 议题研究任务未完成，沿用已保存的认知状态。';
   console.log(message);
+  console.log(cost);
   console.log('议题研究\n' + researchNote);
   if (
     process.env.GITHUB_STEP_SUMMARY &&
@@ -232,6 +267,7 @@ export async function makePages({
           : '所有来源响应成功。') +
         '\n\n## 议题研究\n\n' +
         researchNote +
+        '\n\n## 北京时间 ' + date + ' Token 用量（总预算 200000，含备用 20000）\n\n' + cost +
         '\n',
     );
   }

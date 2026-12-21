@@ -162,8 +162,8 @@ test('employment report exposes navigable sections, dated evidence, roles and jo
       assert.ok(out.includes(text), text);
     assert.doesNotMatch(out, /程序员指南|技能取舍|本周求职行动/);
   }
-  assert.ok(markdown.indexOf('程序员就业趋势') < markdown.indexOf('## 1.'));
-  assert.ok(html.indexOf('程序员就业趋势') < html.indexOf('构建工具'));
+  assert.ok(markdown.indexOf('程序员就业趋势') > markdown.indexOf('## 1.'));
+  assert.ok(html.indexOf('程序员就业趋势') > html.indexOf('构建工具'));
   assert.equal((html.match(/class="role-reading"/g) || []).length, 6);
   assert.equal((html.match(/class="market-point"/g) || []).length, 31);
   for (const jump of ['career', 'roles', 'stories']) {

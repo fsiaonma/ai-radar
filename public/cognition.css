@@ -597,3 +597,22 @@
     flex: none;
   }
 }
+.weekly {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: clamp(16px, 3vw, 28px);
+  border-radius: 14px;
+  margin-bottom: 24px;
+}
+.weekly article { border-top: 1px solid var(--border); padding: 16px 0; }
+.weekly p { line-height: 1.75; margin: 8px 0 12px; color: var(--body); }
+.weekly button { display: block; text-align: left; color: var(--accent); padding: 4px 0; }
+.weekly button:hover { text-decoration: underline; }
+.brief-text .angle b { color: var(--accent); margin-right: 6px; }
+.cg-block > summary { cursor: pointer; font-weight: 600; }
+@media (max-width: 500px) {
+  .tools { gap: 2px; }
+  .tools .iconbtn { width: 30px; }
+  .tools .search { width: clamp(78px, 100vw - 259px, 170px); }
+  .tools .search input { min-width: 0; }
+}

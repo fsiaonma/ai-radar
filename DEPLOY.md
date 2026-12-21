@@ -36,20 +36,20 @@ git push -u origin main
 
 Topic Agent 的研究与采集在同一条工作流中运行，步骤顺序是：恢复 `radar-data`，恢复 `radar-cognition`，采集并研究，保存两个分支，发布 Pages。
 
-- **密钥** 研究步骤读取 `RADAR_RESEARCH_API_KEY`，取自仓库密钥 `RADAR_RESEARCH_API_KEY`，没有时使用 `DASHSCOPE_API_KEY`。两者都没有时不调用模型，网站继续展示上次保存的认知。
+- **密钥** 研究步骤读取 `RADAR_RESEARCH_API_KEY`，取自仓库密钥 `RADAR_RESEARCH_API_KEY`，只有未指定自定义服务地址时才回退到 `DASHSCOPE_API_KEY`。两者都没有时不调用模型，网站继续展示上次保存的认知。
 - **模型** 默认是百炼北京地域的 `qwen-plus`。要换服务，在 **Settings → Secrets and variables → Actions → Variables** 新建 `RADAR_RESEARCH_BASE_URL` 和 `RADAR_RESEARCH_MODEL`，服务需兼容 Chat Completions 和工具调用。密钥只放在 Secrets 里。
 - **首次运行** `radar-cognition` 分支不存在时，从仓库里的 `data/cognition-seed/` 开始，之后每次运行都从分支恢复。想从空白开始可以删除该目录。
-- **节奏与费用** 每次运行最多研究 2 个到期议题。按默认间隔，五个议题每天合计约 8 轮，每轮约 3 至 5 万 Token，每日上限为 `config/research.json` 中的 `dailyTokenBudget`。
+- **节奏与费用** 每次运行最多研究 2 个到期议题。按重要新资讯、人工输入或周一复查触发。研究预算每天 10 万 Token；Pages 全部模块合计预算 20 万（含 2 万预留），详见 README。
 - **失败时** 单个议题研究失败只影响该议题当轮，认知保持不变，Actions 中出现一条只含失败类别的警告。整个研究任务异常时，网站用已保存的认知照常发布资讯。保存认知分支失败时工作流失败，上一版网站继续可用，下一轮从分支上的状态重做。
 - **查看结果** 每次运行的 Summary 列出各议题的结果和当日 Token 用量。`radar-cognition` 分支的提交历史是认知的版本记录，可以用 `git show radar-cognition~1:topics/ai-coding/state.json` 查看任一旧版本。
 - **回滚** 认知分支只接受快进推送。需要回到旧版本时，由仓库管理员把分支重置到目标提交后再强制推送，工作流自身不会这样做。
 
 ## 自动运行
 
-- 每小时第 17 和第 47 分钟计划执行，推送到 `main` 或手动触发也会运行。定时任务在突发高负载时可能延迟或未执行。公开仓库若 60 天没有活动，GitHub 可能停用定时工作流，需要在 Actions 中重新启用。
+- 每小时整点与半点计划执行，推送到 `main` 或手动触发也会运行。定时任务在突发高负载时可能延迟或未执行。公开仓库若 60 天没有活动，GitHub 可能停用定时工作流，需要在 Actions 中重新启用。
 - 工作流使用 Node.js 22 和 GitHub 自动提供的仓库令牌。模型解读按上述配置启用。中文精选保存在 `data/curated.json`，普通来源持续更新原始标题与摘录。
 - 每轮先运行测试。首次采集从 `data/seed.json` 加载初始资料。之后从独立的 `radar-data` 分支恢复唯一文件 `cache.json`。当文章、采集状态、日报或榜单有变化时追加提交。此分支不触发主分支部署工作流。旧版归档自动兼容，首次运行时仅在 24 小时内使用 `data/trending-seed.json` 中的真实采样作对比。
-- 工作流在每小时的首轮读取 GitHub Trending，失败后在下一轮重试。北京时间每天 08:00 后首次成功采集会生成前一日的日报，并在 `site/news/` 发布 Markdown。若任务延迟，下一次正常运行可从已有文章补齐漏发的日报。每次运行的 Summary 里会列出本期日报和热榜更新时间。可在 Actions 搜索框输入 `event:schedule` 核对定时触发记录。
+- 工作流在每小时的首轮读取 GitHub Trending，失败后在下一轮重试。北京时间每天 08:00 后首次成功采集会生成过去 24 小时的今日精选（截止 08:00，不含截止时刻），并在 `site/news/` 发布 Markdown。若任务延迟，下一次正常运行可从已有文章补齐漏发的日报。每次运行的 Summary 里会列出本期日报和热榜更新时间。可在 Actions 搜索框输入 `event:schedule` 核对定时触发记录。
 - 部分来源失败时保留旧记录。若全部失败、没有任何有效输入、归档无法恢复或成品校验失败，则工作流失败，上一版站点继续可用。可先查看 Actions 运行摘要与失败步骤。数据分支只允许正常向前提交，不覆盖已有其他文件的分支。
 - 线上只发布 `site/` 中的静态文件，不对外开放采集 API。浏览器在打开时和页面可见期间约每五分钟读取同一目录的 `latest.json`。读取失败会保留现有快照。关注和收藏由每个浏览器单独保存。
 - 资料库以近 90 天、每源最近记录和总量 5000 条为保留策略。Git 历史仍包含之前发布过的采集记录。

@@ -84,7 +84,7 @@ const reports = (() => {
     return `<section class="panel report-preview">
       ${
         edition
-          ? `<a href="#daily" class="preview-issue"><div class="listhead"><h2>${icon('newspaper', 20)}行业日报</h2>
+          ? `<a href="#daily" class="preview-issue"><div class="listhead"><h2>${icon('newspaper', 20)}今日精选</h2>
         <span>${shortDate(edition.date)} · ${edition.stories.length} 条精选</span></div>
         <strong>${esc(edition.headline)}${icon('arrow', 17)}</strong></a>`
           : ''
@@ -227,9 +227,9 @@ const reports = (() => {
   }
 
   function employmentReport(issue, career, links) {
-    const market = marketFigure(issue.market, issue.date);
-    const hiring = hiringFigure(issue.hiring, issue.date);
-    const hiringCn = hiringCnFigure(issue.hiringCn, issue.date);
+    const market = marketFigure(issue.market, issue.statsDate || issue.date);
+    const hiring = hiringFigure(issue.hiring, issue.statsDate || issue.date);
+    const hiringCn = hiringCnFigure(issue.hiringCn, issue.statsDate || issue.date);
     if (!career && !market && !hiring && !hiringCn) return '';
     return `<section class="dev-guide employment" id="career" aria-labelledby="employment-title">
       <div class="guide-heading">
@@ -289,12 +289,12 @@ const reports = (() => {
     const issue = selected ? editions.find((e) => e.date === selected) : editions[0];
     if (!issue)
       return editions.length
-        ? blank('这期日报未收录', '这里可以回看最近 30 期日报。', '#daily', '阅读最新一期')
-        : blank('AI 行业日报', '暂时没有完整的日报，先浏览最新资讯。', '#home', '查看资讯');
+        ? blank('这期精选未收录', '这里可以回看最近 30 期精选。', '#daily', '阅读最新一期')
+        : blank('今日精选', '暂时没有已发布的精选，先浏览最新资讯。', '#home', '查看资讯');
     const { date: day, stories } = issue;
     const report = developerGuide(issue);
     const sections = [
-      ['career', '就业趋势'], ['roles', '分岗建议'], ['stories', '精选资讯'],
+      ['stories', '精选资讯'], ['career', '就业趋势'], ['roles', '分岗建议'],
     ].filter(([id]) => id === 'stories' || report.includes('id="' + id + '"'));
     const weekdays = '日一二三四五六'[new Date(day).getUTCDay()];
     const file = 'news/' + day.slice(0, 7) + '/ai-news-' + day + '.md';
@@ -304,10 +304,10 @@ const reports = (() => {
     ]);
     const history = editions.filter((e) => e.date !== day).slice(0, 7);
     return `<div class="sectiontitle report-title">
-        <h1>AI 行业日报</h1>
+        <h1>今日精选</h1>
         <div class="report-actions">
-          ${picker('edition', '选择日报日期', fullList, issue === editions[0] ? '' : day)}
-          <a href="${file}" download class="download-issue" aria-label="下载 Markdown 日报" title="下载 Markdown 日报">${icon('download', 17)}<span>下载日报</span></a>
+          ${picker('edition', '选择精选日期', fullList, issue === editions[0] ? '' : day)}
+          <a href="${file}" download class="download-issue" aria-label="下载 Markdown 精选" title="下载 Markdown 精选">${icon('download', 17)}<span>下载精选</span></a>
         </div>
       </div>
       <div class="layout daily-layout">
@@ -319,7 +319,6 @@ const reports = (() => {
             ${sections.length > 1 ? `<div class="edition-jumps">${sections.map(([id, label]) =>
               `<a href="#daily/${day}/${id}">${label}${icon('down', 14)}</a>`).join('')}</div>` : ''}
           </div>
-          ${report}
           <div class="edition-stories" id="stories">
             ${stories
               .map(
@@ -329,23 +328,26 @@ const reports = (() => {
                 <div class="brief-meta">${source(i)}<span>${esc(i.category)}</span>${find(i.id) ? bookmark(i) : ''}</div>
                 <h2><a href="${esc(i.url)}" ${external}>${esc(i.title)} ${icon('external', 16)}</a></h2>
                 ${i.summary ? `<p>${esc(i.summary)}</p>` : ''}
+                ${i.why ? `<p class="angle"><b>为何关注</b> ${esc(i.why)}</p>` : ''}
+                ${i.impact ? `<p class="angle"><b>开发者影响</b> ${esc(i.impact)}</p>` : ''}
               </div>
             </section>`,
               )
               .join('')}
           </div>
+          ${report}
         </article>
         <aside class="archive-side">
           ${
             history.length
-              ? `<section class="panel issue-archive"><div class="listhead"><h2>${icon('stack', 19)}更多日报</h2><span>共 ${editions.length} 期</span></div>
+              ? `<section class="panel issue-archive"><div class="listhead"><h2>${icon('stack', 19)}往期精选</h2><span>共 ${editions.length} 期</span></div>
             ${history.map((h) => `<a href="#daily/${h.date}"><time datetime="${h.date}">${shortDate(h.date)}</time><span>${esc(h.headline)}</span></a>`).join('')}
           </section>`
               : ''
           }
           <section class="panel issue-info">
             <h2>${icon('clock', 18)}出刊时间</h2>
-            <p>北京时间每天 08:00 后汇总前一天的资讯，按主题和来源自动筛选。点击标题可阅读原文。</p>
+            <p>${issue.cutoff ? "北京时间每天 08:00 截稿，精选过去 24 小时的要闻，按重要性与来源多样性选取。" : "历史日报按北京时间自然日汇总。"}点击标题可阅读原文。</p>
             <p>本期生成于 ${stamp(issue.generatedAt)}</p>
             <a class="full" href="#trending">浏览开源热榜 ${icon('arrow', 15)}</a>
           </section>
@@ -376,7 +378,7 @@ const reports = (() => {
       <div class="repo-index">${pinned ? pin : ''}<b>${rankText(i.rank)}</b>${alt ? `<small class="${move < 0 ? 'down' : ''}">${alt}</small>` : ''}</div>
       <div class="repo-content">
         <h2><a href="${esc(i.url)}" ${external}><span>${esc(owner)} / </span>${esc(repo)} ${icon('external', 15)}</a></h2>
-        ${i.description ? `<p>${esc(i.description)}</p>` : ''}
+        ${i.reading ? `<p>${esc(i.reading)}</p>` : i.description ? `<p>${esc(i.description)}</p>` : ''}
         <div class="repo-tech">${i.language ? `<span>${esc(i.language)}</span>` : ''}${i.ai ? '<b>AI</b>' : ''}</div>
       </div>
       <div class="star-total"><small>累计</small>${icon('star', 15)}${number(i.stars)}</div>

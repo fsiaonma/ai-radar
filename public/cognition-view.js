@@ -178,7 +178,7 @@ const cognition = (() => {
 
   function home() {
     if (!topics().length)
-      return '<section class="cg-hero"><h1>行业认知</h1><p>还没有研究结果。Topic Agent 完成第一轮研究后，这里会显示各议题的当前判断与演变记录。</p><a class="pill" href="#home">先看最新资讯</a></section>';
+      return '<section class="cg-hero"><h1>趋势洞察</h1><p>还没有研究结果。首轮研究结束后，这里会显示各议题的当前判断与演变记录。</p><a class="pill" href="#home">先看最新资讯</a></section>';
     const list = topics();
     const sum = (fn) => list.reduce((n, t) => n + fn(t), 0);
     const changes = list
@@ -198,9 +198,9 @@ const cognition = (() => {
       if (picked.filter((p) => p[0] === row[0]).length < 2 && picked.length < 8) picked.push(row);
     const brief = data.briefs[0];
     return (
-      '<section class="cg-hero"><p class="cg-eyebrow">AI 行业认知引擎</p><h1>' +
+      '<section class="cg-hero"><p class="cg-eyebrow">趋势洞察</p><h1>' +
       list.length +
-      ' 个议题正在被持续研究</h1><p>每个议题由一个 Topic Agent 长期负责。它读取新资讯、核对原文、与已有判断对比，只在证据足够时更新认知。</p><dl class="cg-stats"><div><dt>当前判断</dt><dd>' +
+      ' 个议题正在被持续研究</h1><p>追踪行业变化，区分已知事实、趋势判断和仍待验证的预测。</p><dl class="cg-stats"><div><dt>当前判断</dt><dd>' +
       sum((t) => active(t).length) +
       '</dd></div><div><dt>可追溯证据</dt><dd>' +
       sum((t) => Object.keys(t.evidence).length) +
@@ -212,7 +212,7 @@ const cognition = (() => {
       when(data.generatedAt) +
       '</dd></div></dl></section>' +
       (brief
-        ? '<a class="cg-briefbar" href="#brief"><span>今日研究简报 · ' +
+        ? '<a class="cg-briefbar" href="#brief"><span>深度研究 · ' +
           esc(brief.date) +
           '</span><strong>' +
           esc(brief.headline || '查看今日简报') +
@@ -222,7 +222,7 @@ const cognition = (() => {
         : '') +
       block(
         '正在研究的议题',
-        '点击进入认知全景',
+        '查看依据与后续走向',
         '<div class="cg-topics">' +
           list
             .map((t) => {
@@ -243,9 +243,7 @@ const cognition = (() => {
                     (j.status === 'contested' ? '<span class="cg-change cg-down">存在争议</span>' : '') +
                     '</p>'
                   : '<p class="cg-lead cg-none">尚未形成达到证据门槛的判断。</p>') +
-                '<p class="cg-foot"><span>v' +
-                esc(t.version) +
-                '</span><span>' +
+                '<p class="cg-foot"><span>' +
                 active(t).length +
                 ' 个判断</span><span>' +
                 Object.keys(t.evidence).length +
@@ -283,7 +281,7 @@ const cognition = (() => {
                     (q.origin === 'human'
                       ? human(q)
                       : q.origin === 'agent'
-                        ? '<span class="cg-by">Agent 反思</span>'
+                        ? '<span class="cg-by">待验证</span>'
                         : '') +
                     '</li>',
                 )
@@ -298,7 +296,7 @@ const cognition = (() => {
   function topic(topicId) {
     const t = find(topicId);
     if (!t)
-      return '<section class="cg-hero"><h1>没有找到这个议题</h1><a class="pill" href="#insight">返回行业认知</a></section>';
+      return '<section class="cg-hero"><h1>没有找到这个议题</h1><a class="pill" href="#insight">返回趋势洞察</a></section>';
     const judgments = active(t).toSorted((a, b) => rank(b) - rank(a));
     const retired = t.judgments.filter((j) => j.status === 'retired');
     const hypotheses = t.hypotheses.filter((h) => h.status !== 'dropped');
@@ -313,8 +311,7 @@ const cognition = (() => {
     return (
       '<a class="cg-back" href="#insight">' +
       icon('arrow', 15) +
-      '行业认知</a><section class="cg-hero cg-detail"><p class="cg-eyebrow">研究议题 · 认知版本 v' +
-      esc(t.version) +
+      '趋势洞察</a><section class="cg-hero cg-detail"><p class="cg-eyebrow">长期追踪' +
       '</p><h1>' +
       esc(t.title) +
       '</h1><p>' +
@@ -325,9 +322,7 @@ const cognition = (() => {
       (t.runs?.count || 0) +
       ' 轮</span><span>最近更新 ' +
       when(t.updatedAt) +
-      '</span><span>每 ' +
-      esc(t.cadenceHours) +
-      ' 小时复查</span><a href="research/' +
+      '</span><a href="research/' +
       esc(t.id) +
       '.md" ' +
       external +
@@ -373,7 +368,7 @@ const cognition = (() => {
                   '</article>',
               )
               .join('')
-          : empty('尚未形成达到证据门槛的判断。证据不足时，Agent 不会强行给出结论。'),
+          : empty('尚未形成达到证据门槛的判断。'),
         'judgments',
       ) +
       block(
@@ -393,9 +388,6 @@ const cognition = (() => {
               ' 项认知变化</span><span>拦截 ' +
               (last.rejected || 0) +
               ' 项</span>' +
-              (last.usage?.totalTokens
-                ? '<span>' + last.usage.totalTokens.toLocaleString('en-US') + ' tokens</span>'
-                : '') +
               '</p><p>' +
               esc(last.summary || last.reason || '') +
               '</p>' +
@@ -492,7 +484,7 @@ const cognition = (() => {
       ) +
       block(
         '下一步研究方向',
-        'Agent 反思得到的盲区与问题',
+        '仍待验证的问题',
         (t.blindSpots.length
           ? '<h4>认知盲区</h4><ul class="cg-plain">' +
             t.blindSpots.map((b) => '<li>' + esc(b.text) + '</li>').join('') +
@@ -508,7 +500,7 @@ const cognition = (() => {
                     (q.origin === 'human'
                       ? human(q)
                       : q.origin === 'agent'
-                        ? '<span class="cg-by">Agent 反思</span>'
+                        ? '<span class="cg-by">待验证</span>'
                         : '<span class="cg-by">议题设定</span>') +
                     '</li>',
                 )
@@ -549,9 +541,7 @@ const cognition = (() => {
           : empty('还没有认知变化记录。'),
         'history',
       ) +
-      block(
-        '研究记录',
-        '最近 ' + (t.runLog?.length || 0) + ' 轮',
+      '<details class="cg-block"><summary>研究记录与用量</summary>' + (
         t.runLog?.length
           ? '<div class="cg-table"><table><thead><tr><th>时间</th><th>结果</th><th>新资讯</th><th>新证据</th><th>采纳</th><th>拦截</th><th>工具调用</th><th>Tokens</th></tr></thead><tbody>' +
               t.runLog
@@ -578,9 +568,7 @@ const cognition = (() => {
                 )
                 .join('') +
               '</tbody></table></div>'
-          : empty('暂无研究记录。'),
-        'runs',
-      )
+          : empty('暂无研究记录。')) + '</details>'
     );
   }
 
@@ -590,22 +578,22 @@ const cognition = (() => {
     ['revisit', '需要重新审视的判断'],
     ['disputes', '值得深入讨论的争议'],
     ['career', '与程序员职业发展相关的启示'],
-    ['live', '适合直播讨论的核心问题'],
+    ['live', '值得进一步思考的问题'],
   ];
   function brief(date) {
     const list = data?.briefs || [];
     const b = list.find((x) => x.date === date) || list[0];
     if (!b)
-      return '<section class="cg-hero"><h1>研究简报</h1><p>还没有简报。简报只从 Topic Agent 的真实研究结果生成，首轮研究完成后出现。</p><a class="pill" href="#insight">返回行业认知</a></section>';
+      return '<section class="cg-hero"><h1>深度研究</h1><p>暂时没有可发布的研究结论。</p><a class="pill" href="#insight">返回趋势洞察</a></section>';
     return (
-      '<section class="cg-hero cg-detail"><p class="cg-eyebrow">每日研究简报 · ' +
+      '<section class="cg-hero cg-detail"><p class="cg-eyebrow">深度研究 · ' +
       esc(b.date) +
       '</p><h1>' +
-      esc(b.headline || '今日研究简报') +
-      '</h1><p>内容全部来自 Topic Agent 当期的研究记录，每一条都可以回到对应议题与证据。没有达到证据门槛的栏目会留空。</p><p class="cg-foot"><span>生成于 ' +
+      esc(b.headline || '深度研究') +
+      '</h1><p>从近期证据回看行业变化，哪些判断得到支持，哪些还需要重新审视？</p><p class="cg-foot"><span>生成于 ' +
       when(b.generatedAt) +
       '</span><span>' +
-      (b.mode === 'agent' ? '由简报编辑 Agent 撰写并经引用校验' : '按研究记录直接汇编') +
+      (b.mode === 'agent' ? '已核对研究引用' : '按研究记录直接汇编') +
       '</span><a href="briefs/' +
       esc(b.date) +
       '.md" ' +

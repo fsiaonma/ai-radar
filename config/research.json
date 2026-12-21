@@ -1,6 +1,7 @@
 {
   "maxTopicsPerRun": 2,
-  "dailyTokenBudget": 600000,
+  "dailyTokenBudget": 100000,
+  "signalDriven": true,
   "maxSteps": 10,
   "maxToolCalls": 14,
   "maxReads": 3,

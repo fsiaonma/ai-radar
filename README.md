@@ -1,6 +1,6 @@
 # AI Radar
 
-[行业认知](https://fsiaonma.github.io/ai-radar/#insight) · [研究简报](https://fsiaonma.github.io/ai-radar/#brief) · [最新资讯](https://fsiaonma.github.io/ai-radar/#home) · [AI 行业日报](https://fsiaonma.github.io/ai-radar/#daily) · [GitHub 开源热榜](https://fsiaonma.github.io/ai-radar/#trending) · [运行记录](https://github.com/fsiaonma/ai-radar/actions/workflows/update-news.yml) · [认知快照 JSON](https://fsiaonma.github.io/ai-radar/cognition.json)
+[今日精选](https://fsiaonma.github.io/ai-radar/#daily) · [最新资讯](https://fsiaonma.github.io/ai-radar/#home) · [趋势洞察](https://fsiaonma.github.io/ai-radar/#insight) · [深度研究](https://fsiaonma.github.io/ai-radar/#brief) · [开源热榜](https://fsiaonma.github.io/ai-radar/#trending) · [技术雷达](https://fsiaonma.github.io/ai-radar/#radar) · [运行记录](https://github.com/fsiaonma/ai-radar/actions/workflows/update-news.yml) · [认知快照 JSON](https://fsiaonma.github.io/ai-radar/cognition.json)
 
 AI Radar 是基于 [Elpis](https://github.com/fsiaonma/elpis) 的 AI 行业认知引擎，面向开发者，尤其是正在转向 AI 应用开发的程序员。它仍然每小时采集 50 个来源的资讯、出日报和热榜，但这些资讯现在是原料：每个长期议题由一个 Topic Agent 负责，它读新资讯、核对原文、和自己已有的判断对比，只在证据足够时更新认知，并把每次变化连同证据记录下来。
 
@@ -80,7 +80,7 @@ AI Radar 是基于 [Elpis](https://github.com/fsiaonma/elpis) 的 AI 行业认�
 
 ### 每日研究简报
 
-[简报](https://fsiaonma.github.io/ai-radar/#brief) 每个北京时间自然日一份，分六栏：今日最值得关注的行业变化、得到进一步验证的历史判断、需要重新审视的判断、值得深入讨论的争议、与程序员职业发展相关的启示、适合直播讨论的核心问题。
+[简报](https://fsiaonma.github.io/ai-radar/#brief) 即「深度研究」，每天北京时间 08:00 后最多自动生成一份，分六栏：今日最值得关注的行业变化、得到进一步验证的历史判断、需要重新审视的判断、值得深入讨论的争议、与程序员职业发展相关的启示、值得进一步思考的问题。
 
 素材只有各议题当期真实发生的认知变化和新登记的事实。简报编辑 Agent 写出的每一句都必须引用素材编号，引用不存在、类型不符或数字对不上的句子会被丢弃，栏目没有合格内容时留空。没有模型时按素材直接汇编。
 
@@ -99,12 +99,16 @@ AI Radar 是基于 [Elpis](https://github.com/fsiaonma/elpis) 的 AI 行业认�
 
 ### 预算、失败与安全
 
+Pages 端按北京时间自然日核算，预算 20 万 Token：精选含就业解读 2 万，最新资讯 3 万，议题研究 10 万，深度研究、开源热榜与技术雷达各 1 万，预留 2 万。每次调用前按请求字节和输出上限预留，返回用量后结算，未确认的用量保留预估。Actions Summary 列出分项输入、输出、预留；账本随 `radar-cognition` 保存。工作流中断或归档失败可能丢失当轮用量，建议同时配置供应商费用上限。阅读静态页面不调用模型。
+
+资讯批量翻译按原文内容缓存，项目简介按仓库名缓存，周一早刊后按新闻与既有判断生成技术阶段观察，缺少有效引用时不展示新判断。原文仍供议题研究核查。
+
 预算在 [config/research.json](config/research.json) 调整。
 
 | 配置 | 默认 | 含义 |
 |---|---|---|
 | `maxTopicsPerRun` | 2 | 每次运行最多研究几个议题，其余排到下一轮 |
-| `dailyTokenBudget` | 600000 | 每个北京时间自然日的 Token 上限，用完后当日不再研究 |
+| `dailyTokenBudget` | 100000 | 每个北京时间自然日的 Token 上限，用完后当日不再研究 |
 | `maxSteps` | 10 | 单个 Agent 的最大规划步数 |
 | `maxToolCalls` / `maxReads` / `maxExternalSearches` | 14 / 3 / 2 | 单轮工具调用、全文阅读和外部检索次数 |
 | `runTimeoutMs` | 300000 | 单个议题的研究时限 |
@@ -179,21 +183,21 @@ RADAR_RESEARCH_API_KEY="你的密钥" npm run research -- --topic ai-coding --fo
 
 [部署与验证指南](DEPLOY.md) · [GitHub Actions 工作流](.github/workflows/update-news.yml)
 
-GitHub Actions 计划在每小时第 17 和 47 分钟采集资讯，去重后将变化保存在独立的 `radar-data` 分支。随后到期的 Topic Agent 开始研究，结果保存在 `radar-cognition` 分支。全部校验成功再发布静态站。任务在云端运行，本机可以关机。在线阅读器提供检查更新、搜索、收藏、关注和技术雷达。定时运行可能延迟，日报和热榜共用这条工作流。
+GitHub Actions 计划在每小时整点和半点采集资讯，去重后将变化保存在独立的 `radar-data` 分支。随后按相关重要新资讯、人工输入或周一复查触发研究，结果保存在 `radar-cognition` 分支。全部校验成功再发布静态站。任务在云端运行，本机可以关机。在线阅读器提供检查更新、搜索、收藏、关注和技术雷达。定时运行可能延迟，日报和热榜共用这条工作流。
 
 ## 在哪里看就业分析
 
-打开[行业日报](https://fsiaonma.github.io/ai-radar/#daily)，点击日期卡片下方的「就业趋势」。在「分岗建议」中展开前端、后端、客户端、测试、架构或 AI 应用，查看工作变化、作品建议和原文引用。点击「下载日报」可保存完整 Markdown 报告。分享某期可用 `#daily/YYYY-MM-DD/career`、`#daily/YYYY-MM-DD/roles` 或 `#daily/YYYY-MM-DD/stories`。
+打开[今日精选](https://fsiaonma.github.io/ai-radar/#daily)，点击日期卡片下方的「就业趋势」。在「分岗建议」中展开前端、后端、客户端、测试、架构或 AI 应用，查看工作变化、作品建议和原文引用。点击「下载精选」可保存完整 Markdown 报告。分享某期可用 `#daily/YYYY-MM-DD/career`、`#daily/YYYY-MM-DD/roles` 或 `#daily/YYYY-MM-DD/stories`。
 
-- **岗位观察** 来自 [Ashby 公开职位接口](https://developers.ashbyhq.com/docs/public-job-posting-api)。采集 OpenAI、Perplexity、Cohere、ElevenLabs、Notion、Supabase、Replit 和 Ramp 的公开在招公告。按职位标题匹配六类方向，按链接去重，同一公告只归一类。按北京时间统计截至日报日的近 7 天、此前 7 天与近 30 天，以最近一次发布时间为准。含重发，不含已下架和无法归类的职位，0 表示未匹配到。不能由此推断新增录用人数或中国市场走势。
+- **岗位观察** 来自 [Ashby 公开职位接口](https://developers.ashbyhq.com/docs/public-job-posting-api)。采集 OpenAI、Perplexity、Cohere、ElevenLabs、Notion、Supabase、Replit 和 Ramp 的公开在招公告。按职位标题匹配六类方向，按链接去重，同一公告只归一类。按北京时间统计截至出刊前一天的近 7 天、此前 7 天与近 30 天，以最近一次发布时间为准。含重发，不含已下架和无法归类的职位，0 表示未匹配到。不能由此推断新增录用人数或中国市场走势。
 - **国内样本** 读取腾讯、阿里巴巴、网易、字节跳动、米哈游与拼多多（公开校招池）等官网列表接口，并预留唯品会、虎牙、欢聚时代入口；按中文职位标题归入六类方向。有更新时间的岗位按最近一次更新统计，米哈游仅统计当前在招列表。与海外表分开展示，不能代表国内全行业。
 - **市场参照** 节选 [Indeed Hiring Lab 的美国行业数据](https://github.com/hiring-lab/job_postings_tracker/blob/master/US/job_postings_by_sector_US.csv)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。取软件开发在招职位的季调指数，按过去 7 天移动平均，2020-02-01 为 100。图表以不晚于当期的最新观测日为终点，展示连续 31 个值，计算与 7 天前、30 天前的点差。源数据按周更新，可能滞后。序列不连续或滞后超过 45 天时不展示。
 - **AI 解读** 用当日技术新闻分析就业走向与各岗位任务变化。招聘数据由程序单独统计。当前期成功生成后复用，旧刊按原样保留。数据源缺失和模型失败互不阻塞。离线构建不会拉取新数据。
 
 ## 日报和热榜
 
-- **AI 行业日报** 在北京时间每天 08:00 后的首轮成功采集中，按前一日的北京时间自然日生成。首次从现有数据回填最近 7 天，以主题、来源多样性和推荐分选出最多 8 条，保留 30 期。日期表示资讯所属日。点击标题看原文，选择日期可回看和下载当期 Markdown。已出刊的选题保持不变。缺少中文解读时沿用原文，没有合适条目时跳过出刊。
-- **开源热榜** 每个自然小时首次运行读取 [GitHub Trending 日榜](https://github.com/trending?since=daily)，最多保留最近 24 小时的 24 次成功记录。上次采集失败时保留原榜并在下一轮重试，缺失的小时不补造数据。首页和最新榜单的默认视图置顶 [Elpis](https://github.com/fsiaonma/elpis)，仅在项目实际入榜时显示排名与星标。筛选、手动排序和历史榜单沿用原始数据。排名与今日新增星标取自 GitHub，较上次的变化为两次成功采集时的总星标差，首次出现时显示「—」。AI 筛选基于项目名和简介关键词，可能有误差。
+- **今日精选** 是默认首页。每天北京时间 08:00 后首轮成功采集出刊，覆盖昨日 08:00（含）至今日 08:00（不含）。只有日期的新闻归入次日早刊。首次从现有数据回填最近 7 天，以主题、来源多样性和推荐分选出最多 8 条，保留 30 期。新版日期为出刊日，旧版保留自然日标签。点击标题看原文，选择日期可回看和下载当期 Markdown。已出刊的选题保持不变。缺少中文解读时沿用原文，没有合适条目时跳过出刊。
+- **开源热榜** 每个自然小时首次运行读取 [GitHub Trending 日榜](https://github.com/trending?since=daily)，最多保留最近 24 小时的 24 次成功记录。上次采集失败时保留原榜并在下一轮重试，缺失的小时不补造数据。最新榜单的默认视图置顶 [Elpis](https://github.com/fsiaonma/elpis)，仅在项目实际入榜时显示排名与星标。筛选、手动排序和历史榜单沿用原始数据。排名与今日新增星标取自 GitHub，较上次的变化为两次成功采集时的总星标差，首次出现时显示「—」。AI 筛选基于项目名和简介关键词，可能有误差。
 - 通过 `#daily/YYYY-MM-DD` 可以直达某一期，静态文件存放于 `news/YYYY-MM/ai-news-YYYY-MM-DD.md`。[Markdown 索引](https://fsiaonma.github.io/ai-radar/news/index.md)包含所有可下载的期数。最新 JSON 里的 `daily`、`trending` 和 `trendHistory` 分别对应日报、最近一次榜单和先前采集的榜单。
 
 ## 打开本机网站
@@ -223,7 +227,7 @@ GitHub Actions 计划在每小时第 17 和 47 分钟采集资讯，去重后将
 
 - 打开网站先看到「行业认知」：正在研究的议题、各自最新的核心判断、近期认知变化和接下来要关注的问题。点击议题进入认知全景，依次是核心判断与证据、最近一次研究、已知事实、待验证假设、争议与不确定性、下一步研究方向、演变时间线和研究记录。每条证据可展开查看原文引文和来源链接。
 - 「最新资讯」按推荐分展示资讯，顶部精选优先呈现近期中文解读。点击正文查看影响、建议和原始链接。没有解读的条目保留来源摘录或仅提供标题与原文。按 / 搜索。
-- 点击「信息源」可查看每个来源上次响应的状态和记录数，关注感兴趣的来源，再到首页的「全部内容」菜单切换为「已关注」或「上次访问后新增」。新条目以首次收录时间为准。书签、已读记录和主题只保存在当前浏览器。
+- 点击「信息源」可查看每个来源上次响应的状态和记录数，关注感兴趣的来源，再到最新资讯的「全部内容」菜单切换为「已关注」或「上次访问后新增」。新条目以首次收录时间为准。书签、已读记录和主题只保存在当前浏览器。
 - 「技术雷达」统计当前资料库里关键词按日出现的文章数，使用北京时间，包含当日。点击话题可查看同一时间范围内的文章。统计窗口包含未完整采集的日期，因此只适合观察本站资料，不能推断全网热度。
 - GitHub 版本流只提供更新时间时，将其用作排序时间。其他来源如果只标记日期，则以来源日期为准。发布信息、研究主张和编辑建议应以原始链接为准。
 

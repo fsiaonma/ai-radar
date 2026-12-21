@@ -5,33 +5,31 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="AI 行业认知引擎。Topic Agent 围绕长期议题持续研究，记录每个判断的证据、争议与演变，同时保留开发者 AI 资讯。"
+      content="每天早上 8 点精选过去 24 小时的 AI 要闻，追踪行业趋势、深度研究、开源项目和技术变化。"
     />
     <meta name="color-scheme" content="light dark" />
-    <title>AI Radar · AI 行业认知引擎</title>
+    <title>AI Radar · AI 资讯与趋势洞察</title>
     <link rel="icon" href="mark.svg" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="reports.css?v=5" />
-    <link rel="stylesheet" href="cognition.css?v=1" />
+    <link rel="stylesheet" href="cognition.css?v=2" />
     <script defer src="snapshot.js"></script>
     <script defer src="cognition.js"></script>
-    <script defer src="cognition-view.js?v=1"></script>
-    <script defer src="reports.js?v=6"></script>
-    <script defer src="app.js?v=8"></script>
+    <script defer src="cognition-view.js?v=2"></script>
+    <script defer src="reports.js?v=7"></script>
+    <script defer src="app.js?v=9"></script>
   </head>
   <body>
     <header>
       <div class="wrap top">
-        <a href="#insight" aria-label="AI Radar 首页" class="brand"><img src="mark.svg" alt="" />AI Radar</a>
+        <a href="#daily" aria-label="AI Radar 首页" class="brand"><img src="mark.svg" alt="" />AI Radar</a>
         <nav aria-label="主导航">
-          <a href="#insight" aria-label="行业认知"><span>行业</span>认知</a>
-          <a href="#brief" aria-label="研究简报"><span>研究</span>简报</a>
+          <a href="#daily" aria-label="今日精选"><span>今日</span>精选</a>
           <a href="#home" aria-label="最新资讯"><span>最新</span>资讯</a>
-          <a href="#daily" aria-label="行业日报"><span>行业</span>日报</a>
+          <a href="#insight" aria-label="趋势洞察"><span>趋势</span>洞察</a>
+          <a href="#brief" aria-label="深度研究"><span>深度</span>研究</a>
           <a href="#trending" aria-label="开源热榜"><span>开源</span>热榜</a>
           <a href="#radar" aria-label="技术雷达"><span>技术</span>雷达</a>
-          <a href="#sources">信息源</a>
-          <a href="#saved" aria-label="我的收藏"><span>我的</span>收藏</a>
         </nav>
         <div class="tools">
           <label class="search"
@@ -44,6 +42,8 @@
               aria-label="搜索资讯、产品"
             /><kbd>/</kbd></label
           >
+          <a id="sources-link" href="#sources" class="iconbtn" title="信息源" aria-label="信息源"></a>
+          <a id="saved-link" href="#saved" class="iconbtn" title="我的收藏" aria-label="我的收藏"></a>
           <button id="theme" class="iconbtn" aria-label="切换深色模式"></button>
         </div>
       </div>
