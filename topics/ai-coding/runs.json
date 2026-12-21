@@ -1,5 +1,57 @@
 [
  {
+  "id": "ai-coding-20261221T121454Z",
+  "at": "2026-12-21T12:14:54.471Z",
+  "signals": [
+   {
+    "itemId": "2abd6de9e4f471eeb1",
+    "title": "前谷歌华人女工程师带队、4人9个月干出18万星开源爆款Orca：让Claude和Codex同台组队写代码",
+    "url": "https://www.infoq.cn/article/gEssMDuvMIQ48YmtMrPk"
+   },
+   {
+    "itemId": "0daeba9715b87059fc",
+    "title": "如何看待微软前副总裁，沈向洋院士忠告：AI时代中国孩子们最该学语文与数学，而非英语与编程？",
+    "url": "https://www.zhihu.com/question/2117536488628004251"
+   },
+   {
+    "itemId": "7f39f967f28d3e164d",
+    "title": "AI Coding新基准！清华、北大、同济、UNSW、厦大、自动化所联合发布首个参数化三维资产生成评测榜单",
+    "url": "https://www.qbitai.com/2026/12/517293.html"
+   },
+   {
+    "itemId": "1338192218c29bbab7",
+    "title": "Claude Code v2.1.340",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340"
+   },
+   {
+    "itemId": "151bd54615a2775e22",
+    "title": "Copilot 开放决策模型预览，单次可判断 32 个问题",
+    "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/"
+   },
+   {
+    "itemId": "d3a16ab5a281eb8aba",
+    "title": "GitHub Copilot models deprecated on December 14, 2026",
+    "url": "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/"
+   },
+   {
+    "itemId": "ec38ee353f992f93d1",
+    "title": "Claude Code v2.1.339",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339"
+   },
+   {
+    "itemId": "c8ef1f79e64c2356ae",
+    "title": "OpenCode v2.6.7",
+    "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.7"
+   }
+  ],
+  "quarantined": 0,
+  "outcome": "failed",
+  "error": "模型调用未完成",
+  "durationMs": 16,
+  "tools": [],
+  "elpis": {}
+ },
+ {
   "id": "ai-coding-20261221T112430Z",
   "at": "2026-12-21T11:24:30.532Z",
   "signals": [

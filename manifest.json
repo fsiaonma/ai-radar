@@ -3,9 +3,9 @@
  "usage": {
   "date": "2026-12-21",
   "tokens": 48541,
-  "runs": 6
+  "runs": 7
  },
- "updatedAt": "2026-12-21T11:24:30.532Z",
+ "updatedAt": "2026-12-21T12:14:54.471Z",
  "briefs": [
   "2026-12-21"
  ],
@@ -18,8 +18,8 @@
     "reserved": 0
    },
    "news": {
-    "input": 8353,
-    "output": 4757,
+    "input": 9303,
+    "output": 5227,
     "reserved": 0
    },
    "trending": {
