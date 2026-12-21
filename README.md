@@ -1,253 +1,283 @@
+<div align="center">
+
+<img src="public/mark.svg" width="72" height="72" alt="AI Radar icon">
+
 # AI Radar
 
-[今日精选](https://fsiaonma.github.io/elpis-radar/#daily) · [最新资讯](https://fsiaonma.github.io/elpis-radar/#home) · [趋势洞察](https://fsiaonma.github.io/elpis-radar/#insight) · [开源热榜](https://fsiaonma.github.io/elpis-radar/#trending) · [技术雷达](https://fsiaonma.github.io/elpis-radar/#radar) · [运行记录](https://github.com/fsiaonma/elpis-radar/actions/workflows/update-news.yml) · [认知快照 JSON](https://fsiaonma.github.io/elpis-radar/cognition.json)
+**A cognition engine for the AI industry. It reads the news every hour, keeps a standing judgment on six long-running topics, and changes that judgment only when the evidence does.**
 
-AI Radar 是基于 [Elpis](https://github.com/fsiaonma/elpis) 的 AI 行业认知引擎，面向开发者，尤其是正在转向 AI 应用开发的程序员。它仍然每小时采集 54 个来源的资讯、出日报和热榜，但这些资讯现在是原料：每个长期议题由一个 Topic Agent 负责，它读新资讯、核对原文、和自己已有的判断对比，只在证据足够时更新认知，并把每次变化连同证据记录下来。
+[![Workflow](https://github.com/fsiaonma/elpis-radar/actions/workflows/update-news.yml/badge.svg)](https://github.com/fsiaonma/elpis-radar/actions/workflows/update-news.yml)
+![Node.js 22.12 or later](https://img.shields.io/badge/node-%E2%89%A5%2022.12-09ae78)
+[![Built on Elpis 2.1.5](https://img.shields.io/badge/built%20on-Elpis%202.1.5-09ae78)](https://github.com/fsiaonma/elpis)
+![54 sources](https://img.shields.io/badge/sources-54-09ae78)
+![No server, no database](https://img.shields.io/badge/runs%20on-GitHub%20Actions%20%2B%20Pages-09ae78)
 
-整套系统只用 GitHub：Actions 定时运行，认知状态存在仓库的 `radar-cognition` 分支，Pages 发布静态站，Secrets 保管模型密钥。没有服务器和数据库。
+[Live Site](https://fsiaonma.github.io/elpis-radar/) · [Quick Start](#quick-start) · [How It Works](#how-it-works) · [Configuration](#configuration) · [Deployment](#deployment)
 
-## 认知引擎怎么工作
+**English** · [简体中文](./README.zh-CN.md)
 
-```
-资讯采集 → 议题关联 → Agent 自主研究 → 证据提取与验证 → 历史认知对比
-        → 认知更新或修正 → 持久化认知状态 → 发布研究成果
-```
+<a href="https://fsiaonma.github.io/elpis-radar/#insight"><img src="docs/screenshots/insight.jpg" alt="AI Radar insights page: today's research brief on top, followed by the recent changes of each topic with their evidence" width="900"></a>
 
-| 环节 | 做什么 | 代码 |
-|---|---|---|
-| 感知 | 按议题的关键词范围给资讯打分，跳过已读条目，每个来源最多取 3 条，疑似提示词注入的条目直接隔离 | [perceive.mjs](lib/cognition/perceive.mjs) |
-| 记忆 | 每轮开始时把上一轮的判断、假设、争议、盲区和待研究问题交给 Agent，细节由它用 `recall_cognition` 按需读取 | [state.mjs](lib/cognition/state.mjs)、[session.mjs](lib/cognition/session.mjs) |
-| 研究 | Agent 自己决定读哪篇原文、是否检索资料库、Hacker News 或 arXiv 来补充证据 | [tools.mjs](lib/cognition/tools.mjs) |
-| 验证 | 证据必须是原文的逐字引文，程序在来源文本中核对后才登记，并记下来源、日期、是否过期和独立来源标识 | [evidence.mjs](lib/cognition/evidence.mjs) |
-| 推理 | Agent 对每个已有判断给出保留、佐证、补充、质疑、推翻或撤销，并写明原因 | [topic-agent.ts](app/cognition/topic-agent.ts) |
-| 演进 | 独立的复核 Agent 逐条检查引文是否支撑变化，之后由确定性的门控决定是否采纳 | [evolve.mjs](lib/cognition/evolve.mjs) |
-| 反思 | Agent 列出盲区和下一轮要回答的问题，它们成为下一轮的研究任务 | [cycle.mjs](lib/cognition/cycle.mjs) |
+</div>
 
-模型只负责提出变化，是否写入认知由程序决定，而且程序只会让结论更保守：
+## Overview
 
-- 没有本轮新登记的引文，任何判断都不会改动。Agent 可以回答「暂无足够证据更新认知」，这一轮会如实记为未更新。
-- 置信度由独立来源数封顶：1 个来源最高为低，2 个为中，3 个及以上才允许高。同一域名、同一 GitHub 组织、同一篇论文算一个来源。
-- 推翻或撤销已有判断，需要至少 2 个独立来源的反面证据，并且复核 Agent 同意。条件不足时降为「受到挑战」，并把分歧记为一条争议。复核不可用时不允许推翻。
-- 陈述里出现的数字必须能在所引的引文中找到。事实只能由标注为事实的引文支撑。
-- 每次变化写入演变记录：原判断、新判断、变化原因、证据编号、不确定性、复核意见和时间。
+AI Radar is built on [Elpis](https://github.com/fsiaonma/elpis) for developers, and especially for programmers moving into AI application work.
 
-### 认知档案
+It collects news from 54 sources every hour and publishes a daily digest and a GitHub trending board. The news is raw material. Each long-running topic is owned by a Topic Agent that reads what is new, checks the original text, compares it with the judgments it already holds, and updates them only when the evidence is sufficient. Every change is recorded together with the evidence behind it.
 
-每个议题一份结构化档案，存放在 `topics/<id>/state.json`，与 `evidence.json`（证据）和 `runs.json`（研究记录）放在一起。
+The whole system runs on GitHub alone. Actions runs it on a schedule, the cognition state lives on the `radar-cognition` branch, Pages publishes the static site, and Secrets holds the model key. There is no server and no database.
 
-| 内容 | 说明 |
+> The site interface and the generated content are in Chinese. The header brand reads "AI 智探".
+
+## Why AI Radar
+
+An AI news feed tells you what happened today and forgets it tomorrow. AI Radar keeps a position and shows how it moved.
+
+| | |
 |---|---|
-| 议题定义与研究目标 | 来自议题配置 |
-| 当前核心判断 | 类型为推断，带置信度、支持证据、反面证据和不确定性 |
-| 已知事实 | 每条至少一条事实类引文 |
-| 尚未验证的假设 | 分为推断、预测、观点，来源标明是议题设定、Agent 还是人工 |
-| 相互冲突的证据 | 包括 Agent 想推翻但证据不足的情况 |
-| 认知盲区与待研究问题 | 下一轮的研究方向 |
-| 认知演变历史 | 形成、佐证、修订、受到挑战、出现争议、推翻、撤销 |
-| 最近一次研究 | 结果、摘要、读取的资讯数、新证据数、被拦截的提议和 Token 用量 |
+| **Judgments that persist** | Each topic has a structured dossier of core judgments, known facts, open hypotheses, conflicts and blind spots. Every run starts from the last one. |
+| **Evidence is a verbatim quote** | A quote is registered only after the program finds it word for word in the source text. Its source, date and independent-source identity are stored with it. |
+| **The model proposes, code decides** | Whether a change is written is decided by deterministic gates, and the gates can only make a conclusion more conservative. |
+| **"Not enough evidence" is a valid result** | The agent may answer that nothing justifies an update. The run is recorded as unchanged. |
+| **A full history** | Every change stores the old judgment, the new one, the reason, the evidence ids, the uncertainty and the reviewer's opinion. `git log` on the cognition branch is the version history. |
 
-### 议题
+## Features
 
-内置六个议题，配置在 [config/topics](config/topics)：AI 时代程序员的职业出路、AI Coding 与软件工程范式演进、AI Agent 技术与工程体系演进、全球大模型能力与竞争格局、AI 原生应用与商业模式演进、AI 基础设施与算力成本演进。
+- **Insights.** Six long-running topics, each with current conclusions, confidence, supporting and opposing evidence, and the full record of how the judgment changed.
+- **Daily research brief.** Generated at most once a day after 08:00 Beijing time from the changes that really happened. Every sentence must cite a material id or it is dropped.
+- **Today's picks.** Up to 8 items from the previous 24 hours, chosen by topic, source diversity and score, at most 2 per source. 30 issues are kept and each can be downloaded as Markdown.
+- **Programmer job trends.** Open roles at 8 overseas and 6 Chinese companies sorted into six directions, the Indeed Hiring Lab software development index, and per-role advice.
+- **Open source trending.** The GitHub Trending daily list recorded every hour, 24 records kept, with the star change since the previous record.
+- **Tech radar.** How many collected articles mention each tracked term per day, plus a weekly stage observation.
+- **Reader.** Search with `/`, bookmarks, followed sources, "new since last visit", and dark mode. All of it is stored in the browser only.
 
-新增议题只需要在该目录加一个 JSON 文件，不改代码。构建时 [topic-agents.mjs](scripts/topic-agents.mjs) 为每个文件生成一个 Elpis Agent。
+| Today's picks | A topic and its conclusions |
+|:---:|:---:|
+| [![Today's picks](docs/screenshots/daily.jpg)](https://fsiaonma.github.io/elpis-radar/#daily) | [![A topic page with its current conclusions, confidence and evidence](docs/screenshots/topic.jpg)](https://fsiaonma.github.io/elpis-radar/#topic/ai-agent) |
+| **Open source trending** | **Tech radar** |
+| [![Open source trending](docs/screenshots/trending.jpg)](https://fsiaonma.github.io/elpis-radar/#trending) | [![Tech radar](docs/screenshots/radar.jpg)](https://fsiaonma.github.io/elpis-radar/#radar) |
+
+## Live Site
+
+**[fsiaonma.github.io/elpis-radar](https://fsiaonma.github.io/elpis-radar/)** is rebuilt by GitHub Actions and needs no install, account or key. Reading it makes no model calls.
+
+| Page | What it shows |
+|---|---|
+| [Today's picks](https://fsiaonma.github.io/elpis-radar/#daily) | The daily digest and past issues |
+| [Latest news](https://fsiaonma.github.io/elpis-radar/#home) | Everything collected, sorted by score or time |
+| [Insights](https://fsiaonma.github.io/elpis-radar/#insight) | The research brief and the six topics |
+| [Programmer careers](https://fsiaonma.github.io/elpis-radar/#topic/programmer-career) | The career topic with hiring data and per-role advice |
+| [Open source trending](https://fsiaonma.github.io/elpis-radar/#trending) | The hourly GitHub Trending record |
+| [Tech radar](https://fsiaonma.github.io/elpis-radar/#radar) | Term frequency over 7, 30 or 90 days |
+| [Cognition snapshot](https://fsiaonma.github.io/elpis-radar/cognition.json) · [Markdown index](https://fsiaonma.github.io/elpis-radar/news/index.md) | The same results as JSON and Markdown |
+
+## Quick Start
+
+Requires **Node.js 22.12** or later. No key is needed to collect news and browse.
+
+```bash
+git clone https://github.com/fsiaonma/elpis-radar.git
+cd elpis-radar
+npm ci
+npm start
+# open http://127.0.0.1:4187
+```
+
+The local server collects every 30 minutes while it runs and listens on the local machine only. On macOS you can also double-click `启动 AI Radar.command`.
+
+Model calls are off by default. To run one round of research with any service compatible with Chat Completions:
+
+```bash
+npm run collect
+RADAR_RESEARCH_API_KEY="your key" npm run research
+RADAR_RESEARCH_API_KEY="your key" npm run research -- --topic ai-coding --force
+```
+
+Research sends the titles, excerpts and fetched page fragments of public news to that service and costs money. One round for one topic uses roughly 30,000 to 50,000 tokens.
+
+### Commands
+
+| Command | What it does |
+|---|---|
+| `npm start` | Start the local site and the scheduled collection. `PORT=4190 npm start` changes the port |
+| `npm run collect` | Collect once over the network and refresh the snapshot |
+| `npm run daily` | Generate or complete the latest digest from the local cache |
+| `npm run research` | Let the Topic Agents that are due run one round. Accepts `-- --topic <id>` and `--force` |
+| `npm run brief` | Regenerate today's research brief only |
+| `npm run trending` | Update the trending board for the current hour |
+| `npm run build` | Rebuild the static snapshot from the existing cache |
+| `npm run pages:offline` | Build `site/` from the local archive |
+| `npm test` | Run the tests. They do not touch the network |
+
+While the server is running, use the update button on the page instead of starting a second collection process.
+
+## How It Works
+
+The model proposes changes. The program decides whether they are written.
+
+```mermaid
+flowchart LR
+    N[54 sources] --> P[Perceive<br/>score by topic scope]
+    P --> A[Topic Agent<br/>reads, searches, reasons]
+    M[(Cognition state<br/>radar-cognition branch)] --> A
+    A --> E[Evidence<br/>verbatim quote check]
+    E --> R[Reviewer agent<br/>does the quote support the change?]
+    R --> G{Gates<br/>deterministic}
+    G -- accepted --> M
+    G -- blocked, recorded --> M
+    M --> S[Static site<br/>GitHub Pages]
+```
+
+| Stage | What it does | Code |
+|---|---|---|
+| Perceive | Scores news against the topic's keyword scope, skips items already read, takes at most 3 per source, and quarantines suspected prompt injection | [perceive.mjs](lib/cognition/perceive.mjs) |
+| Remember | Hands the agent last round's judgments, hypotheses, conflicts, blind spots and open questions. Details are read on demand with `recall_cognition` | [state.mjs](lib/cognition/state.mjs), [session.mjs](lib/cognition/session.mjs) |
+| Research | The agent decides which originals to read and whether to search the archive, Hacker News or arXiv | [tools.mjs](lib/cognition/tools.mjs) |
+| Verify | Evidence must be a verbatim quote. The program checks it against the source text before registering it | [evidence.mjs](lib/cognition/evidence.mjs) |
+| Reason | For each existing judgment the agent answers keep, corroborate, extend, question, overturn or retract, with a reason | [topic-agent.ts](app/cognition/topic-agent.ts) |
+| Evolve | A separate reviewer agent checks each quote against the change, then deterministic gates decide | [evolve.mjs](lib/cognition/evolve.mjs) |
+| Reflect | The agent lists blind spots and questions for the next round. They become the next research tasks | [cycle.mjs](lib/cognition/cycle.mjs) |
+
+**The gates.**
+
+- No judgment changes without a quote registered in the current round.
+- Confidence is capped by the number of independent sources: one source allows *low*, two allow *medium*, three or more allow *high*. The same domain, the same GitHub organisation or the same paper counts as one source.
+- Overturning or retracting a judgment needs opposing evidence from at least 2 independent sources and the reviewer's agreement. Otherwise it is downgraded to *challenged* and the disagreement is recorded as a conflict. If the reviewer is unavailable, nothing can be overturned.
+- A number in a statement must appear in the quotes it cites. A fact can only be supported by a quote marked as fact.
+
+**The dossier.** Each topic keeps `state.json`, `evidence.json` and `runs.json` under `topics/<id>/`. The state holds the topic definition and goal, the core judgments with confidence and evidence on both sides, known facts, unverified hypotheses (inference, prediction or opinion), conflicting evidence, blind spots, the change history and the last run with its token use and blocked proposals.
+
+**The research brief.** Its only material is the changes and facts registered in the period. A brief editor agent writes it, and every sentence must cite a material id. A sentence whose citation is missing, of the wrong type or inconsistent in its numbers is dropped, and a section with nothing valid stays empty. Without a model the brief is compiled directly from the material.
+
+### Topics
+
+Six topics ship in [config/topics](config/topics): programmer careers in the AI era, AI coding and software engineering, AI agent engineering, the global model landscape, AI-native applications and business models, and AI infrastructure and compute cost.
+
+Adding a topic is one JSON file and no code change. At build time [topic-agents.mjs](scripts/topic-agents.mjs) generates one Elpis agent per file.
 
 ```json
 {
   "id": "edge-ai",
-  "title": "端侧 AI",
-  "definition": "模型在手机和个人电脑上的本地运行。",
-  "goal": "判断端侧推理何时成为默认选择。",
-  "coreQuestions": ["哪些任务已经适合在端侧完成？"],
+  "title": "On-device AI",
+  "definition": "Models running locally on phones and personal computers.",
+  "goal": "Judge when on-device inference becomes the default choice.",
+  "coreQuestions": ["Which tasks are already suited to the device?"],
   "scope": {
-    "description": "端侧模型、推理框架和芯片。",
-    "include": [{ "term": "on-device", "weight": 2 }, "端侧"],
+    "description": "On-device models, inference frameworks and chips.",
+    "include": [{ "term": "on-device", "weight": 2 }, "edge"],
     "exclude": [],
     "excludeSources": ["arxiv-cv"]
   },
   "cadenceHours": 24,
-  "priors": ["可选：作为待验证假设进入档案的起始观点"]
+  "priors": ["Optional: a starting view that enters the dossier as a hypothesis to verify"]
 }
 ```
 
-`cadenceHours` 是研究间隔，`scope.include` 决定哪些资讯与议题相关，`enabled: false` 可以停用一个议题。
+`cadenceHours` is the research interval, `scope.include` decides which news is relevant, and `enabled: false` turns a topic off.
 
-### 人工问题、判断和反馈
+**Your own questions and views.** Append entries to [config/research-input.json](config/research-input.json) with `type` set to `question`, `judgment` or `feedback` and `topic` set to a topic id or `*`. A human judgment is never treated as fact. It enters the dossier as an opinion and changes state only after the agent finds a quote. The two entries in the file are examples.
 
-在 [config/research-input.json](config/research-input.json) 追加条目，下一轮研究会读到。`type` 可以是 `question`、`judgment` 或 `feedback`，`topic` 填议题 id 或 `*`。
+### Built on Elpis
 
-人工判断不会被当成事实。它作为「观点」类假设进入档案，只有 Agent 找到引文后状态才会变化。文件中现有的两条是示例，作者标为「示例」，请替换成真实内容。
+The engine has no agent framework of its own. It runs on what Elpis provides.
 
-### 每日研究简报
-
-简报显示在[趋势洞察](https://fsiaonma.github.io/elpis-radar/#insight)的顶部，每天北京时间 08:00 后最多自动生成一份，当天之后完成的研究计入下一份。顶部是一行不超过二十个字的短标题和两三句解释，右上角的下拉框切换日期。「近期变化」直接展示，当期有新判断或新事实的议题各占一条，编辑漏写的议题由程序用该议题的原始记录补上。得到验证的判断、需要重新审视的判断、争议和待思考的问题放在「简报的其余内容」里，默认展开，可以折叠，没有内容的栏目不显示。与程序员职业相关的启示显示在「AI 时代程序员的职业出路」议题页。旧的 `#brief` 链接会打开趋势洞察。
-
-素材只有各议题当期真实发生的认知变化和新登记的事实。简报编辑 Agent 写出的每一句都必须引用素材编号，引用不存在、类型不符或数字对不上的句子会被丢弃，栏目没有合格内容时留空。标题和解释里的数字同样要能在素材中找到。没有模型时按素材直接汇编。
-
-### 基于 Elpis
-
-认知引擎没有自带 Agent 框架，运行在 Elpis 的原生能力上。
-
-| Elpis 能力 | 用法 |
+| Elpis capability | Use |
 |---|---|
-| Job | [topic-research](app/jobs/topic-research.job.ts) 和 [research-brief](app/jobs/research-brief.job.ts)，与采集任务一样经 `jobStart` 运行 |
-| Module | [CognitionService](app/modules/cognition/cognition.service.ts) 负责加载状态、调度 Agent 和发布 |
-| Agent | 每个议题一个 `topic-<id>`，另有 [cognition-reviewer](app/agents/cognition-reviewer.agent.ts) 和 [brief-editor](app/agents/brief-editor.agent.ts) |
-| Skill | [recall_cognition](app/skills/recall-cognition.skill.ts)、[search_signals](app/skills/search-signals.skill.ts)、[search_external](app/skills/search-external.skill.ts)、[read_source](app/skills/read-source.skill.ts)、[record_evidence](app/skills/record-evidence.skill.ts) |
-| 编排 | Elpis 的规划、执行、观察循环驱动研究，步数上限来自 `ai.runtime.maxIterations` |
-| Trace 与评测 | 每轮的 Elpis `runId`、步骤概要和 `runAssertions` 结果写入 `runs.json`，可与本机 `.elpis/trace` 对照 |
+| Job | [topic-research](app/jobs/topic-research.job.ts), [research-brief](app/jobs/research-brief.job.ts), [collect-news](app/jobs/collect-news.job.ts), [daily-report](app/jobs/daily-report.job.ts) and [github-trending](app/jobs/github-trending.job.ts), all started through `jobStart` |
+| Module | [CognitionService](app/modules/cognition/cognition.service.ts) loads state, schedules agents and publishes. [RadarService](app/modules/radar/radar.service.ts) serves the timer, the command line and the Pages build |
+| Agent | One `topic-<id>` per topic, plus [cognition-reviewer](app/agents/cognition-reviewer.agent.ts), [brief-editor](app/agents/brief-editor.agent.ts) and [industry-analyst](app/agents/industry-analyst.agent.ts) |
+| Skill | [recall_cognition](app/skills/recall-cognition.skill.ts), [search_signals](app/skills/search-signals.skill.ts), [search_external](app/skills/search-external.skill.ts), [read_source](app/skills/read-source.skill.ts), [record_evidence](app/skills/record-evidence.skill.ts), [read_history](app/skills/read-history.skill.ts) |
+| Orchestration | The Elpis plan, act, observe loop drives the research. The step limit comes from `ai.runtime.maxIterations` |
+| Trace and evaluation | Each round's `runId`, step outline and `runAssertions` result are written to `runs.json` and can be compared with the local `.elpis/trace` |
 
-### 预算、失败与安全
+## Configuration
 
-Pages 端按北京时间自然日核算，预算 20 万 Token：精选含就业解读 2 万，最新资讯 3 万，议题研究 10 万，每日简报 3 万，开源热榜与技术雷达各 1 万。简报一次要读入各议题当期的全部记录，预留按请求字节计算，所以额度比实际用量（约 1 万）高。每次调用前按请求字节和输出上限预留，返回用量后结算，未确认的用量保留预估。Actions Summary 列出分项输入、输出、预留；账本随 `radar-cognition` 保存。工作流中断或归档失败可能丢失当轮用量，建议同时配置供应商费用上限。阅读静态页面不调用模型。
+Every model feature is off until its key is set. Keys belong in environment variables or GitHub Secrets, never in project files.
 
-资讯批量翻译按原文内容缓存，项目简介按仓库名缓存，周一早刊后按新闻与既有判断生成技术阶段观察，缺少有效引用时不展示新判断。原文仍供议题研究核查。
-
-预算在 [config/research.json](config/research.json) 调整。
-
-| 配置 | 默认 | 含义 |
+| Variable | Default | Purpose |
 |---|---|---|
-| `maxTopicsPerRun` | 2 | 每次运行最多研究几个议题，其余排到下一轮 |
-| `dailyTokenBudget` | 100000 | 每个北京时间自然日的 Token 上限，用完后当日不再研究 |
-| `maxSteps` | 10 | 单个 Agent 的最大规划步数 |
-| `maxToolCalls` / `maxReads` / `maxExternalSearches` | 14 / 3 / 2 | 单轮工具调用、全文阅读和外部检索次数 |
-| `runTimeoutMs` | 300000 | 单个议题的研究时限 |
-| `maxFailuresPerDay` | 2 | 同一议题当日失败达到次数后暂停 |
-| `minIndependentForRevision` | 2 | 推翻判断所需的独立来源数 |
+| `RADAR_RESEARCH_API_KEY` | – | Enables topic research and the research brief |
+| `RADAR_RESEARCH_BASE_URL` / `RADAR_RESEARCH_MODEL` | Bailian Beijing region / `qwen-plus` | Any service compatible with Chat Completions |
+| `RADAR_DAILY_API_KEY` | – | Enables the job trend reading and per-role advice in the digest |
+| `RADAR_API_KEY` / `RADAR_MODEL` | – | Enables Chinese summaries for single news items, stored in `data/summaries.json` |
+| `RADAR_BASE_URL` | `https://api.openai.com/v1` | Endpoint for the summaries. HTTPS or local HTTP only |
+| `RADAR_AI_LIMIT` | `5` | Summaries per round, 0 to 30 |
+| `RADAR_DEBUG` | – | Set to `1` to print raw errors in the terminal |
+| `PORT` | `4187` | Local server port |
 
-- **幂等与去重** 议题未到研究间隔时不会运行。已读资讯按条目 ID 记录，证据按网址和引文的哈希去重，同一条引文不会算作新证据。
-- **失败恢复** 一轮研究失败时认知保持原样，资讯保持未读，下一轮重试。运行记录只写入固定的失败类别，不写模型或接口的原始返回。
-- **并发** 工作流用并发组串行执行。认知分支只接受快进推送，基于旧状态的运行无法覆盖新状态。
-- **版本** `radar-cognition` 分支每次研究一个提交，提交说明列出各议题的认知版本号，`git log` 就是认知的版本历史。
-- **提示词注入** 外部文本只作为数据。采集的条目和抓取的网页先过滤疑似指令的句子。模型不能提供网址，`read_source` 只接受已列出的来源编号，并拒绝非 HTTPS、IP 字面量和内网地址。人工输入同样经过过滤。
-- **敏感信息** 写入状态、发布快照和推送分支前都会扫描密钥格式以及当前进程中凭据类环境变量的值，命中即停止。认知分支只允许固定的几类文件。
+Research limits are set in [config/research.json](config/research.json).
 
-## 验收对照
+| Setting | Default | Meaning |
+|---|---|---|
+| `maxTopicsPerRun` | 2 | Topics researched per run. The rest wait for the next one |
+| `dailyTokenBudget` | 100000 | Token limit per Beijing calendar day. Research stops for the day once it is used |
+| `maxSteps` | 10 | Planning steps per agent |
+| `maxToolCalls` / `maxReads` / `maxExternalSearches` | 14 / 3 / 2 | Tool calls, full-text reads and external searches per round |
+| `runTimeoutMs` | 300000 | Time limit for one topic |
+| `maxFailuresPerDay` | 2 | A topic pauses for the day after this many failures |
+| `minIndependentForRevision` | 2 | Independent sources needed to overturn a judgment |
 
-| 要求 | 验证方式 |
-|---|---|
-| 同一 Topic Agent 跨多次运行继承认知 | [cognition-job.test.mjs](test/cognition-job.test.mjs) 用真实的 Elpis 编排和 git 分支模拟多个互不共享磁盘的运行；随项目提供的 [起点数据](data/cognition-seed) 是其中五个议题两到三轮真实研究的结果 |
-| 新信息能支持、补充、挑战或推翻已有判断 | [cognition.test.mjs](test/cognition.test.mjs) 覆盖形成、佐证、受到挑战、复核缺席和推翻的完整序列 |
-| 每次变化有证据和可追溯记录 | 发布前 [validateCognition](lib/cognition/publish.mjs) 检查每条演变记录的原因、证据和原判断，缺失则停止发布 |
-| 证据不足时不编造、不强行更新 | 无新证据的改写、找不到出处的数字、非逐字引文都会被拦截，测试中逐一断言 |
-| 新增议题无需修改核心代码 | 测试中只写入一个 JSON 文件即可生成 Agent 并完成一轮研究 |
-| Pages 可独立展示研究成果与演变历史 | `npm run pages:offline` 生成的 `site/` 含 `cognition.json`、`research/*.md` 和 `briefs/*.md`，阅读器只读这些静态文件 |
-| 真正基于 Elpis | 见上表，研究经 Elpis Job、Agent、Skill 和编排器运行 |
-| 至少一个议题的真实多轮研究 | `data/cognition-seed` 中的运行记录来自真实资讯和真实模型调用，含被门控拦截的提议 |
+**Budget on Pages.** The hosted site accounts for 200,000 tokens per Beijing calendar day: 20,000 for the digest with the job reading, 30,000 for latest news, 100,000 for topic research, 30,000 for the brief, and 10,000 each for the trending board and the tech radar. Each call reserves by request size and output limit, then settles on the reported usage. The Actions summary lists the figures per item. An interrupted workflow can lose the usage of that round, so set a spending limit with your provider as well.
 
-## 首次运行
+## Deployment
 
-需要 Node.js 22.12 或更高版本。进入 AI Radar 项目目录后执行以下命令。
+[Deployment guide (Chinese)](DEPLOY.md) · [Workflow](.github/workflows/update-news.yml)
 
-```sh
-npm ci
-npm start
+GitHub Actions is scheduled on the hour and the half hour. It collects and deduplicates news and saves changes to the `radar-data` branch. Research is then triggered by relevant new items, human input or the Monday review, and its result is saved to the `radar-cognition` branch. The static site is published only after every check passes. Scheduled runs can be delayed.
+
+To run your own copy:
+
+1. Push the source to a repository of your own with `main` as the default branch.
+2. In **Settings → Pages → Build and deployment → Source**, choose **GitHub Actions**.
+3. Optional: add the repository secret `DASHSCOPE_API_KEY` (Bailian, Beijing region) to enable the digest reading and topic research. To use another provider for research, set the secret `RADAR_RESEARCH_API_KEY` and the variables `RADAR_RESEARCH_BASE_URL` and `RADAR_RESEARCH_MODEL`.
+4. Open **Actions → AI Radar** and check the first run. The site address is usually `https://OWNER.github.io/REPO/`.
+
+Without a key the site still collects and publishes the basic digest and the hiring charts, and shows the cognition that ships in `data/cognition-seed`. A public repository makes the site, the source, the news archive and the cognition state public.
+
+## Reliability and Safety
+
+- **Idempotent.** A topic that is not yet due does not run. Read items are tracked by id, and evidence is deduplicated by a hash of URL and quote.
+- **Failure recovery.** A failed round leaves the cognition untouched and the news unread, and the next round retries. Run records store a fixed failure category, never a raw model or API response.
+- **Concurrency.** The workflow runs serially in one concurrency group. The cognition branch accepts fast-forward pushes only, so a run based on old state cannot overwrite a newer one.
+- **Prompt injection.** External text is data. Collected items and fetched pages are filtered for sentences that look like instructions. The model cannot supply a URL: `read_source` accepts only listed source ids and rejects non-HTTPS addresses, IP literals and private networks.
+- **Secrets.** Before state is written, a snapshot is published or a branch is pushed, the content is scanned for key formats and for the values of credential-like environment variables. A match stops the run.
+
+## Data and Limits
+
+- **Sources.** [lib/feeds.mjs](lib/feeds.mjs) configures 54 sources read through RSS, Atom, GitHub releases, official changelogs or public list endpoints. General outlets contribute only items whose title or summary mentions AI. Each source keeps at most 18 items per run.
+- **Archive.** `data/cache.json` keeps about 90 days and at most 5,000 records. A failing source keeps its history.
+- **Ranking.** [lib/rank.mjs](lib/rank.mjs) merges items by normalised URL, explicit product version, and same-day identical title. It can miss rewrites of the same event by different outlets.
+- **Hiring data.** Overseas roles come from the [Ashby public job posting API](https://developers.ashbyhq.com/docs/public-job-posting-api), Chinese roles from company career sites, and the market index from [Indeed Hiring Lab](https://github.com/hiring-lab/job_postings_tracker) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). These are samples. They do not show hiring volume, and they do not represent the whole market of any country.
+- **Tech radar.** The counts describe this site's archive only and say nothing about attention across the web.
+- **Generated text.** Citation and structure checks cannot guarantee that the model understood a source correctly. Release details and research claims should be read at the original link.
+
+## Project Structure
+
+```text
+app/
+  agents/            cognition-reviewer, brief-editor, industry-analyst, news-editor
+  cognition/         topic agent definition and session
+  jobs/              collect-news, daily-report, github-trending, topic-research, research-brief
+  modules/           radar and cognition NestJS modules
+  skills/            tools the agents call: recall, search, read, record evidence
+config/
+  topics/            one JSON file per topic
+  research.json      research limits and budget
+  research-input.json  human questions, judgments and feedback
+lib/
+  cognition/         perceive, state, evidence, evolve, cycle, brief, publish
+  feeds.mjs          the 54 sources
+  rank.mjs           deduplication and scoring
+  daily.mjs, trending.mjs, hiring*.mjs, market.mjs
+public/              the static reader: index.html, app.js, styles, logos
+scripts/             Pages build, research runner, archive, topic agent generation
+data/                curated items, seeds, and the cognition seed from real research rounds
+test/                parsers, deduplication, snapshots and the cognition gates
 ```
 
-[Elpis 2.1.5](https://www.npmjs.com/package/@fsiaonma/elpis/v/2.1.5) 已包含编译好的 Job 入口。首次安装只需 AI Radar 这一个仓库。本地和 GitHub Actions 都按 `package-lock.json` 安装相同版本，详见 [部署说明](DEPLOY.md)。
+## Acknowledgements
 
-## Elpis Job 与行业日报
+AI Radar is an application repository. Jobs, agents, skills, orchestration and traces come from [Elpis](https://github.com/fsiaonma/elpis), the NestJS + Vue framework underneath.
 
-| 任务 | 实际作用 |
-|---|---|
-| [collect-news](app/jobs/collect-news.job.ts) | 聚合资讯，检查当小时热榜，生成到期日报与就业趋势解读 |
-| [daily-report](app/jobs/daily-report.job.ts) | 只读已采集的素材，生成或补全最近一期日报，不重新抓取来源 |
-| [github-trending](app/jobs/github-trending.job.ts) | 单独检查热榜，有本小时的成功记录时直接复用 |
-
-本地定时器、命令行和 Pages 构建通过 [runRadar](lib/run.mjs) 调用同一个 [RadarService](app/modules/radar/radar.service.ts)。Elpis 自动发现编译后的任务、业务模块、Agent 和 Skill。任务运行无需启动 Web 服务。浏览器读取静态结果，保留搜索、收藏和历史日报。
-
-[行业分析师](app/agents/industry-analyst.agent.ts) 接收入选资讯的标题、来源和摘录、少量公开职位的分类和标题，以及美国招聘指数的观测日期与变化方向。它可以调用 [read_history](app/skills/read-history.skill.ts)，查看前七期的标题和首条建议，减少重复。生成的一至三条建议写明适用人群、动手步骤和验收标准。[校验器](app/analysis/analyst.ts) 检查字段、长度、原文编号和数字。网页与 Markdown 共享同一份 `daily[].analysis`，链接按本期真实资讯 ID 解析。引用和结构校验无法保证模型对原文的理解完全准确。
-
-默认关闭模型调用。若已配置百炼北京地域的 `DASHSCOPE_API_KEY`，可在本机采集后用以下方式仅为一次命令启用 [千问兼容接口](https://help.aliyun.com/zh/model-studio/compatibility-of-openai-with-dashscope)。
-
-```sh
-npm run collect
-RADAR_DAILY_API_KEY="$DASHSCOPE_API_KEY" npm run daily
-```
-
-也可在需要自动解读的进程中设置 `RADAR_DAILY_API_KEY`。该配置独立于单条资讯摘要。默认使用 `qwen-plus`，会发送上述公开资料，可能产生模型费用。每期成功后复用结果，首轮回填只分析当期。模型超时、认证失败或结果无效时，先发基础日报，下轮自动补试一次。排除故障后可用 `npm run daily` 手动重试未成功的最新一期。离线构建和热榜任务不会调用模型。运行记录位于本机 `.elpis/`，不会打包到网站。
-
-## 在本机运行一轮研究
-
-研究默认关闭，不设密钥时只会同步议题配置并用已有状态重建页面。任何兼容 Chat Completions 的服务都可以使用。
-
-```sh
-npm run collect
-RADAR_RESEARCH_API_KEY="你的密钥" npm run research
-RADAR_RESEARCH_API_KEY="你的密钥" npm run research -- --topic ai-coding --force
-```
-
-默认使用百炼北京地域的 `qwen-plus`。换用其他服务时再设置 `RADAR_RESEARCH_BASE_URL` 和 `RADAR_RESEARCH_MODEL`。研究会把公开资讯的标题、摘录和抓取到的网页片段发送给该服务，并产生费用，一个议题一轮大约 3 至 5 万 Token。排查失败原因时加上 `RADAR_DEBUG=1` 可在终端看到原始错误。
-
-## GitHub Pages 云端模式
-
-[部署与验证指南](DEPLOY.md) · [GitHub Actions 工作流](.github/workflows/update-news.yml)
-
-GitHub Actions 计划在每小时整点和半点采集资讯，去重后将变化保存在独立的 `radar-data` 分支。随后按相关重要新资讯、人工输入或周一复查触发研究，结果保存在 `radar-cognition` 分支。全部校验成功再发布静态站。任务在云端运行，本机可以关机。在线阅读器提供检查更新、搜索、收藏、关注和技术雷达。定时运行可能延迟，日报和热榜共用这条工作流。
-
-## 在哪里看就业分析
-
-打开趋势洞察里的议题[「AI 时代程序员的职业出路」](https://fsiaonma.github.io/elpis-radar/#topic/programmer-career)。页面先给出这个议题的结论，接着是「程序员就业趋势」：招聘数据、工作与求职解读，以及前端、后端、客户端、测试、架构和 AI 应用的分岗建议。报告按期生成，引用当期今日精选的报道，可以在报告上方切换期数。今日精选里每期只保留一行入口。点击今日精选的「下载精选」仍可保存包含就业部分的完整 Markdown 报告。分享某期可用 `#topic/programmer-career/career/YYYY-MM-DD`，旧的 `#daily/YYYY-MM-DD/career` 和 `#daily/YYYY-MM-DD/roles` 会跳转过去。
-
-- **岗位观察** 来自 [Ashby 公开职位接口](https://developers.ashbyhq.com/docs/public-job-posting-api)。采集 OpenAI、Perplexity、Cohere、ElevenLabs、Notion、Supabase、Replit 和 Ramp 的公开在招公告。按职位标题匹配六类方向，按链接去重，同一公告只归一类。按北京时间统计截至出刊前一天的近 7 天、此前 7 天与近 30 天，以最近一次发布时间为准。含重发，不含已下架和无法归类的职位，0 表示未匹配到。不能由此推断新增录用人数或中国市场走势。
-- **国内样本** 读取腾讯、阿里巴巴、网易、字节跳动、米哈游与拼多多（公开校招池）等官网列表接口，并预留唯品会、虎牙、欢聚时代入口；按中文职位标题归入六类方向。有更新时间的岗位按最近一次更新统计，米哈游仅统计当前在招列表。与海外表分开展示，不能代表国内全行业。
-- **市场参照** 节选 [Indeed Hiring Lab 的美国行业数据](https://github.com/hiring-lab/job_postings_tracker/blob/master/US/job_postings_by_sector_US.csv)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。取软件开发在招职位的季调指数，按过去 7 天移动平均，2020-02-01 为 100。图表以不晚于当期的最新观测日为终点，展示连续 31 个值，计算与 7 天前、30 天前的点差。源数据按周更新，可能滞后。序列不连续或滞后超过 45 天时不展示。
-- **AI 解读** 用当日技术新闻分析就业走向与各岗位任务变化。招聘数据由程序单独统计。当前期成功生成后复用，旧刊按原样保留。数据源缺失和模型失败互不阻塞。离线构建不会拉取新数据。
-
-## 日报和热榜
-
-- **今日精选** 是默认首页。每天北京时间 08:00 后首轮成功采集出刊，覆盖昨日 08:00（含）至今日 08:00（不含）。只有日期的新闻归入次日早刊。首次从现有数据回填最近 7 天，以主题、来源多样性和推荐分选出最多 8 条，同一来源最多 2 条，保留 30 期。新版日期为出刊日，旧版保留自然日标签。点击标题看原文，选择日期可回看和下载当期 Markdown。已出刊的选题保持不变。缺少中文解读时沿用原文，没有合适条目时跳过出刊。
-- **开源热榜** 每个自然小时首次运行读取 [GitHub Trending 日榜](https://github.com/trending?since=daily)，最多保留最近 24 小时的 24 次成功记录。上次采集失败时保留原榜并在下一轮重试，缺失的小时不补造数据。最新榜单的默认视图置顶 [Elpis](https://github.com/fsiaonma/elpis)，仅在项目实际入榜时显示排名与星标。筛选、手动排序和历史榜单沿用原始数据。排名与今日新增星标取自 GitHub，较上次的变化为两次成功采集时的总星标差，首次出现时显示「—」。AI 筛选基于项目名和简介关键词，可能有误差。
-- 通过 `#daily/YYYY-MM-DD` 可以直达某一期，静态文件存放于 `news/YYYY-MM/ai-news-YYYY-MM-DD.md`。[Markdown 索引](https://fsiaonma.github.io/elpis-radar/news/index.md)包含所有可下载的期数。最新 JSON 里的 `daily`、`trending` 和 `trendHistory` 分别对应日报、最近一次榜单和先前采集的榜单。
-
-## 打开本机网站
-
-首次安装完成后，在 macOS 上双击「启动 AI Radar.command」。脚本会打开 [本地网站](http://127.0.0.1:4187/)。保持终端运行即可每 30 分钟更新一次，按 Control+C 停止。电脑休眠、关机或本机服务退出期间不会采集。服务只在本机监听。
-
-下载源码后先执行 `npm run build`，再打开 [public/index.html](public/index.html) 可以离线浏览最近一次快照。快照模式不会自行联网更新，收藏与关注按浏览器和访问地址分别保存。
-
-在项目目录里也可运行以下命令。
-
-| 命令 | 用途 |
-|---|---|
-| `npm start` | 开启本机网站与定时采集 |
-| `PORT=4190 npm start` | 更换监听端口 |
-| `npm run collect` | 单次联网采集并刷新快照，适合独立定时任务 |
-| `npm run daily` | 从本机缓存生成或补全最新日报 |
-| `npm run research` | 让到期的 Topic Agent 用本机缓存研究一轮，可加 `-- --topic <id>` 和 `--force` |
-| `npm run brief` | 只重新生成当日研究简报 |
-| `npm run trending` | 按自然小时单独更新热榜 |
-| `npm run pages:offline` | 使用本地归档生成 `site/`，优先使用 `.radar/cache.json` |
-| `npm run build` | 仅根据已有缓存重建静态快照 |
-| `npm test` | 运行不访问网络的测试 |
-
-运行服务时请使用网页上的更新按钮，避免同时运行第二个采集进程。重启时如果上一次检查距今不足 30 分钟，服务会等到下一次应采集的时刻。手动更新之间至少间隔 1 分钟。
-
-## 使用
-
-- 「趋势洞察」集中了所有分析内容。顶部是当日简报的标题和近期变化，下面是各议题的一句话结论。点击议题先看到当前结论和最近变化，已知事实、待验证假设、争议、下一步研究方向、全部变化记录和研究记录收在「研究过程与依据」里，点击展开。每条证据可展开查看原文引文和来源链接。
-- 「最新资讯」展示资讯，可按推荐分或时间排序。同一来源连续出现 4 条及以上时只显示前 2 条，其余折叠成一行「还有 N 条」，点击展开；arXiv 的三个分类按一个来源计算。点击正文查看影响、建议和原始链接。没有解读的条目保留来源摘录或仅提供标题与原文。按 / 搜索。
-- 点击「信息源」可查看每个来源上次响应的状态和记录数，关注感兴趣的来源，再到最新资讯的「全部内容」菜单切换为「已关注」或「上次访问后新增」。新条目以首次收录时间为准。书签、已读记录和主题只保存在当前浏览器。
-- 「技术雷达」统计当前资料库里关键词按日出现的文章数，使用北京时间，包含当日。点击话题可查看同一时间范围内的文章。统计窗口包含未完整采集的日期，因此只适合观察本站资料，不能推断全网热度。
-- GitHub 版本流只提供更新时间时，将其用作排序时间。其他来源如果只标记日期，则以来源日期为准。发布信息、研究主张和编辑建议应以原始链接为准。
-
-## 数据路径
-
-- `lib/feeds.mjs` 配置 54 个信息源。通过 RSS、Atom、GitHub 发布记录、官方日志或站点公开的列表接口获取。国内来源有量子位、InfoQ 中文、机器之心、36氪、极客公园和知乎热榜，其中综合类来源只收录标题或摘要提到 AI 的条目，每源每次最多保留 18 条合格记录，默认 6 个并发、10 秒超时。仅收集可解析的时间及 HTTP(S) 原文。来源响应成功可能仍无符合条件的条目。
-- `data/cache.json` 保存来源状态和已采集记录。保留近 90 天及各来源最近发布的记录，总量上限 5000。某个来源出错会保留历史数据。
-- `data/curated.json` 是随项目交付的 32 条中文精选，包含来源、原文日期、影响与建议。可以继续追加条目并运行离线构建。精选不随普通缓存过期。
-- `lib/rank.mjs` 基于规范化 URL、明确产品版本及同日同标题合并内容，优先保留精选。规则可能漏掉不同媒体对同一事件的改写。推荐分考虑实用性、来源、变化程度、时效、证据，并降低旧消息、小补丁以及 arXiv、llama.cpp 这类高频来源的排序。
-- `data/cognition/` 是本机的认知状态，不进入版本库。首次运行从 `data/cognition-seed/` 复制。线上使用 `radar-cognition` 分支，两者互不覆盖。
-- `public/cognition.js`、`public/cognition.json`、`public/research/` 和 `public/briefs/` 是供页面读取和下载的研究成果，由研究任务生成。
-- `public/snapshot.js` 是供页面读取的合并结果。采集成功时间和采集尝试时间分开记录。不要在一个浏览器页面同时打开多份手动采集任务。
-- `server.mjs` 提供只读资讯接口 `GET /api/news`、状态接口 `GET /api/status` 和仅限同源的刷新接口 `POST /api/refresh`。此服务仅用于本机。云端模式只部署静态文件，不需要运行此服务。
-
-## 可选的中文 AI 摘要
-
-默认关闭，普通采集不需要密钥。可在服务器的环境变量中设置 `RADAR_API_KEY` 和 `RADAR_MODEL` 后重新启动。默认兼容地址为 `https://api.openai.com/v1`，也可以设置 `RADAR_BASE_URL` 指向兼容 Chat Completions 和 JSON 输出的服务。仅支持 HTTPS 或本机 HTTP。密钥应仅在服务器端设置，避免写入项目文件或提交到版本库。
-
-启用后，每轮为最多 5 条尚无解读的近一周高分内容生成中文摘要、可能影响和建议。会将对应的公开标题和摘录发送给所配置的服务，可能产生费用。用 `RADAR_AI_LIMIT` 设置每轮上限（0 至 30）。生成结果保存在 `data/summaries.json`。抽取失败或未通过格式、数字检查时保留原文。自动检查无法替代事实核验。
-
-## 资源
-
-站点标志与背景图为本项目制作。产品图标来自 [Lobe Icons](https://github.com/lobehub/lobe-icons)，保留了 [MIT 许可证](public/logos/LICENSE)。商标属于各自所有者。新闻条目均附有原始链接。
+The site mark and background art were made for this project. Product icons come from [Lobe Icons](https://github.com/lobehub/lobe-icons) under the [MIT licence](public/logos/LICENSE). Trademarks belong to their owners. Every news item links to its original.

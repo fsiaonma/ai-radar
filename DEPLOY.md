@@ -12,7 +12,7 @@
 
 ```sh
 git init -b main
-git add .github .gitignore README.md DEPLOY.md package.json package-lock.json app config/config.default.js config/research.json config/research-input.json config/topics tsconfig.json data/curated.json data/seed.json data/trending-seed.json data/cognition-seed lib public scripts server.mjs update.mjs test '启动 AI Radar.command'
+git add .github .gitignore README.md README.zh-CN.md DEPLOY.md docs package.json package-lock.json app config/config.default.js config/research.json config/research-input.json config/topics tsconfig.json data/curated.json data/seed.json data/trending-seed.json data/cognition-seed lib public scripts server.mjs update.mjs test '启动 AI Radar.command'
 git commit -m "Set up AI Radar and scheduled Pages deployment"
 git remote add origin git@github.com:OWNER/elpis-radar.git
 git push -u origin main
