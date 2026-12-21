@@ -18,8 +18,8 @@
     "reserved": 0
    },
    "news": {
-    "input": 5620,
-    "output": 3215,
+    "input": 6585,
+    "output": 3685,
     "reserved": 0
    },
    "trending": {
@@ -285,6 +285,46 @@
    "65e68433025ca043dd48101a787775a6b34698c01b1e927319995640ce5d0870": {
     "title": "SkipDreaming 实现无渲染闭环端到端驾驶训练",
     "summary": "SkipDreaming 去除渲染环节，直接在传感器输入与控制动作间建模。"
+   },
+   "3ec8dfdc214bbed940ce351c543fdf576c8da64412b54d8955363a4186edf9da": {
+    "title": "研究提出基于传感器历史记录的苹果硬度预测方法",
+    "summary": "该研究对比了循环神经网络等模型，利用智能苹果传感器的历史数据预测果实硬度。"
+   },
+   "92701466af37a5265bd18ac44acd979f67d35337fb12de454cf9628bb4324cd0": {
+    "title": "AICC Bench发布用于评估全双工语音助手搜索行为",
+    "summary": "新基准测试AICC Bench聚焦语音助手在全双工场景下的搜索决策及时性与准确性。"
+   },
+   "5563594ae737a8a2b06b8a072822ab933025ebb985d612cb8fe990ad973f4e31": {
+    "title": "研究发现大语言模型自我认知能力随规模与模型家族差异变化",
+    "summary": "不同自建模指标在LLM中表现出对参数量或模型架构的依赖性差异。"
+   },
+   "1af524af989c286bbbf5c8542fd69b1abd8e176426d3512c21aaa24f444b28ff": {
+    "title": "Confidence Coordination框架提升大模型长周期任务执行能力",
+    "summary": "该方法通过自适应分解与置信度协调机制控制长周期任务执行中的误差传播。"
+   },
+   "ac42d1578e57f9aa32fd2c72c95681d4012122aacd9ed63b1a3236521fd4cdb5": {
+    "title": "《GTA VI》创纪录发售凸显人类创作不可替代性",
+    "summary": "《GTA VI》成为美国史上首发销量最高的游戏，其文化影响力被视作AI尚难企及的创作高度。"
+   },
+   "eb9a70457216f2e6e9d924995e71a2cdb000a8d2881f0b5ccce3a37f9a6607dc": {
+    "title": "Pydantic AI发布v2.83.0版本引入记录防护机制",
+    "summary": "新版Pydantic AI增加Record Guardrails功能，强化共享遥测过程中的数据校验。"
+   },
+   "52dc0c31a735024428fb80c613ccaf329e1ef5c01ba7f7279477e4c1c4088ea3": {
+    "title": "Installer第156期发布2026年度最佳安装器相关推荐",
+    "summary": "Installer杂志本期汇总并推荐了2026年值得关注的安装器生态相关内容。"
+   },
+   "5e8988cbf5c237a19980a287b6ce27c013fe29cec9c48e6b323b8fd232859324": {
+    "title": "a16z投资人Martin Casado称AI安全末日论被高估",
+    "summary": "Martin Casado指出，尽管AI存在诸多问题，但网络安全并非其最令人担忧的风险方向。"
+   },
+   "9f429cd3f510a4820fc61af13f2ee697ff394267daeeb0679534768cf5e98664": {
+    "title": "ChatGPT Skydive语音控制功能上线Windows平台",
+    "summary": "OpenAI将Skydive语音控制模式扩展至ChatGPT Windows桌面应用，支持实时语音交互。"
+   },
+   "97db1f0bf651c795e85b7f843a4a3f022f7508223c460e9e1cdf4e7ce8e457d2": {
+    "title": "美国FTC与司法部要求反向收购须接受反垄断审查",
+    "summary": "FTC与司法部联合声明，涉及人才与技术打包收购的反向收购交易需纳入反垄断监管流程。"
    }
   },
   "projects": {
