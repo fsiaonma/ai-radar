@@ -1,5 +1,57 @@
 [
  {
+  "id": "ai-infra-20261221T084910Z",
+  "at": "2026-12-21T08:49:10.801Z",
+  "signals": [
+   {
+    "itemId": "ca068ec750e4a3adfd",
+    "title": "怎么看美国参议院通过新一轮对华 AI 管制法案，除了限制芯片、光刻机和海外算力，连大模型蒸馏也要管了？",
+    "url": "https://www.zhihu.com/question/2118289364606363113"
+   },
+   {
+    "itemId": "bca52d3e1e94fc4c1b",
+    "title": "Where to split large models across GPU nodes, Part 2: Inference",
+    "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/"
+   },
+   {
+    "itemId": "e6e5465bab6a6a4edc",
+    "title": "刚刚，OpenAI自研芯片推理性能超过英伟达！GPT参与研发",
+    "url": "https://www.qbitai.com/2026/12/517511.html"
+   },
+   {
+    "itemId": "dcb3e3f4188d050b08",
+    "title": "Ollama v0.40.25",
+    "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25"
+   },
+   {
+    "itemId": "018bb2dcc1005a60e4",
+    "title": "DeepSeek开源昇腾推理代码之后，轮到用国产大模型反过来优化国产芯片",
+    "url": "https://www.qbitai.com/2026/12/517805.html"
+   },
+   {
+    "itemId": "4a65f0b6de8fd195a1",
+    "title": "NVIDIA-Labs Open Computer Agent (NOCA): Secure, Scalable Computer Use",
+    "url": "https://arxiv.org/abs/2612.29645"
+   },
+   {
+    "itemId": "d11f7d3cc7b2e9794c",
+    "title": "llama.cpp v1.2.0",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0"
+   },
+   {
+    "itemId": "471b5b0fea22964759",
+    "title": "Odyssey’s path to real-time world model inference on Amazon EC2 P6-B200",
+    "url": "https://aws.amazon.com/blogs/machine-learning/odysseys-path-to-real-time-world-model-inference-on-amazon-ec2-p6-b200/"
+   }
+  ],
+  "quarantined": 0,
+  "outcome": "failed",
+  "error": "模型调用未完成",
+  "durationMs": 3565,
+  "tools": [],
+  "elpis": {}
+ },
+ {
   "id": "ai-infra-20261221T084121Z",
   "at": "2026-12-21T08:41:21.295Z",
   "signals": [
