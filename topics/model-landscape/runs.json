@@ -1,5 +1,272 @@
 [
  {
+  "id": "model-landscape-20261221T080607Z",
+  "at": "2026-12-21T08:06:07.382Z",
+  "signals": [
+   {
+    "itemId": "1cee8dcd96d81e8bf6",
+    "title": "尊界刹车踏板断裂调查结果公布，江汽集团发表声明致歉；Anthropic 扩大对 Claude 安全限制措施；Kimi 首款 Flash 模型曝光",
+    "url": "https://www.geekpark.net/news/375659"
+   },
+   {
+    "itemId": "9f7c14aa01d39f08a6",
+    "title": "灵溪人工智能与精神健康大会在沪举办 灵溪实验室开源多模态心理大模型",
+    "url": "https://www.jiqizhixin.com/articles/2026-12-21-4"
+   },
+   {
+    "itemId": "b3904550e1214c6e00",
+    "title": "安娜档案馆落幕了，它曾是所有大模型的书库",
+    "url": "https://www.geekpark.net/news/375713"
+   },
+   {
+    "itemId": "ca068ec750e4a3adfd",
+    "title": "怎么看美国参议院通过新一轮对华 AI 管制法案，除了限制芯片、光刻机和海外算力，连大模型蒸馏也要管了？",
+    "url": "https://www.zhihu.com/question/2118289364606363113"
+   },
+   {
+    "itemId": "fea110075e72245676",
+    "title": "Introducing GLM 5.4 on Amazon Bedrock",
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/"
+   },
+   {
+    "itemId": "8ec5d68ec0070201a8",
+    "title": "Kimi K3.1 Pro is now available in GitHub Copilot",
+    "url": "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/"
+   },
+   {
+    "itemId": "a2f60a743a21ed4fd9",
+    "title": "GPT-6.3 Astra 支持直接理解音频和视频",
+    "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+   },
+   {
+    "itemId": "d25395b66a4a93d084",
+    "title": "Qwen Code Release v0.30.0",
+    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0"
+   }
+  ],
+  "quarantined": 0,
+  "outcome": "updated",
+  "summary": "本轮新增 OpenAI 官方证据：GPT-6.3 Astra 在中等档位下实现「最高分+最低单任务成本」的双重领先，并明确强调其为「迄今最快前沿模型」；同时在代码迁移、工程建模、音视频理解等垂直能力上取得显著突破。这强化了 J1 关于「竞争重心转向单位任务成本与端到端耗时」的核心判断，且将「智能指数增幅有限」修正为「能力提升具象化、多维落地」。J2 未获新证据支撑或挑战，保持低置信度活跃状态。",
+  "evidence": [
+   "E98b15d8ff9",
+   "Ee0e5f7f2a1",
+   "E952b1efe8f"
+  ],
+  "applied": [
+   {
+    "kind": "judgment",
+    "target": "J1",
+    "type": "reinforced",
+    "evolution": "V5"
+   },
+   {
+    "kind": "fact",
+    "target": "F7",
+    "type": "added"
+   },
+   {
+    "kind": "fact",
+    "target": "F8",
+    "type": "added"
+   },
+   {
+    "kind": "fact",
+    "target": "F9",
+    "type": "added"
+   },
+   {
+    "kind": "blindSpot",
+    "type": "added"
+   },
+   {
+    "kind": "blindSpot",
+    "type": "added"
+   },
+   {
+    "kind": "blindSpot",
+    "type": "added"
+   },
+   {
+    "kind": "question",
+    "target": "Q10",
+    "type": "added"
+   },
+   {
+    "kind": "question",
+    "target": "Q11",
+    "type": "added"
+   },
+   {
+    "kind": "question",
+    "target": "Q12",
+    "type": "added"
+   }
+  ],
+  "rejected": [],
+  "review": "unavailable",
+  "durationMs": 46414,
+  "tools": [
+   {
+    "tool": "recall_cognition",
+    "section": "judgment"
+   },
+   {
+    "tool": "recall_cognition",
+    "section": "judgment"
+   },
+   {
+    "tool": "search_signals",
+    "query": "GLM 5.4 benchmark"
+   },
+   {
+    "tool": "search_signals",
+    "query": "Kimi K3.1 Pro benchmark"
+   },
+   {
+    "tool": "search_external",
+    "query": "GLM 5.4 benchmark evaluation"
+   },
+   {
+    "tool": "search_external",
+    "query": "Kimi K3.1 Pro benchmark"
+   },
+   {
+    "tool": "read_source",
+    "ref": "S5"
+   },
+   {
+    "tool": "read_source",
+    "ref": "S6"
+   },
+   {
+    "tool": "read_source",
+    "ref": "S7"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S7"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S7"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S7"
+   }
+  ],
+  "usage": {
+   "inputTokens": 46754,
+   "outputTokens": 1787,
+   "totalTokens": 48541
+  },
+  "elpis": {
+   "research": "53c51913-db1d-4546-bcff-7c90f5b73504",
+   "steps": [
+    {
+     "type": "plan",
+     "iteration": 1
+    },
+    {
+     "type": "skill",
+     "iteration": 1,
+     "name": "recall_cognition",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 1,
+     "name": "recall_cognition",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 1,
+     "name": "search_signals",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 1,
+     "name": "search_signals",
+     "ok": true
+    },
+    {
+     "type": "plan",
+     "iteration": 2
+    },
+    {
+     "type": "skill",
+     "iteration": 2,
+     "name": "read_source",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 2,
+     "name": "search_external",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 2,
+     "name": "search_external",
+     "ok": true
+    },
+    {
+     "type": "plan",
+     "iteration": 3
+    },
+    {
+     "type": "skill",
+     "iteration": 3,
+     "name": "read_source",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 3,
+     "name": "read_source",
+     "ok": true
+    },
+    {
+     "type": "plan",
+     "iteration": 4
+    },
+    {
+     "type": "skill",
+     "iteration": 4,
+     "name": "record_evidence",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 4,
+     "name": "record_evidence",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 4,
+     "name": "record_evidence",
+     "ok": true
+    },
+    {
+     "type": "plan",
+     "iteration": 5
+    },
+    {
+     "type": "final",
+     "iteration": 5
+    }
+   ],
+   "assertions": {
+    "pass": true
+   },
+   "review": "a0c3068d-5fe0-4638-b83a-54b4e1fccff8"
+  }
+ },
+ {
   "id": "model-landscape-20261220T185643Z",
   "at": "2026-12-20T18:56:43.254Z",
   "signals": [

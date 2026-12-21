@@ -253,5 +253,86 @@
    "ageDays": 3,
    "stale": false
   }
+ },
+ {
+  "id": "E98b15d8ff9",
+  "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+  "title": "GPT-6.3 Astra 支持直接理解音频和视频",
+  "sourceName": "OpenAI",
+  "tier": "official",
+  "independence": "openai.com",
+  "publishedAt": "2026-12-10T16:00:00.000Z",
+  "quote": "At medium effort, a setting people more commonly use for day-to-day work, GPT‑6.3 Astra achieves the highest scores and the lowest cost per task across key benchmarks.",
+  "claim": "GPT-6.3 Astra 在中等努力档位下，在多个关键基准上同时取得最高分与最低单任务成本。",
+  "kind": "fact",
+  "relations": [
+   {
+    "judgment": "J1",
+    "stance": "supports"
+   }
+  ],
+  "via": "signal",
+  "itemId": "a2f60a743a21ed4fd9",
+  "recordedAt": "2026-12-21T08:06:07.382Z",
+  "runId": "model-landscape-20261221T080607Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 10,
+   "stale": false
+  }
+ },
+ {
+  "id": "Ee0e5f7f2a1",
+  "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+  "title": "GPT-6.3 Astra 支持直接理解音频和视频",
+  "sourceName": "OpenAI",
+  "tier": "official",
+  "independence": "openai.com",
+  "publishedAt": "2026-12-10T16:00:00.000Z",
+  "quote": "GPT‑6.3 Astra sets a new high of 89.6% on the Vals AI Code Migration (opens in a new window) benchmark, which measures how well models can rewrite programs in another language without changing how they work.",
+  "claim": "GPT-6.3 Astra 在 Vals AI Code Migration 基准上达到 89.6% 的新高分，该基准衡量跨语言程序重写能力。",
+  "kind": "fact",
+  "relations": [
+   {
+    "judgment": "J1",
+    "stance": "supports"
+   }
+  ],
+  "via": "signal",
+  "itemId": "a2f60a743a21ed4fd9",
+  "recordedAt": "2026-12-21T08:06:07.382Z",
+  "runId": "model-landscape-20261221T080607Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 10,
+   "stale": false
+  }
+ },
+ {
+  "id": "E952b1efe8f",
+  "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+  "title": "GPT-6.3 Astra 支持直接理解音频和视频",
+  "sourceName": "OpenAI",
+  "tier": "official",
+  "independence": "openai.com",
+  "publishedAt": "2026-12-10T16:00:00.000Z",
+  "quote": "We’re increasing GPT-6.3 Astra usage by 3x compared to GPT-6.2 Astra for ChatGPT Plus, Pro, and Business users to put our frontier model within reach of more people, for more of their work. And in the API, we’re increasing the speeds at which we serve both standard and fast modes by 25%, making GPT-6.3 Astra our fastes",
+  "claim": "OpenAI 将 GPT-6.3 Astra 的调用量提升至前代的三倍，并将 API 服务速度提升 25%，称其为迄今最快的前沿模型。",
+  "kind": "fact",
+  "relations": [
+   {
+    "judgment": "J1",
+    "stance": "supports"
+   }
+  ],
+  "via": "signal",
+  "itemId": "a2f60a743a21ed4fd9",
+  "recordedAt": "2026-12-21T08:06:07.382Z",
+  "runId": "model-landscape-20261221T080607Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 10,
+   "stale": false
+  }
  }
 ]

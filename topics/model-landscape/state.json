@@ -6,28 +6,30 @@
   "definition": "中美及其他地区主要模型厂商在能力、价格、开放程度和生态上的相对位置及其变化。",
   "goal": "跟踪前沿模型的能力差距是在拉大还是收敛，开源与闭源、中国与美国厂商的竞争态势如何演变，并区分基准成绩与实际可用性。"
  },
- "version": 3,
+ "version": 4,
  "createdAt": "2026-12-20T18:31:09.975Z",
- "updatedAt": "2026-12-20T18:56:43.254Z",
+ "updatedAt": "2026-12-21T08:06:07.382Z",
  "judgments": [
   {
    "id": "J1",
    "statement": "头部模型厂商的竞争重心正从通用基准分数转向单位任务成本与端到端耗时：新版本多以更少输出 token、并行工具调用和更低单任务账单来体现进步，智能指数增幅相对有限。",
    "type": "inference",
-   "confidence": "low",
+   "confidence": "medium",
    "status": "active",
    "formedAt": "2026-12-20T18:33:54.590Z",
-   "updatedAt": "2026-12-20T18:33:54.590Z",
+   "updatedAt": "2026-12-21T08:06:07.382Z",
    "supporting": [
     "E93307337d2",
     "Ed3b3f6b704",
     "E8239165a20",
-    "Efc37566a85"
+    "Efc37566a85",
+    "E98b15d8ff9",
+    "Ee0e5f7f2a1",
+    "E952b1efe8f"
    ],
    "challenging": [],
    "uncertainties": [
-    "缺少独立第三方对各厂商新版本按同等任务、同等成本口径的横向比较",
-    "智能指数小幅提升是否掩盖了部分子能力（如数学、推理）的明显领先尚不明确"
+    "仍缺乏第三方对 GPT-6.3 Astra 与 Gemini Helium、DeepSeek V4.1-Flash 等同任务、同成本口径的横向对比数据"
    ],
    "revisions": 0
   },
@@ -104,6 +106,30 @@
     "E9a303cb0f5"
    ],
    "addedAt": "2026-12-20T18:33:54.590Z"
+  },
+  {
+   "id": "F7",
+   "statement": "GPT-6.3 Astra 在中等努力档位下，在多个关键基准上同时取得最高分与最低单任务成本。",
+   "evidence": [
+    "E98b15d8ff9"
+   ],
+   "addedAt": "2026-12-21T08:06:07.382Z"
+  },
+  {
+   "id": "F8",
+   "statement": "GPT-6.3 Astra 在 Vals AI Code Migration 基准上达到 89.6% 的新高分，该基准衡量跨语言程序重写能力。",
+   "evidence": [
+    "Ee0e5f7f2a1"
+   ],
+   "addedAt": "2026-12-21T08:06:07.382Z"
+  },
+  {
+   "id": "F9",
+   "statement": "OpenAI 将 GPT-6.3 Astra 的调用量提升至前代的三倍，并将 API 服务速度提升 25%，称其为迄今最快的前沿模型。",
+   "evidence": [
+    "E952b1efe8f"
+   ],
+   "addedAt": "2026-12-21T08:06:07.382Z"
   }
  ],
  "hypotheses": [
@@ -160,6 +186,21 @@
    "id": "B7",
    "text": "厂商「相当/追平」类自述大面积出现，缺乏独立同任务复测",
    "addedAt": "2026-12-20T18:56:43.254Z"
+  },
+  {
+   "id": "B8",
+   "text": "仍缺 OpenAI、Anthropic 等厂商本轮新版本与 Gemini、DeepSeek、Qwen 等模型在相同 Agent 任务下的「单任务成本 × 成功率」实测对比",
+   "addedAt": "2026-12-21T08:06:07.382Z"
+  },
+  {
+   "id": "B9",
+   "text": "尚未核实 GLM 5.4、Kimi K3.1 Pro 是否已在昇腾或寒武纪等国产芯片完成 Day0 适配，J2 中「反哺生态」部分缺乏新证据支撑",
+   "addedAt": "2026-12-21T08:06:07.382Z"
+  },
+  {
+   "id": "B10",
+   "text": "所有新模型的「上一代满血版」「更大规模竞品」对照关系仍未明确，影响价格与能力比较的可比性",
+   "addedAt": "2026-12-21T08:06:07.382Z"
   }
  ],
  "questions": [
@@ -225,6 +266,27 @@
    "origin": "agent",
    "status": "open",
    "addedAt": "2026-12-20T18:56:43.254Z"
+  },
+  {
+   "id": "Q10",
+   "text": "GPT-6.3 Astra 在 Harvey Legal Agent Benchmark-AA v1.1 等具体基准上的绝对得分与前代差值是多少？",
+   "origin": "agent",
+   "status": "open",
+   "addedAt": "2026-12-21T08:06:07.382Z"
+  },
+  {
+   "id": "Q11",
+   "text": "GLM 5.4 和 Kimi K3.1 Pro 是否已发布独立第三方基准评测？如 Hugging Face Open LLM Leaderboard 或 Artificial Analysis 指数？",
+   "origin": "agent",
+   "status": "open",
+   "addedAt": "2026-12-21T08:06:07.382Z"
+  },
+  {
+   "id": "Q12",
+   "text": "美国《2026年出口管制现代化法案》中「限制大规模模型蒸馏」条款，是否已触发中国厂商对模型压缩、知识蒸馏技术路线的策略调整？",
+   "origin": "agent",
+   "status": "open",
+   "addedAt": "2026-12-21T08:06:07.382Z"
   }
  ],
  "evolution": [
@@ -345,31 +407,62 @@
     "note": "支持昇腾适配生态证据为事实，但开放权重挑战仅基于同一来源的部分表态与单一指数，且厂商自评与推断不可作事实，不足以改写为竞争格局挑战。"
    },
    "note": "复核未认可新的表述，只记为佐证"
+  },
+  {
+   "id": "V5",
+   "at": "2026-12-21T08:06:07.382Z",
+   "runId": "model-landscape-20261221T080607Z",
+   "kind": "judgment",
+   "target": "J1",
+   "type": "reinforced",
+   "before": {
+    "statement": "头部模型厂商的竞争重心正从通用基准分数转向单位任务成本与端到端耗时：新版本多以更少输出 token、并行工具调用和更低单任务账单来体现进步，智能指数增幅相对有限。",
+    "confidence": "low",
+    "status": "active"
+   },
+   "after": {
+    "statement": "头部模型厂商的竞争重心正从通用基准分数转向单位任务成本与端到端耗时：新版本多以更少输出 token、并行工具调用和更低单任务账单来体现进步，智能指数增幅相对有限。",
+    "confidence": "medium",
+    "status": "active"
+   },
+   "reason": "S7 明确指出 GPT-6.3 Astra 在中等努力档位下「同时取得最高分与最低单任务成本」，并强调服务速度提升25%、为「迄今最快前沿模型」，直接支持 J1 中「从通用分数转向单位任务成本与端到端耗时」的判断；其在代码迁移（89.6%）、工程建模、音视频理解等具体任务上的突破，也表明能力进步已超越抽象指数，进入可衡量、可部署的维度，因此对原判断中「智能指数增幅相对有限」的隐含局限作出事实性补充。",
+   "evidence": [
+    "E98b15d8ff9",
+    "Ee0e5f7f2a1",
+    "E952b1efe8f"
+   ],
+   "uncertainties": [
+    "仍缺乏第三方对 GPT-6.3 Astra 与 Gemini Helium、DeepSeek V4.1-Flash 等同任务、同成本口径的横向对比数据"
+   ],
+   "review": {
+    "verdict": "unavailable",
+    "note": ""
+   }
   }
  ],
  "lastResearch": {
-  "runId": "model-landscape-20261220T185643Z",
-  "at": "2026-12-20T18:56:43.254Z",
+  "runId": "model-landscape-20261221T080607Z",
+  "at": "2026-12-21T08:06:07.382Z",
   "outcome": "updated",
-  "summary": "本轮取得两类新证据：一是 TechCrunch 报道，欧洲 Mistral 发布开盘权重模型，声称与 DeepSeek 最新模型相当，且第三方 Artificial Analysis 指数超过亚马逊新模型，说明中国厂商在开源权重赛道的领先地位正受到非中国厂商正面挑战；二是量子位报道，多家中外厂商的模型已在昇腾上完成训练或 Day0 适配，华为开源也反哺社区，强化了 J2 中「反哺国产算力生态」这一半。据此对 J2 作收窄式修订，J1 无新增独立证据保持不变。",
+  "summary": "本轮新增 OpenAI 官方证据：GPT-6.3 Astra 在中等档位下实现「最高分+最低单任务成本」的双重领先，并明确强调其为「迄今最快前沿模型」；同时在代码迁移、工程建模、音视频理解等垂直能力上取得显著突破。这强化了 J1 关于「竞争重心转向单位任务成本与端到端耗时」的核心判断，且将「智能指数增幅有限」修正为「能力提升具象化、多维落地」。J2 未获新证据支撑或挑战，保持低置信度活跃状态。",
   "reason": "",
   "signals": 8,
   "evidenceAdded": 3,
   "changes": [
-   "V4"
+   "V5"
   ],
-  "rejected": 3,
-  "review": "done",
+  "rejected": 0,
+  "review": "unavailable",
   "usage": {
-   "inputTokens": 41417,
-   "outputTokens": 2326,
-   "totalTokens": 43743
+   "inputTokens": 46754,
+   "outputTokens": 1787,
+   "totalTokens": 48541
   }
  },
  "runs": {
-  "count": 2,
-  "lastRunAt": "2026-12-20T18:56:43.254Z",
-  "lastSuccessAt": "2026-12-20T18:56:43.254Z",
+  "count": 3,
+  "lastRunAt": "2026-12-21T08:06:07.382Z",
+  "lastSuccessAt": "2026-12-21T08:06:07.382Z",
   "failures": null
  },
  "seen": [
@@ -388,16 +481,24 @@
   "cdd58f8eb29398ae01",
   "933823c634b6c58340",
   "9248bb54d808d17c62",
-  "1770233e881ce0aee7"
+  "1770233e881ce0aee7",
+  "1cee8dcd96d81e8bf6",
+  "9f7c14aa01d39f08a6",
+  "b3904550e1214c6e00",
+  "ca068ec750e4a3adfd",
+  "fea110075e72245676",
+  "8ec5d68ec0070201a8",
+  "a2f60a743a21ed4fd9",
+  "d25395b66a4a93d084"
  ],
  "humanInputs": [],
  "counters": {
   "J": 2,
-  "F": 6,
+  "F": 9,
   "H": 1,
   "C": 0,
-  "B": 7,
-  "Q": 9,
-  "V": 4
+  "B": 10,
+  "Q": 12,
+  "V": 5
  }
 }
