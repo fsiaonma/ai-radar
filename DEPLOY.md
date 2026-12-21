@@ -4,17 +4,17 @@
 
 ## 首次启用
 
-1. 在有仓库管理权限的个人或组织账号下创建一个名为 `ai-radar` 的空仓库，默认分支为 `main`。不勾选 README 等初始化文件。
+1. 在有仓库管理权限的个人或组织账号下创建一个名为 `elpis-radar` 的空仓库，默认分支为 `main`。不勾选 README 等初始化文件。
 2. 将完整源码推到新仓库。保留隐藏目录 `.github`，工作流位于 [update-news.yml](.github/workflows/update-news.yml)。如果从 ZIP 开始，可在解压后含有 `package.json` 的目录使用下方命令。把 `OWNER` 替换为仓库所有者。
 3. 在仓库设置中的 **Pages → Build and deployment → Source** 选择 **GitHub Actions**。检查组织策略允许使用 GitHub 官方 Actions、写入数据分支和部署 Pages。不要选用从分支直接发布 HTML 的模式。
-4. 在 **Actions → AI Radar** 查看首次运行。如果首次推送时尚未启用 Pages，启用后再使用 **Run workflow** 选择 `main`。成功后打开部署任务提供的地址，通常为 `https://OWNER.github.io/ai-radar/`。
+4. 在 **Actions → AI Radar** 查看首次运行。如果首次推送时尚未启用 Pages，启用后再使用 **Run workflow** 选择 `main`。成功后打开部署任务提供的地址，通常为 `https://OWNER.github.io/elpis-radar/`。
 5. 在「信息源」页确认最近成功时间和来源计数。网页的「检查更新」读取云端已经发布的数据。仓库管理员可在 Actions 手动发起新的一轮采集。
 
 ```sh
 git init -b main
 git add .github .gitignore README.md DEPLOY.md package.json package-lock.json app config/config.default.js config/research.json config/research-input.json config/topics tsconfig.json data/curated.json data/seed.json data/trending-seed.json data/cognition-seed lib public scripts server.mjs update.mjs test '启动 AI Radar.command'
 git commit -m "Set up AI Radar and scheduled Pages deployment"
-git remote add origin git@github.com:OWNER/ai-radar.git
+git remote add origin git@github.com:OWNER/elpis-radar.git
 git push -u origin main
 ```
 

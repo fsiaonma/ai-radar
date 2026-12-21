@@ -1,6 +1,6 @@
 # AI Radar
 
-[今日精选](https://fsiaonma.github.io/ai-radar/#daily) · [最新资讯](https://fsiaonma.github.io/ai-radar/#home) · [趋势洞察](https://fsiaonma.github.io/ai-radar/#insight) · [开源热榜](https://fsiaonma.github.io/ai-radar/#trending) · [技术雷达](https://fsiaonma.github.io/ai-radar/#radar) · [运行记录](https://github.com/fsiaonma/ai-radar/actions/workflows/update-news.yml) · [认知快照 JSON](https://fsiaonma.github.io/ai-radar/cognition.json)
+[今日精选](https://fsiaonma.github.io/elpis-radar/#daily) · [最新资讯](https://fsiaonma.github.io/elpis-radar/#home) · [趋势洞察](https://fsiaonma.github.io/elpis-radar/#insight) · [开源热榜](https://fsiaonma.github.io/elpis-radar/#trending) · [技术雷达](https://fsiaonma.github.io/elpis-radar/#radar) · [运行记录](https://github.com/fsiaonma/elpis-radar/actions/workflows/update-news.yml) · [认知快照 JSON](https://fsiaonma.github.io/elpis-radar/cognition.json)
 
 AI Radar 是基于 [Elpis](https://github.com/fsiaonma/elpis) 的 AI 行业认知引擎，面向开发者，尤其是正在转向 AI 应用开发的程序员。它仍然每小时采集 54 个来源的资讯、出日报和热榜，但这些资讯现在是原料：每个长期议题由一个 Topic Agent 负责，它读新资讯、核对原文、和自己已有的判断对比，只在证据足够时更新认知，并把每次变化连同证据记录下来。
 
@@ -80,7 +80,7 @@ AI Radar 是基于 [Elpis](https://github.com/fsiaonma/elpis) 的 AI 行业认�
 
 ### 每日研究简报
 
-简报显示在[趋势洞察](https://fsiaonma.github.io/ai-radar/#insight)的顶部，每天北京时间 08:00 后最多自动生成一份，当天之后完成的研究计入下一份。顶部是一行不超过二十个字的短标题和两三句解释，右上角的下拉框切换日期。「近期变化」直接展示，当期有新判断或新事实的议题各占一条，编辑漏写的议题由程序用该议题的原始记录补上。得到验证的判断、需要重新审视的判断、争议和待思考的问题放在「简报的其余内容」里，默认展开，可以折叠，没有内容的栏目不显示。与程序员职业相关的启示显示在「AI 时代程序员的职业出路」议题页。旧的 `#brief` 链接会打开趋势洞察。
+简报显示在[趋势洞察](https://fsiaonma.github.io/elpis-radar/#insight)的顶部，每天北京时间 08:00 后最多自动生成一份，当天之后完成的研究计入下一份。顶部是一行不超过二十个字的短标题和两三句解释，右上角的下拉框切换日期。「近期变化」直接展示，当期有新判断或新事实的议题各占一条，编辑漏写的议题由程序用该议题的原始记录补上。得到验证的判断、需要重新审视的判断、争议和待思考的问题放在「简报的其余内容」里，默认展开，可以折叠，没有内容的栏目不显示。与程序员职业相关的启示显示在「AI 时代程序员的职业出路」议题页。旧的 `#brief` 链接会打开趋势洞察。
 
 素材只有各议题当期真实发生的认知变化和新登记的事实。简报编辑 Agent 写出的每一句都必须引用素材编号，引用不存在、类型不符或数字对不上的句子会被丢弃，栏目没有合格内容时留空。标题和解释里的数字同样要能在素材中找到。没有模型时按素材直接汇编。
 
@@ -187,7 +187,7 @@ GitHub Actions 计划在每小时整点和半点采集资讯，去重后将变�
 
 ## 在哪里看就业分析
 
-打开趋势洞察里的议题[「AI 时代程序员的职业出路」](https://fsiaonma.github.io/ai-radar/#topic/programmer-career)。页面先给出这个议题的结论，接着是「程序员就业趋势」：招聘数据、工作与求职解读，以及前端、后端、客户端、测试、架构和 AI 应用的分岗建议。报告按期生成，引用当期今日精选的报道，可以在报告上方切换期数。今日精选里每期只保留一行入口。点击今日精选的「下载精选」仍可保存包含就业部分的完整 Markdown 报告。分享某期可用 `#topic/programmer-career/career/YYYY-MM-DD`，旧的 `#daily/YYYY-MM-DD/career` 和 `#daily/YYYY-MM-DD/roles` 会跳转过去。
+打开趋势洞察里的议题[「AI 时代程序员的职业出路」](https://fsiaonma.github.io/elpis-radar/#topic/programmer-career)。页面先给出这个议题的结论，接着是「程序员就业趋势」：招聘数据、工作与求职解读，以及前端、后端、客户端、测试、架构和 AI 应用的分岗建议。报告按期生成，引用当期今日精选的报道，可以在报告上方切换期数。今日精选里每期只保留一行入口。点击今日精选的「下载精选」仍可保存包含就业部分的完整 Markdown 报告。分享某期可用 `#topic/programmer-career/career/YYYY-MM-DD`，旧的 `#daily/YYYY-MM-DD/career` 和 `#daily/YYYY-MM-DD/roles` 会跳转过去。
 
 - **岗位观察** 来自 [Ashby 公开职位接口](https://developers.ashbyhq.com/docs/public-job-posting-api)。采集 OpenAI、Perplexity、Cohere、ElevenLabs、Notion、Supabase、Replit 和 Ramp 的公开在招公告。按职位标题匹配六类方向，按链接去重，同一公告只归一类。按北京时间统计截至出刊前一天的近 7 天、此前 7 天与近 30 天，以最近一次发布时间为准。含重发，不含已下架和无法归类的职位，0 表示未匹配到。不能由此推断新增录用人数或中国市场走势。
 - **国内样本** 读取腾讯、阿里巴巴、网易、字节跳动、米哈游与拼多多（公开校招池）等官网列表接口，并预留唯品会、虎牙、欢聚时代入口；按中文职位标题归入六类方向。有更新时间的岗位按最近一次更新统计，米哈游仅统计当前在招列表。与海外表分开展示，不能代表国内全行业。
@@ -198,7 +198,7 @@ GitHub Actions 计划在每小时整点和半点采集资讯，去重后将变�
 
 - **今日精选** 是默认首页。每天北京时间 08:00 后首轮成功采集出刊，覆盖昨日 08:00（含）至今日 08:00（不含）。只有日期的新闻归入次日早刊。首次从现有数据回填最近 7 天，以主题、来源多样性和推荐分选出最多 8 条，同一来源最多 2 条，保留 30 期。新版日期为出刊日，旧版保留自然日标签。点击标题看原文，选择日期可回看和下载当期 Markdown。已出刊的选题保持不变。缺少中文解读时沿用原文，没有合适条目时跳过出刊。
 - **开源热榜** 每个自然小时首次运行读取 [GitHub Trending 日榜](https://github.com/trending?since=daily)，最多保留最近 24 小时的 24 次成功记录。上次采集失败时保留原榜并在下一轮重试，缺失的小时不补造数据。最新榜单的默认视图置顶 [Elpis](https://github.com/fsiaonma/elpis)，仅在项目实际入榜时显示排名与星标。筛选、手动排序和历史榜单沿用原始数据。排名与今日新增星标取自 GitHub，较上次的变化为两次成功采集时的总星标差，首次出现时显示「—」。AI 筛选基于项目名和简介关键词，可能有误差。
-- 通过 `#daily/YYYY-MM-DD` 可以直达某一期，静态文件存放于 `news/YYYY-MM/ai-news-YYYY-MM-DD.md`。[Markdown 索引](https://fsiaonma.github.io/ai-radar/news/index.md)包含所有可下载的期数。最新 JSON 里的 `daily`、`trending` 和 `trendHistory` 分别对应日报、最近一次榜单和先前采集的榜单。
+- 通过 `#daily/YYYY-MM-DD` 可以直达某一期，静态文件存放于 `news/YYYY-MM/ai-news-YYYY-MM-DD.md`。[Markdown 索引](https://fsiaonma.github.io/elpis-radar/news/index.md)包含所有可下载的期数。最新 JSON 里的 `daily`、`trending` 和 `trendHistory` 分别对应日报、最近一次榜单和先前采集的榜单。
 
 ## 打开本机网站
 

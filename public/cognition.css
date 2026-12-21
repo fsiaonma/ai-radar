@@ -563,4 +563,5 @@
   .tools .iconbtn { width: 30px; }
   .tools .search { width: clamp(78px, 100vw - 259px, 170px); }
   .tools .search input { min-width: 0; }
+  .tools #repo-link { display: none; }
 }
