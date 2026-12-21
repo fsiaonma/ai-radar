@@ -194,24 +194,34 @@ const cognition = (() => {
     const brief = data.briefs.find((b) => b.date === date) || data.briefs[0];
     const part = (key) => brief?.sections?.[key] || [];
     const more = MORE.filter(([key]) => part(key).length);
+    const headline = brief?.headline || list.length + ' 个议题正在被持续研究';
+    // Say where the changes really come from: one busy topic can account for all of them.
+    const sources = [...new Set(part('changes').flatMap((item) => item.refs.map((r) => r.topic)))].filter(find);
+    const origin =
+      sources.length > 1
+        ? '来自 ' + sources.length + ' 个议题的最新研究'
+        : sources.length
+          ? '本期均来自「' + find(sources[0]).title + '」'
+          : '';
     return `<section class="cg-hero">
         <p class="cg-eyebrow">趋势洞察${brief ? ' · ' + esc(brief.date) + ' 简报' : ''}</p>
-        <h1>${esc(brief?.headline || list.length + ' 个议题正在被持续研究')}</h1>
-        <p>AI 每天阅读新资讯，更新对 ${list.length} 个长期议题的判断。这里先给结论，依据和研究过程可以展开查看。</p>
+        <h1 class="cg-headline" title="${esc(headline)}">${esc(headline)}</h1>
+        ${brief?.summary ? `<p class="cg-summary">${esc(brief.summary)}</p>` : ''}
+        <p class="cg-note">AI 每天阅读新资讯，更新对 ${list.length} 个长期议题的判断。这里先给结论，依据和研究过程可以展开查看。</p>
         <p class="cg-foot"><span>更新于 ${when(data.generatedAt)}</span>
           ${brief ? `<a href="briefs/${esc(brief.date)}.md" ${external}>下载简报</a>` : ''}</p>
         ${
-          data.briefs.length > 1
-            ? `<p class="cg-dates">${data.briefs
+          brief
+            ? `<p class="cg-dates"><span>历史简报</span>${data.briefs
                 .map(
                   (b) =>
                     `<a href="#insight/${esc(b.date)}"${b === brief ? ' class="current"' : ''}>${esc(b.date.slice(5))}</a>`,
                 )
-                .join('')}</p>`
+                .join('')}${data.briefs.length > 1 ? '' : '<span>每天 08:00 后新增一份，之后可在这里切换</span>'}</p>`
             : ''
         }
       </section>
-      ${part('changes').length ? block('近期变化', '来自各议题最新一轮研究', briefItems(part('changes'))) : ''}
+      ${part('changes').length ? block('近期变化', origin, briefItems(part('changes'))) : ''}
       ${block(
         '长期议题',
         '点开看结论和依据',

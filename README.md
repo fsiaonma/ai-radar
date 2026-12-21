@@ -48,7 +48,7 @@ AI Radar 是基于 [Elpis](https://github.com/fsiaonma/elpis) 的 AI 行业认�
 
 ### 议题
 
-内置五个议题，配置在 [config/topics](config/topics)：AI 时代程序员的职业出路、AI Coding 与软件工程范式演进、AI Agent 技术与工程体系演进、全球大模型能力与竞争格局、AI 原生应用与商业模式演进。
+内置六个议题，配置在 [config/topics](config/topics)：AI 时代程序员的职业出路、AI Coding 与软件工程范式演进、AI Agent 技术与工程体系演进、全球大模型能力与竞争格局、AI 原生应用与商业模式演进、AI 基础设施与算力成本演进。
 
 新增议题只需要在该目录加一个 JSON 文件，不改代码。构建时 [topic-agents.mjs](scripts/topic-agents.mjs) 为每个文件生成一个 Elpis Agent。
 
@@ -80,9 +80,9 @@ AI Radar 是基于 [Elpis](https://github.com/fsiaonma/elpis) 的 AI 行业认�
 
 ### 每日研究简报
 
-简报显示在[趋势洞察](https://fsiaonma.github.io/ai-radar/#insight)的顶部，每天北京时间 08:00 后最多自动生成一份。标题和「近期变化」直接展示，得到验证的判断、需要重新审视的判断、争议和待思考的问题收在「简报的其余内容」里，没有内容的栏目不显示。与程序员职业相关的启示显示在「AI 时代程序员的职业出路」议题页。旧的 `#brief` 链接会打开趋势洞察。
+简报显示在[趋势洞察](https://fsiaonma.github.io/ai-radar/#insight)的顶部，每天北京时间 08:00 后最多自动生成一份，当天之后完成的研究计入下一份，历史简报可按日期切换。顶部是一行不超过二十个字的短标题和两三句解释。「近期变化」直接展示，有多个议题发生变化时同一议题最多占两条，小标题写明这些变化实际来自几个议题。得到验证的判断、需要重新审视的判断、争议和待思考的问题收在「简报的其余内容」里，没有内容的栏目不显示。与程序员职业相关的启示显示在「AI 时代程序员的职业出路」议题页。旧的 `#brief` 链接会打开趋势洞察。
 
-素材只有各议题当期真实发生的认知变化和新登记的事实。简报编辑 Agent 写出的每一句都必须引用素材编号，引用不存在、类型不符或数字对不上的句子会被丢弃，栏目没有合格内容时留空。没有模型时按素材直接汇编。
+素材只有各议题当期真实发生的认知变化和新登记的事实。简报编辑 Agent 写出的每一句都必须引用素材编号，引用不存在、类型不符或数字对不上的句子会被丢弃，栏目没有合格内容时留空。标题和解释里的数字同样要能在素材中找到。没有模型时按素材直接汇编。
 
 ### 基于 Elpis
 
@@ -126,7 +126,7 @@ Pages 端按北京时间自然日核算，预算 20 万 Token：精选含就业�
 
 | 要求 | 验证方式 |
 |---|---|
-| 同一 Topic Agent 跨多次运行继承认知 | [cognition-job.test.mjs](test/cognition-job.test.mjs) 用真实的 Elpis 编排和 git 分支模拟多个互不共享磁盘的运行；随项目提供的 [起点数据](data/cognition-seed) 是五个议题两到三轮真实研究的结果 |
+| 同一 Topic Agent 跨多次运行继承认知 | [cognition-job.test.mjs](test/cognition-job.test.mjs) 用真实的 Elpis 编排和 git 分支模拟多个互不共享磁盘的运行；随项目提供的 [起点数据](data/cognition-seed) 是其中五个议题两到三轮真实研究的结果 |
 | 新信息能支持、补充、挑战或推翻已有判断 | [cognition.test.mjs](test/cognition.test.mjs) 覆盖形成、佐证、受到挑战、复核缺席和推翻的完整序列 |
 | 每次变化有证据和可追溯记录 | 发布前 [validateCognition](lib/cognition/publish.mjs) 检查每条演变记录的原因、证据和原判断，缺失则停止发布 |
 | 证据不足时不编造、不强行更新 | 无新证据的改写、找不到出处的数字、非逐字引文都会被拦截，测试中逐一断言 |

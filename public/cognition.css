@@ -19,6 +19,20 @@
   color: var(--body);
   line-height: 1.75;
 }
+/* The brief's title stays on one line. The sentence under it carries the detail. */
+.cg-headline {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cg-hero > .cg-summary {
+  color: var(--ink);
+  font-size: 15.5px;
+}
+.cg-hero > .cg-summary + .cg-note {
+  color: var(--muted);
+  font-size: 13px;
+}
 .cg-hero .pill {
   display: inline-flex;
   margin-top: 10px;
@@ -411,6 +425,11 @@
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 16px !important;
+  align-items: center;
+}
+.cg-dates span {
+  color: var(--muted);
+  font-size: 13px;
 }
 .cg-dates a {
   padding: 3px 10px;
@@ -458,6 +477,10 @@
   }
   .cg-hero h1 {
     font-size: 23px;
+  }
+  /* A phone cannot fit the title on one line, and cutting it would hide the point. */
+  .cg-headline {
+    white-space: normal;
   }
   .cg-detail h1 {
     font-size: 21px;

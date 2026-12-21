@@ -16,6 +16,7 @@ import {
   validateTopic,
   writeCognitionFiles,
 } from '../lib/cognition/index.mjs';
+import { briefMarkdown, digestBrief, editedBrief } from '../lib/cognition/brief.mjs';
 import { defaultSettings } from '../lib/cognition/topics.mjs';
 import { perceive } from '../lib/cognition/perceive.mjs';
 import { findSecrets, injectionRisk, neutralize, redactSecrets } from '../lib/cognition/sanitize.mjs';
@@ -555,6 +556,7 @@ test('the daily brief is assembled only from recorded research', async (t) => {
     return {
       output: JSON.stringify({
         headline: '评审分工出现变化',
+        summary: '一个团队把代码初审交给 Agent，工程师改做验收。目前只有这一个团队的做法。',
         changes: [
           { text: '一个团队让 Agent 先做代码初审。', refs: refs.slice(0, 1) },
           { text: '已有 90% 的公司取消人工评审。', refs: refs.slice(0, 1) },
@@ -577,6 +579,9 @@ test('the daily brief is assembled only from recorded research', async (t) => {
   assert.ok(brief.sections.changes[0].refs[0].evidence.length);
   assert.equal(brief.sections.live.length, 1);
   assert.deepEqual(brief.sections.validated, []);
+  // The title comes with a plain explanation, which the download carries too.
+  assert.match(brief.summary, /工程师改做验收/);
+  assert.match(briefMarkdown(brief), /> 评审分工出现变化\n\n一个团队把代码初审交给 Agent/);
   // One brief a day; a rerun returns it without another model call.
   const again = await runBrief({ dir, topics: [topic], now: start + 2 * HOUR, edit });
   assert.equal(again.generatedAt, brief.generatedAt);
@@ -584,6 +589,46 @@ test('the daily brief is assembled only from recorded research', async (t) => {
   // Without a model the brief is a plain digest of the same records, and with no research there is none.
   const plain = await workspace(t);
   assert.equal(await runBrief({ dir: plain, topics: [topic], now: start }), null);
+});
+
+test('one busy topic cannot fill the brief, and the title is explained without invented figures', () => {
+  const row = (n, topicId, kind) => ({
+    ref: 'M' + n,
+    topic: topicId,
+    topicTitle: '议题 ' + topicId,
+    kind,
+    text: '记录 ' + n,
+    source: { type: 'fact', id: 'F' + n },
+    evidence: ['E' + n],
+  });
+  const material = {
+    rows: [row(1, 'a', 'fact'), row(2, 'a', 'fact'), row(3, 'a', 'change'), row(4, 'b', 'change'), row(5, 'c', 'change')],
+    stats: { runs: 3, updated: 3, noUpdate: 0 },
+    careerTopics: [],
+  };
+  const line = (n) => ({ text: '第 ' + n + ' 条变化。', refs: ['M' + n] });
+  const edited = editedBrief(
+    JSON.stringify({
+      headline: '三个议题同时更新',
+      summary: '已有 90% 的团队采用。',
+      changes: [line(1), line(2), line(3), line(4), line(5)],
+    }),
+    material,
+  );
+  assert.deepEqual(
+    edited.sections.changes.map((c) => c.refs[0].topic),
+    ['a', 'a', 'b', 'c'],
+  );
+  assert.equal(edited.headline, '三个议题同时更新');
+  assert.equal(edited.summary, '', 'a figure found in no record drops the explanation');
+  // When only one topic moved, all of its changes are kept.
+  const single = { ...material, rows: material.rows.slice(0, 3) };
+  assert.equal(editedBrief(JSON.stringify({ changes: [line(1), line(2), line(3)] }), single).sections.changes.length, 3);
+  // Without a model, the digest takes turns between topics instead of reading the first one out.
+  assert.deepEqual(
+    digestBrief(material).sections.changes.map((c) => c.refs[0].topic),
+    ['a', 'b', 'c', 'a', 'a'],
+  );
 });
 
 test('the reader shows judgments, evidence and history from the snapshot alone and escapes external text', async (t) => {
@@ -629,6 +674,16 @@ test('the reader shows judgments, evidence and history from the snapshot alone a
   // The brief opens the page, the topics follow, and its remaining sections stay folded.
   assert.match(home, /近期变化[\s\S]*形成新判断[\s\S]*长期议题[\s\S]*<details[\s\S]*代码评审流程正在如何变化/);
   assert.match(home, /href="briefs\/2026-12-10\.md"/);
+  // Earlier briefs are reached from the dates under the title, shown from the first brief on.
+  assert.match(home, /历史简报<\/span><a href="#insight\/2026-12-10" class="current">12-10<\/a>/);
+  const later = structuredClone(snapshot);
+  later.briefs.unshift({ ...later.briefs[0], date: '2026-12-11', headline: '第二天' });
+  assert.match(view(later).home('2026-12-10'), /2026-12-10 简报[\s\S]*href="#insight\/2026-12-11">12-11<\/a><a href="#insight\/2026-12-10" class="current">/);
+  // The list of changes names its real origin, and an edited brief explains its title.
+  assert.match(home, /本期均来自「演示议题」/);
+  const explained = structuredClone(snapshot);
+  Object.assign(explained.briefs[0], { headline: '评审分工出现变化', summary: '初审交给 <b>Agent</b>。' });
+  assert.match(view(explained).home(), /class="cg-headline"[^>]*>评审分工出现变化<\/h1>\s*<p class="cg-summary">初审交给 &lt;b&gt;Agent/);
   const page = reader.topic('demo');
   const headings = ['当前结论', '最近变化', '已知事实', '待验证的假设', '争议', '下一步研究方向', '全部变化记录', '研究记录'];
   for (const heading of headings) assert.ok(page.includes(heading), heading);

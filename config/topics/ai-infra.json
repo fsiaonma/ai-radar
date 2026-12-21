@@ -1,0 +1,137 @@
+{
+  "id": "ai-infra",
+  "title": "AI 基础设施与算力成本演进",
+  "definition": "支撑模型训练与推理的芯片、云算力、推理引擎和本地部署方案如何变化，以及这些变化怎样传导到开发者的成本与架构选择。",
+  "goal": "判断推理成本与算力供给的真实走向，哪些部署方式（云端 API、自建推理、端侧与本地）在什么条件下更划算，以及基础设施层的瓶颈在哪里。",
+  "coreQuestions": [
+    "单位推理成本在以什么速度下降，主要来自芯片、引擎优化还是模型变小？",
+    "自建或本地推理在哪些场景已经比调用云端 API 更划算？",
+    "算力供给、芯片出口限制和数据中心建设对模型可用性与价格有什么影响？",
+    "推理引擎与服务框架（如 vLLM、llama.cpp、Ollama）正在向哪些方向收敛？"
+  ],
+  "scope": {
+    "description": "GPU 与 AI 芯片、云算力与数据中心、推理引擎与服务框架、量化与蒸馏、端侧与本地部署、推理定价与成本数据。",
+    "include": [
+      {
+        "term": "gpu",
+        "weight": 2
+      },
+      {
+        "term": "nvidia",
+        "weight": 2
+      },
+      {
+        "term": "英伟达",
+        "weight": 2
+      },
+      {
+        "term": "芯片",
+        "weight": 2
+      },
+      {
+        "term": "算力",
+        "weight": 2
+      },
+      {
+        "term": "数据中心",
+        "weight": 2
+      },
+      {
+        "term": "data center",
+        "weight": 2
+      },
+      {
+        "term": "datacenter",
+        "weight": 2
+      },
+      {
+        "term": "inference",
+        "weight": 1.5
+      },
+      {
+        "term": "推理成本",
+        "weight": 2
+      },
+      {
+        "term": "推理引擎",
+        "weight": 2
+      },
+      {
+        "term": "vllm",
+        "weight": 2
+      },
+      {
+        "term": "ollama",
+        "weight": 2
+      },
+      {
+        "term": "llama.cpp",
+        "weight": 1.5
+      },
+      {
+        "term": "tensorrt",
+        "weight": 2
+      },
+      {
+        "term": "quantiz",
+        "weight": 1.5
+      },
+      {
+        "term": "量化",
+        "weight": 1.5
+      },
+      {
+        "term": "蒸馏",
+        "weight": 1.5
+      },
+      {
+        "term": "on-device",
+        "weight": 2
+      },
+      {
+        "term": "端侧",
+        "weight": 2
+      },
+      {
+        "term": "本地部署",
+        "weight": 2
+      },
+      {
+        "term": "self-host",
+        "weight": 2
+      },
+      {
+        "term": "serving",
+        "weight": 1
+      },
+      {
+        "term": "latency",
+        "weight": 1
+      },
+      {
+        "term": "throughput",
+        "weight": 1
+      },
+      {
+        "term": "tokens per second",
+        "weight": 2
+      },
+      {
+        "term": "云厂商",
+        "weight": 1.5
+      },
+      {
+        "term": "compute",
+        "weight": 1
+      }
+    ],
+    "exclude": ["llama.cpp b"],
+    "minScore": 3,
+    "excludeSources": ["arxiv-cv"]
+  },
+  "cadenceHours": 24,
+  "maxSignals": 8,
+  "priors": [
+    "单位推理成本持续下降，但降幅主要来自模型与引擎优化，而不是芯片价格。"
+  ]
+}
