@@ -1,5 +1,42 @@
 [
  {
+  "id": "programmer-career-20261221T211554Z",
+  "at": "2026-12-21T21:15:54.308Z",
+  "signals": [
+   {
+    "itemId": "7102e0a5f29f00cbe8",
+    "title": "鄞州以场景聚人、以社区留人：探索 AI 时代\"一人公司\"的路径",
+    "url": "https://36kr.com/p/4121281238814980"
+   },
+   {
+    "itemId": "2abd6de9e4f471eeb1",
+    "title": "前谷歌华人女工程师带队、4人9个月干出18万星开源爆款Orca：让Claude和Codex同台组队写代码",
+    "url": "https://www.infoq.cn/article/gEssMDuvMIQ48YmtMrPk"
+   },
+   {
+    "itemId": "3166dc1a22f8cace37",
+    "title": "这回轮到Anthropic被封了！开发者直接「拔网线」，英伟达也下场了",
+    "url": "https://www.jiqizhixin.com/articles/2026-12-21-5"
+   },
+   {
+    "itemId": "0daeba9715b87059fc",
+    "title": "如何看待微软前副总裁，沈向洋院士忠告：AI时代中国孩子们最该学语文与数学，而非英语与编程？",
+    "url": "https://www.zhihu.com/question/2117536488628004251"
+   },
+   {
+    "itemId": "3df4aaf281a1cbc0f6",
+    "title": "对 AI 从业者和研究者来说，2027 年会是好年吗？",
+    "url": "https://www.zhihu.com/question/2111411489743401517"
+   }
+  ],
+  "quarantined": 0,
+  "outcome": "failed",
+  "error": "模型调用未完成",
+  "durationMs": 3884,
+  "tools": [],
+  "elpis": {}
+ },
+ {
   "id": "programmer-career-20261221T203826Z",
   "at": "2026-12-21T20:38:26.479Z",
   "signals": [
