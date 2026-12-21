@@ -628,8 +628,14 @@ test('one busy topic cannot fill the brief, and the title is explained without i
     material,
   );
   assert.deepEqual(
-    edited.sections.changes.map((c) => c.refs[0].topic),
-    ['a', 'a', 'b', 'c'],
+    edited.sections.changes.map((c) => c.text),
+    ['第 1 条变化。', '第 4 条变化。', '第 5 条变化。'],
+  );
+  // A topic the editor left out still gets its line, taken from its own record.
+  const partial = editedBrief(JSON.stringify({ changes: [line(5), line(2)] }), material);
+  assert.deepEqual(
+    partial.sections.changes.map((c) => [c.refs[0].topic, c.text]),
+    [['a', '第 2 条变化。'], ['b', '记录 4'], ['c', '第 5 条变化。']],
   );
   assert.equal(edited.headline, '三个议题同时更新');
   assert.equal(edited.summary, '', 'a figure found in no record drops the explanation');
@@ -683,8 +689,10 @@ test('the reader shows judgments, evidence and history from the snapshot alone a
   assert.match(home, /<h1>本期 1 个议题有新变化<\/h1>/);
   assert.match(home, /href="#topic\/demo"/);
   assert.match(home, /评审正在转向 Agent 初审。/);
-  // The brief opens the page, the topics follow, and its remaining sections stay folded.
-  assert.match(home, /近期变化[\s\S]*形成新判断[\s\S]*长期议题[\s\S]*<details[\s\S]*代码评审流程正在如何变化/);
+  // The brief opens the page, the topics follow, and its remaining sections are open below them.
+  assert.match(home, /近期变化[\s\S]*形成新判断[\s\S]*长期议题[\s\S]*<details class="cg-process" open>[\s\S]*代码评审流程正在如何变化/);
+  // A topic card gives the conclusion, not a score. Confidence is on the topic page.
+  assert.doesNotMatch(home, /置信度/);
   assert.match(home, /href="briefs\/2026-12-10\.md"/);
   // Earlier briefs are reached from the date switch in the corner, shown from the first brief on.
   assert.match(home, /<select class="report-select" id="edition"[^>]*><option value="2026-12-10" selected>2026-12-10 · 最新</);

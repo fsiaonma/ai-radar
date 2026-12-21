@@ -238,7 +238,7 @@ const cognition = (() => {
                   ? `<p class="cg-lead">${esc(j.statement)}</p>`
                   : '<p class="cg-lead cg-none">证据还不够，暂时没有结论。</p>'
               }
-              <p class="cg-foot">${j ? level(j) : ''}<span>${active(t).length} 条结论</span>
+              <p class="cg-foot"><span>${active(t).length} 条结论</span>
                 ${t.id === CAREER && jobs('') ? '<span>含招聘数据与分岗建议</span>' : ''}
                 <span>更新于 ${when(t.updatedAt)}</span></p>
             </a>`;
@@ -247,7 +247,7 @@ const cognition = (() => {
       )}
       ${
         more.length
-          ? `<details class="cg-process"><summary><b>简报的其余内容</b><small>${more
+          ? `<details class="cg-process" open><summary><b>简报的其余内容</b><small>${more
               .map(([key, , short]) => short + ' ' + part(key).length)
               .join(' · ')}</small></summary>
               ${more.map(([key, title]) => block(title, '', briefItems(part(key)))).join('')}
