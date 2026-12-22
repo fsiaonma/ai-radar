@@ -1,5 +1,57 @@
 [
  {
+  "id": "ai-native-apps-20261222T023028Z",
+  "at": "2026-12-22T02:30:28.230Z",
+  "signals": [
+   {
+    "itemId": "5988f1565417ddc654",
+    "title": "融资千万，前 LV 高管跨界造 AI 戒指",
+    "url": "https://www.geekpark.net/news/375732"
+   },
+   {
+    "itemId": "bfdd1be991d54d5634",
+    "title": "一家 20 亿体量的服务公司，如何转型 AI native",
+    "url": "https://www.geekpark.net/news/375702"
+   },
+   {
+    "itemId": "8af5772772b87d1326",
+    "title": "Kara raises $8.2M to cool AI chips with lab-grown diamonds",
+    "url": "https://techcrunch.com/2026/12/14/kara-raises-8-2m-to-cool-ai-chips-with-lab-grown-diamonds/"
+   },
+   {
+    "itemId": "78bcd789126e6784c3",
+    "title": "OpenAI reportedly sees major revenue slowdown",
+    "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/"
+   },
+   {
+    "itemId": "78263f3b82b4e4769d",
+    "title": "Mercor acknowledges customers paused projects after security incident",
+    "url": "https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/"
+   },
+   {
+    "itemId": "f5c3d5d204fca08675",
+    "title": "10天6板国光电器：未从OpenAI公司取得营业收入",
+    "url": "https://36kr.com/newsflashes/4121948092600323"
+   },
+   {
+    "itemId": "c75dcf43a96f1d2931",
+    "title": "如何评价Anthropic 12.21 发布的Opus/Sonnet 5.6？",
+    "url": "https://www.zhihu.com/question/2118554858080954231"
+   },
+   {
+    "itemId": "082a5fa7acbdb2eda7",
+    "title": "36氪首发丨Vesta 创始团队入局AI健康硬件，获红杉、险峰、愉悦等投资",
+    "url": "https://36kr.com/p/4121476587409673"
+   }
+  ],
+  "quarantined": 0,
+  "outcome": "failed",
+  "error": "模型调用未完成",
+  "durationMs": 5,
+  "tools": [],
+  "elpis": {}
+ },
+ {
   "id": "ai-native-apps-20261221T211554Z",
   "at": "2026-12-21T21:15:54.308Z",
   "signals": [
