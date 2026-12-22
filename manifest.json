@@ -3,9 +3,9 @@
  "usage": {
   "date": "2026-12-22",
   "tokens": 54349,
-  "runs": 10
+  "runs": 11
  },
- "updatedAt": "2026-12-22T09:27:00.828Z",
+ "updatedAt": "2026-12-22T09:43:33.775Z",
  "briefs": [
   "2026-12-22",
   "2026-12-21"
@@ -19,8 +19,8 @@
     "reserved": 0
    },
    "news": {
-    "input": 4423,
-    "output": 2535,
+    "input": 5382,
+    "output": 2979,
     "reserved": 0
    },
    "daily": {
@@ -597,6 +597,46 @@
    "6e5697bbf0e313b9ad8b4f8f6405944f9f774fa7ce185d816885f8a9239d5f9f": {
     "title": "SAEarth 利用稀疏表示与 LLM 代理解读地球嵌入向量",
     "summary": "SAEarth 将不可解释的地球嵌入转换为稀疏、可解释表征，结合 LLM 代理增强地理空间信息下游应用可理解性。"
+   },
+   "4a023c3270409d939b27858ba6892269c8ad1995274271228f11b84d8ac5c03a": {
+    "title": "小型语言模型用于患者结局分析",
+    "summary": "研究提出小型语言模型（SLMs）作为移动健康系统基础，以兼顾隐私保护与资源效率。"
+   },
+   "90c3cede4d34713872500a857fec16782f71aa4f346523e59ba3c6e140fba0ef": {
+    "title": "生成式AI削弱自动化事实核查信号",
+    "summary": "生成式AI产出内容语义连贯、内部自洽，导致传统基于判别性信号的事实核查方法失效。"
+   },
+   "c98ccaa1e24ab4315604eeb020dcc84e3bf335a8f7e6da7341d470c6e436d3c3": {
+    "title": "TICK模型实现无词汇预定义的动作识别",
+    "summary": "TICK利用未标注视频进行自接地学习，支持开放世界动作识别，无需预设动作词表。"
+   },
+   "16719812405335b9735b3f3f79c02aa4bf9f298547f6f61e27f3137c35ea48a8": {
+    "title": "Pantin模型从静态姿态预测物体三维运动",
+    "summary": "Pantin通过连续表征预测物体关节运动，解决单帧图像中运动模式歧义问题。"
+   },
+   "4a41f6bbef4ff2bf52e8f6deb8970196aed8040c91a3ba2e57a3e75a9b14cbcc": {
+    "title": "0.8B多模态评估模型支持原子级答案监督",
+    "summary": "新模型Don't Judge an Answer by Its Phrasing可识别语义一致但措辞不同的自由回答。"
+   },
+   "39ce4e52184b4899dbd562d87f49d075dee9aae3be56ff1a98dd1565b94df3c8": {
+    "title": "路由记忆机制用于小型语音编码器",
+    "summary": "研究在五种CTC语音编码器中测试路由记忆，按token决定保留或压缩缓存状态。"
+   },
+   "42fba916b674c26a9c7eea92ea1cd9cde348eac3ebefb5607f7b6df4d86cbfaa": {
+    "title": "联合抽取论元与因果关系提升篇章因果识别",
+    "summary": "新方法同步完成论元识别与因果关系分类，减少对人工标注依存结构的依赖。"
+   },
+   "9a13a095dcb60f50632621cc4a50778fc50edda2281b770dd805011c2cfef4fc": {
+    "title": "LACE框架评估低秩压缩对LLM智能体能力影响",
+    "summary": "LACE系统化评测低秩压缩在降低计算开销的同时对LLM智能体行为能力的损害。"
+   },
+   "a2ecac70101f2c3007e83fac14b8cd4367ca63a5749865ce516c57adcf78b56b": {
+    "title": "Understudy实现免训练文本到图像IP保护",
+    "summary": "Understudy无需训练即可阻止文生图模型生成受版权保护的角色形象。"
+   },
+   "d40fc6a283d4e2da84bbd0f2dade5d9f3e8321ddb55900c46505552dab26b917": {
+    "title": "#CFG计数问题逼近更快完全多项式随机近似方案",
+    "summary": "研究推进上下文无关文法生成长度为n字符串的计数问题（#CFG）的FPRAS算法设计。"
    }
   },
   "projects": {

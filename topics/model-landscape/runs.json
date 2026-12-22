@@ -1,5 +1,57 @@
 [
  {
+  "id": "model-landscape-20261222T094333Z",
+  "at": "2026-12-22T09:43:33.775Z",
+  "signals": [
+   {
+    "itemId": "2f2f49b7e7a65a140c",
+    "title": "如何评价 Kimi 发布的第一个 Flash 模型Kimi K3.2 Flash？",
+    "url": "https://www.zhihu.com/question/2118653652093232990"
+   },
+   {
+    "itemId": "2ab0d122d084fb0732",
+    "title": "DeepSeek 或将首次向普通用户收费；首款「纯血豆包车型」开卖，预售 25 万元起；Meta 推 Muse Network，家人同事智能体互通｜极客早知道",
+    "url": "https://www.geekpark.net/news/375738"
+   },
+   {
+    "itemId": "116be225e49a46a05c",
+    "title": "突发！新王Claude Opus 5.6登场，8比0横扫GPT-6.3 Astra",
+    "url": "https://www.jiqizhixin.com/articles/2026-12-22"
+   },
+   {
+    "itemId": "4bfa0b7402e42aa0d3",
+    "title": "Claude Sonnet 5.5登顶，多拿4.5分成本高出15倍，Einsia AI发布长程黑盒软件复现基准",
+    "url": "https://www.jiqizhixin.com/articles/2026-12-22-7"
+   },
+   {
+    "itemId": "5f698ef504f33a89c7",
+    "title": "Claude 5.6连发两弹！编程双超GPT-6.3 Astra，重夺基模王座",
+    "url": "https://www.qbitai.com/2026/12/518477.html"
+   },
+   {
+    "itemId": "0c787ae591d32b66d6",
+    "title": "GPT-Ada强势杀入具身，「动作模型」就没用了？这里有个新答案",
+    "url": "https://www.jiqizhixin.com/articles/2026-12-22-9"
+   },
+   {
+    "itemId": "a16de23de43d0a4c17",
+    "title": "怎么看 Anthropic 刚开源的Rattle，被 Gemini 发现连底层也在限制 AI 研发？",
+    "url": "https://www.zhihu.com/question/2118356993484375380"
+   },
+   {
+    "itemId": "3f93b7cab259a7f5f7",
+    "title": "月之暗面发布首款Flash模型Kimi K3.2 Flash，适配国产算力",
+    "url": "https://36kr.com/newsflashes/4122763767255041"
+   }
+  ],
+  "quarantined": 0,
+  "outcome": "failed",
+  "error": "模型调用未完成",
+  "durationMs": 23,
+  "tools": [],
+  "elpis": {}
+ },
+ {
   "id": "model-landscape-20261222T092700Z",
   "at": "2026-12-22T09:27:00.828Z",
   "signals": [
