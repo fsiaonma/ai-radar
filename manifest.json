@@ -3,9 +3,9 @@
  "usage": {
   "date": "2026-12-22",
   "tokens": 54349,
-  "runs": 8
+  "runs": 10
  },
- "updatedAt": "2026-12-22T02:50:39.923Z",
+ "updatedAt": "2026-12-22T09:27:00.828Z",
  "briefs": [
   "2026-12-22",
   "2026-12-21"
@@ -19,8 +19,8 @@
     "reserved": 0
    },
    "news": {
-    "input": 3477,
-    "output": 1958,
+    "input": 4423,
+    "output": 2535,
     "reserved": 0
    },
    "daily": {
@@ -31,6 +31,11 @@
    "brief": {
     "input": 2188,
     "output": 813,
+    "reserved": 0
+   },
+   "trending": {
+    "input": 301,
+    "output": 41,
     "reserved": 0
    }
   }
@@ -552,6 +557,46 @@
    "caad587d2441c3716ed0701ef5b35128b7da21af89a5b13dab5f2fe0bf77dfd8": {
     "title": "Causal Health Agent实现从可穿戴异常信号到循证健康解释的转化",
     "summary": "该代理系统能将智能手表检测到的生理行为异常，转化为基于医学证据的个性化健康解释。"
+   },
+   "bdd4ed0e945c7c7b306ef4820ce21dc077ab02b85e430515b699dfb7ce930ab4": {
+    "title": "通义千问发布 Code Release v0.31.0",
+    "summary": "qwen serve --managed 新增可选 MySQL 8+ 数据库支持，通过 --managed-db-url 等参数或环境变量配置，嵌入式 H2 仍为默认。"
+   },
+   "a294805b1c27ef1b696f8ecef5969f8a3251982b971579c453bf29ddc8ebd6d7": {
+    "title": "研究提出面向临床诊断 AI 代理的证据治理型记忆框架",
+    "summary": "提出以可验证证据替代经验驱动的记忆机制，提升医疗 AI 代理从患者接触中持续学习的可靠性与可审计性。"
+   },
+   "e2ca424e1d03fd424ae32865fc45ffd9e1478e6bf805a625a65014c797a708e3": {
+    "title": "audit-xls 代理技能开展受控审计研究",
+    "summary": "报告描述一项 13 阶段协议化实验，检验 AI 编程代理在代码实现后对行为规范的验证能力。"
+   },
+   "01cb335bf876a41ce9332621b799cc7c7a25a17fe6622f50b25da7cf17dd905b": {
+    "title": "发布 MDOBench 多学科设计优化编程基准",
+    "summary": "MDOBench 是面向工程多学科设计优化问题的编程评测基准，覆盖中高维变量规模的数值优化场景。"
+   },
+   "56695b032d2801f7adc798abec17da69431810fb24cd5cda8aa45851ca177faf": {
+    "title": "开展医学 AI 代理评测中 LLM 判官与专家一致性审计",
+    "summary": "对比不同 LLM 判官打分结果与真实专家评估的一致性，检验 LLM-as-a-Judge 方法在医疗领域的有效性边界。"
+   },
+   "dcfb6b1ff97d43c47b94c552d1aa6209c09caa0bd8b01cb1b1988df381102436": {
+    "title": "PRISM-DS 提出数据科学代理任务-配置-技能闭环框架",
+    "summary": "PRISM-DS 框架将数据特征、评估指标与任务挑战联动，动态匹配建模选择，提升端到端数据科学流水线鲁棒性。"
+   },
+   "e1ad7fa68a25e19af95ffd9267e11f5c3accdd61785005962667e607081b483a": {
+    "title": "Refit 实现 LLM 驱动的 MAPF 算法适配新机器人模型",
+    "summary": "Refit 利用 LLM 将多智能体路径规划算法自动适配至尺寸异构、转向扫掠等真实仓库机器人运动特性。"
+   },
+   "8c4395b2059817a58a537416d5b748ef0c10fa34575d60fb91e3c53ac8ed86f9": {
+    "title": "论文探讨企业级 AI 代理从助手到协作者的演进",
+    "summary": "定义企业代理为能读取公司记录、调用生产工具、并可在无逐案审批下自主行动的部署化系统。"
+   },
+   "c27312b38d6fd0ce2ed92291d1244a5a8bbdbd6bf5957b9c6484e261ae6bd4ae": {
+    "title": "Agent Arena 启动 AI 代理知识工作能力大规模随机对照试验",
+    "summary": "Agent Arena 采用大规模随机对照试验范式，评估 AI 代理在知识工作中的进步速度与成本下降趋势。"
+   },
+   "6e5697bbf0e313b9ad8b4f8f6405944f9f774fa7ce185d816885f8a9239d5f9f": {
+    "title": "SAEarth 利用稀疏表示与 LLM 代理解读地球嵌入向量",
+    "summary": "SAEarth 将不可解释的地球嵌入转换为稀疏、可解释表征，结合 LLM 代理增强地理空间信息下游应用可理解性。"
    }
   },
   "projects": {
@@ -574,7 +619,8 @@
    "HuskerMinion/techo5": "techo5 固件让 Echo Show 5 变成本地化语音控制终端，帮隐私敏感用户摆脱云端语音助手依赖，实现离线Home Assistant集成。",
    "deepseek-ai/3FS": "3FS 分布式文件系统帮AI训练团队应对高吞吐IO瓶颈，解决大规模参数模型训练中数据加载慢、扩展性差的问题。",
    "ZhuLinsen/daily_stock_analysis": "daily_stock_analysis 帮个人投资者实现零成本多市场股票分析，整合行情、新闻与推送，降低实时决策的信息获取门槛。",
-   "MengTo/Skills": "Skills 库帮设计师和开发者快速为AI编码代理添加实用功能，解决Codex、Cursor等工具原生能力不足导致的开发断点问题。"
+   "MengTo/Skills": "Skills 库帮设计师和开发者快速为AI编码代理添加实用功能，解决Codex、Cursor等工具原生能力不足导致的开发断点问题。",
+   "anomalyco/rune": "Rune 是一个原生 UI 框架，帮助 Rust 开发者构建跨平台桌面应用界面，避免 WebView 依赖。"
   },
   "editions": {
    "2026-12-21": {
