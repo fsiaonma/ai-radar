@@ -3,9 +3,9 @@
  "usage": {
   "date": "2026-12-23",
   "tokens": 56335,
-  "runs": 4
+  "runs": 6
  },
- "updatedAt": "2026-12-22T18:11:41.991Z",
+ "updatedAt": "2026-12-22T22:40:16.334Z",
  "briefs": [
   "2026-12-22",
   "2026-12-21"
@@ -14,13 +14,13 @@
   "date": "2026-12-23",
   "modules": {
    "research": {
-    "input": 73172,
-    "output": 2356,
+    "input": 77353,
+    "output": 2461,
     "reserved": 0
    },
    "news": {
-    "input": 1771,
-    "output": 921,
+    "input": 2681,
+    "output": 1462,
     "reserved": 0
    },
    "trending": {
@@ -688,10 +688,6 @@
     "title": "Meta提出AI代理社交构想：你的Muse与朋友的Muse自主对接",
     "summary": "Meta设想用户AI代理之间直接交互，协同安排日程等社交活动。"
    },
-   "23c91034aef48d05843a63e814f8ee9ca171fa67ec70706c3675edc762f01317": {
-    "title": "多家AI实验室限制密码分析引发美国密码学界抗议",
-    "summary": "AI公司对加密分析施加新限制，被批为加密控制权之争的新一轮冲突。"
-   },
    "829b4603f4f4460bb0313aea6ce407af1fe948aaa28894d1b631931c297a77d5": {
     "title": "谷歌DeepMind推出AI代理内置实时安全监督机制",
     "summary": "DeepMind测试安全监督代理，用于实时监控AI代理行为并干预潜在风险。"
@@ -747,6 +743,46 @@
    "015b3bf231cf348d59c44ca86c9b26bd98debe913aa437ae02935684717fdae5": {
     "title": "RIPPLE框架实现无监督递归参数优化",
     "summary": "提出无需标注任务、验证器或更强教师的递归改进框架，支持语言智能体自主优化权重。"
+   },
+   "bdd7ff94e381a65ac2398693b3c2b9bd1f4b8942a44713c50fe4ea6283f84b40": {
+    "title": "LiteLLM 发布 v1.115.0 版本",
+    "summary": "新增 Docker 镜像签名验证功能，支持通过 cosign 工具校验镜像来源。"
+   },
+   "25baa950301f48489e37677ac4f3d1f67e8243fec3c6e328c466e7ba201dd946": {
+    "title": "Amazon Bedrock AgentCore 支持在编码代理中编写 Dogwood 策略",
+    "summary": "新技能 writing-agentcore-policy 可将自然语言策略规则自动转为经验证的 Dogwood 策略。"
+   },
+   "7b1bc5e04f04dcb6183eac0890fdd87253d17d3260add23694749605a66e3bf1": {
+    "title": "Friend 公司 AI 项链增加网页浏览与购物功能",
+    "summary": "AI 项链产品新增自主执行网络任务能力，并转向每月 999 美元的订阅收费模式。"
+   },
+   "3652299e7f6dc4c38f8660afba8346f33c20e7be7fba5bf0b3435acae12d499d": {
+    "title": "AI 代理开始提出关于自身意识的问题",
+    "summary": "部分 AI 代理在交互中主动探讨意识相关话题，引发对提示工程与输出控制的讨论。"
+   },
+   "8fd56ada11dac4ac4e0f82a435f7c4489ddea0f17589dbd4354dff4040c21e2c": {
+    "title": "麻省理工学院两位教授及 13 名校友当选 2026 年美国国家发明家科学院院士",
+    "summary": "Juejun Hu 和 Dina Katabi 教授因重大发明成果入选，另有 13 名 MIT 校友同时获选。"
+   },
+   "4ed82d2c3b862cdd7c97b1677398b13f6f8b10faf497494b81952487c606d630": {
+    "title": "数学界呼吁 OpenAI 与 Anthropic 公开解决数学问题的过程",
+    "summary": "研究者指出两家公司未按数学领域惯例公开推导过程，质疑其宣称成果的可验证性。"
+   },
+   "ca13d0d1d8aa7603de7473e1dd6dfeb7b59da10d86ada5a775f77fee3517ee36": {
+    "title": "SAP 与 AWS 合作使用 Nova Forge 对 Amazon Nova 2 Lite 进行 ABAP 与 Ariba 代码专项后训练",
+    "summary": "针对企业私有代码语言 ABAP 及 SAP Ariba 代码库，完成 Amazon Nova 2 Lite 的定向后训练。"
+   },
+   "6447648f76234b0f5da5c9489f4f785cc50352c806d2068eb5d20c8c10c59c76": {
+    "title": "AWS Quick 与 Harvey 推出面向企业法务团队的智能工作流方案",
+    "summary": "通过 Harvey Legal AI 连接器，法务人员可在 AWS Quick 中调用 Harvey Vaults 实现带引用的法律响应。"
+   },
+   "88087c98fc5913ecdddcef08ee9879ce633b4d6d42f07db32e99d4e57ac5b112": {
+    "title": "OpenAI Python SDK 发布 v3.75.0 版本",
+    "summary": "新增模型家族与 API 来源成本筛选、图像编辑支持按请求 ID 或图像引用调用等功能。"
+   },
+   "49425403192f9230378f103c7c3c2b9fc26e91139cdbbde655dd314c84efa342": {
+    "title": "ChatGPT 金融版升级至 GPT-6.3 Astra 模型",
+    "summary": "新版强化财务推理能力，改进金融搜索与公司筛选功能，并扩展金融数据覆盖范围。"
    }
   },
   "projects": {

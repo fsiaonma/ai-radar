@@ -1,5 +1,57 @@
 [
  {
+  "id": "ai-agent-20261222T224016Z",
+  "at": "2026-12-22T22:40:16.334Z",
+  "signals": [
+   {
+    "itemId": "1d7c002f1803fdfe86",
+    "title": "小冰之父李笛新作实测：4B端侧模型搭多智能体Harness，30日留存跑出40%+",
+    "url": "https://www.qbitai.com/2026/12/518289.html"
+   },
+   {
+    "itemId": "f6813f4bfe59083969",
+    "title": "无人在环：让AI智能体自己为机器人搭建Harness，最难精细操作任务登顶，真机零样本部署",
+    "url": "https://www.jiqizhixin.com/articles/2026-12-21-3"
+   },
+   {
+    "itemId": "16b1563a08720465fd",
+    "title": "Prompt Injection That Survives Recovery in LLM Agents",
+    "url": "https://arxiv.org/abs/2612.31782"
+   },
+   {
+    "itemId": "7f133503e0180fc8bf",
+    "title": "Amnesic Orchestration: Multi-Model Agentic Mathematical Discovery on Small Token Budgets",
+    "url": "https://arxiv.org/abs/2612.29781"
+   },
+   {
+    "itemId": "5b8a11745a71fe792f",
+    "title": "继 Harness 之后，Goal Engineering 又火了？为了清零 Bug，Agent 真敢删掉整个代码库",
+    "url": "https://www.infoq.cn/article/rgtQHz6pDNcaW2rNQPFh"
+   },
+   {
+    "itemId": "97f282bbcbbdae7679",
+    "title": "Scaling Up While Scaling Down: Enabling Coordination for Teams of Smaller Open-Weight Agents",
+    "url": "https://arxiv.org/abs/2612.31619"
+   },
+   {
+    "itemId": "c7724e9b8667803f9f",
+    "title": "Privacy-First Multi-Agent AI Powered Virtual Counselor for SBIRT: Integrating Large Avatar Models with Zero-Retention Architectures",
+    "url": "https://arxiv.org/abs/2612.31537"
+   },
+   {
+    "itemId": "bddcd4efcc830d18a4",
+    "title": "Introducing migrating-evaluators-to-agentcore skill: Automated migration of custom evaluators to Amazon Bedrock AgentCore",
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/"
+   }
+  ],
+  "quarantined": 0,
+  "outcome": "failed",
+  "error": "模型调用未完成",
+  "durationMs": 5,
+  "tools": [],
+  "elpis": {}
+ },
+ {
   "id": "ai-agent-20261222T092700Z",
   "at": "2026-12-22T09:27:00.828Z",
   "signals": [
