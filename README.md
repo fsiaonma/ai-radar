@@ -8,7 +8,7 @@
 
 [![Workflow](https://github.com/fsiaonma/elpis-radar/actions/workflows/update-news.yml/badge.svg)](https://github.com/fsiaonma/elpis-radar/actions/workflows/update-news.yml)
 ![Node.js 22.12 or later](https://img.shields.io/badge/node-%E2%89%A5%2022.12-09ae78)
-[![Built on Elpis 2.1.5](https://img.shields.io/badge/built%20on-Elpis%202.1.5-09ae78)](https://github.com/fsiaonma/elpis)
+[![Built on Elpis 2.2.0](https://img.shields.io/badge/built%20on-Elpis%202.2.0-09ae78)](https://github.com/fsiaonma/elpis)
 ![54 sources](https://img.shields.io/badge/sources-54-09ae78)
 ![No server, no database](https://img.shields.io/badge/runs%20on-GitHub%20Actions%20%2B%20Pages-09ae78)
 

@@ -8,7 +8,7 @@
 
 [![工作流](https://github.com/fsiaonma/elpis-radar/actions/workflows/update-news.yml/badge.svg)](https://github.com/fsiaonma/elpis-radar/actions/workflows/update-news.yml)
 ![Node.js 22.12 或更高](https://img.shields.io/badge/node-%E2%89%A5%2022.12-09ae78)
-[![基于 Elpis 2.1.5](https://img.shields.io/badge/built%20on-Elpis%202.1.5-09ae78)](https://github.com/fsiaonma/elpis)
+[![基于 Elpis 2.2.0](https://img.shields.io/badge/built%20on-Elpis%202.2.0-09ae78)](https://github.com/fsiaonma/elpis)
 ![54 个信息源](https://img.shields.io/badge/sources-54-09ae78)
 ![无服务器、无数据库](https://img.shields.io/badge/runs%20on-GitHub%20Actions%20%2B%20Pages-09ae78)
 

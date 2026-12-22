@@ -22,7 +22,7 @@ git push -u origin main
 
 ## Elpis 与模型配置
 
-工作流检出 AI Radar，在仓库根目录执行 `npm ci`，从 npm 安装锁定的 [Elpis 2.1.5](https://www.npmjs.com/package/@fsiaonma/elpis/v/2.1.5)，然后编译并测试本站。升级框架时，先确认新版本已发布，再执行 `npm install --save-exact @fsiaonma/elpis@版本号`，通过测试后一起提交 `package.json` 和 `package-lock.json`。只有 `main` 上的工作流允许写入数据分支和发布 Pages。
+工作流检出 AI Radar，在仓库根目录执行 `npm ci`，从 npm 安装锁定的 [Elpis 2.2.0](https://www.npmjs.com/package/@fsiaonma/elpis/v/2.2.0)，然后编译并测试本站。升级框架时，先确认新版本已发布，再执行 `npm install --save-exact @fsiaonma/elpis@版本号`，通过测试后一起提交 `package.json` 和 `package-lock.json`。只有 `main` 上的工作流允许写入数据分支和发布 Pages。
 
 要生成就业解读和程序员指南，在 AI Radar 仓库的 **Settings → Secrets and variables → Actions** 新建仓库密钥 `DASHSCOPE_API_KEY`。使用可访问 [北京地域千问接口](https://help.aliyun.com/zh/model-studio/base-url) 的密钥。只有采集步骤将它映射为 `RADAR_DAILY_API_KEY`。没有密钥也能采集并发布基础日报及就业图表。
 
