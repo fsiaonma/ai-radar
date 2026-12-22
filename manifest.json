@@ -3,9 +3,9 @@
  "usage": {
   "date": "2026-12-23",
   "tokens": 56335,
-  "runs": 6
+  "runs": 8
  },
- "updatedAt": "2026-12-22T22:40:16.334Z",
+ "updatedAt": "2026-12-22T23:29:54.260Z",
  "briefs": [
   "2026-12-22",
   "2026-12-21"
@@ -19,8 +19,8 @@
     "reserved": 0
    },
    "news": {
-    "input": 2681,
-    "output": 1462,
+    "input": 3633,
+    "output": 2032,
     "reserved": 0
    },
    "trending": {
@@ -783,6 +783,46 @@
    "49425403192f9230378f103c7c3c2b9fc26e91139cdbbde655dd314c84efa342": {
     "title": "ChatGPT 金融版升级至 GPT-6.3 Astra 模型",
     "summary": "新版强化财务推理能力，改进金融搜索与公司筛选功能，并扩展金融数据覆盖范围。"
+   },
+   "44e335b1b9b343e42bc425b05eefbf2c0a3825c1fe4d974617caea43327b777a": {
+    "title": "Zuora将 incident-triage 代理切换至 Qwen3.6-27B 模型",
+    "summary": "Zuora 使用生产环境追踪数据，将 on-call 事件分类代理从 Claude Sonnet 4.5 迁移至开源权重 Qwen3.6-27B 模型，并借助 Amazon Bedrock AgentCore 优化。"
+   },
+   "6d616ee8c16a520290faac9cf8a80e8dc9134c6793d60e747ce3f62a63ba1a4f": {
+    "title": "Nice One 在 Amazon Bedrock 上构建阿拉伯语语义搜索",
+    "summary": "沙特电商 Nice One 用 Amazon Bedrock 和 OpenSearch Service 实现阿拉伯语产品搜索，以意图识别替代关键词匹配。"
+   },
+   "1b16b3ea3fb16f2398d46e4e1b996044ddbd4ab45b5fcf0f6126ce4a33408d15": {
+    "title": "Grammarly 就 AI‘专家评审’功能与作者达成和解",
+    "summary": "Grammarly 母公司 Superhuman 同意支付 300–350 万美元，了结关于未经授权使用记者等专家姓名推广 AI 功能的诉讼。"
+   },
+   "f8fe3475d1c0aa3f9e7abe1ceece067aaabd6be0dc932310fc4292c4520180d2": {
+    "title": "基于 Amazon Bedrock 构建自纠错 Text-to-SQL 代理",
+    "summary": "利用 Strands Agents SDK 和 AWS CloudFormation 模板，在 Amazon Bedrock 上部署支持语义缓存的自纠错 Text-to-SQL 代理。"
+   },
+   "7a7c20aba9bbfb19e7523b386478c6e2953393c07da1dce74348610c85035e48": {
+    "title": "Anthropic 发布 Python SDK v2.25.0",
+    "summary": "Anthropic 新版 Python SDK 增加对 Claude Tag Bundle 凭据与域的支持，并新增 schema_enforcement_failed 类型。"
+   },
+   "8cafa6f7886efc042908ebfef56e7a4f09ebe84eeea3a5b0b76321cd560f6f26": {
+    "title": "AI 实验室限制密码分析引发加密界争议",
+    "summary": "多家 AI 实验室近期限制密码分析研究，被美国密码学界视为新一轮加密控制权之争。"
+   },
+   "69c847995357d20d4ff248067b3e49c1cd5a2a14012ecb2ecdf5f59cd766044f": {
+    "title": "OpenAI 公布安全案例（safety cases）应用方式",
+    "summary": "OpenAI 说明其如何通过安全案例评估对齐性、隔离性与监控能力，以决定大模型训练启动或暂停。"
+   },
+   "8c932feeabe0e1aee2fe4cf06c18e85f446070cfcbcf6f7854e2761d6c0c05b9": {
+    "title": "提出级联框架用于太阳暗条实例分割",
+    "summary": "针对全盘 Hα 图像中细弱太阳暗条结构，论文提出 Propose-Refine-Merge 级联方法，适配 Panoptic Quality 评估标准。"
+   },
+   "a62b9ec9cdaaed0820b2a16726720f1766c4992892d506fea2089fc3a260824d": {
+    "title": "重用含噪真实世界偏好数据用于模型后训练",
+    "summary": "研究提出数据质量流水线，回收原始价值有限的真实用户偏好数据，提升其在语言模型后训练中的有效性。"
+   },
+   "1e769e411ca66fcfc604375bb8c4dfd999627c3ab19ae2c93366db46eeddd954": {
+    "title": "发布 AI 危害分类法、数据集与现实地图",
+    "summary": "新资源系统整理全球 AI 危害报道，构建分类体系与数据集，弥补现有手动整理资源聚焦事故而非危害的不足。"
    }
   },
   "projects": {
