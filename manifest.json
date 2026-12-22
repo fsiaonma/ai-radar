@@ -19,8 +19,8 @@
     "reserved": 0
    },
    "news": {
-    "input": 5382,
-    "output": 2979,
+    "input": 6334,
+    "output": 3461,
     "reserved": 0
    },
    "daily": {
@@ -34,8 +34,8 @@
     "reserved": 0
    },
    "trending": {
-    "input": 301,
-    "output": 41,
+    "input": 952,
+    "output": 200,
     "reserved": 0
    }
   }
@@ -637,6 +637,46 @@
    "d40fc6a283d4e2da84bbd0f2dade5d9f3e8321ddb55900c46505552dab26b917": {
     "title": "#CFG计数问题逼近更快完全多项式随机近似方案",
     "summary": "研究推进上下文无关文法生成长度为n字符串的计数问题（#CFG）的FPRAS算法设计。"
+   },
+   "9b6c5cd8e34d76a0d3e4764a16d7eccc464771bdf6f0fc4d138b1cc0a78d6f95": {
+    "title": "MIT工程师用AI优化绿氢电解槽运行以减少材料损耗",
+    "summary": "新系统根据波动工况动态调节电解槽启停节奏，降低关键部件材料退化速率。"
+   },
+   "6296cda8b81860e2c6937c619c513d603daa021e8a4b5d22c4710fbc8dff3ac9": {
+    "title": "LLM智能体中能存续至恢复阶段的提示注入攻击",
+    "summary": "提示注入攻击难以彻底杜绝，当前部署策略转向检测入侵后清空对话并令智能体自修复。"
+   },
+   "7d0f01f02b784af775b5833e4247439d745b66035c0f5f91ddd4b214cfaf1808": {
+    "title": "用LLM智能体自动化眼科领域大语言模型系统性综述",
+    "summary": "利用LLM智能体替代人工完成文献筛选与数据提取，缓解眼科领域系统性综述人力负担。"
+   },
+   "10fc70365d8dfb7623301d60ca282647306fbc6904c9d4399177b6cd429a7a98": {
+    "title": "面向轻量开源权重智能体团队的协同扩展方法",
+    "summary": "提出支持更多小型开源智能体协同工作的架构，解决多智能体团队成本高、可解释性差问题。"
+   },
+   "429bec779761ae0bd8ee8876a071570c5c5eadc00e21f3734064a9b946388fff": {
+    "title": "企业级AI智能体建设路径比较：自研、采购或共享",
+    "summary": "对比12个自研AI智能体服务与商用平台在成本、复用性及上线时效上的差异。"
+   },
+   "28a875bce4677610da4beba94838e0fc76519cf09781e94d9a948b0f74b95a16": {
+    "title": "隐私优先的多智能体虚拟咨询师用于SBIRT框架",
+    "summary": "整合大型头像模型与零信任机制，为物质使用筛查干预提供低侵入式临床辅助工具。"
+   },
+   "b3cde5d49a81023d26d9c6f423394f812c9cef0603d057776caf4ceff04c1d22": {
+    "title": "基于冻结大语言模型的强化学习智能体优化方法",
+    "summary": "在不微调、不访问模型权重前提下，用强化学习提升冻结LLM智能体的任务执行性能。"
+   },
+   "0d5e68e1bfc7caee328189719275c00d97d3fda00bcda84392021a9f3c17c8ec": {
+    "title": "模型引述、代码验证、人类裁决：AI辅助同行评审实践",
+    "summary": "在refereekit工具中验证“仅信机器可验证部分”原则在AI辅助审稿中的适用性。"
+   },
+   "6a39b5d5fb902a2bc53b5983f9c61291d2764bf08f3e8dd19fc51e44c8f846a3": {
+    "title": "推理模型扰动鲁棒性预测的问题级评估方法",
+    "summary": "针对数学竞赛题等任务，研究如何预测同一问题不同表述下模型答案的一致性变化。"
+   },
+   "bf8c3c915a457498eeee04935bbc740054757da51b4dd3a82b3a0018202eeeb5": {
+    "title": "PART++：面向类无关运动目标检测的物理感知雷达Transformer",
+    "summary": "改进Physics-Aware Radar Transformer，提升稀疏雷达点云下罕见运动目标检测与轨迹估计能力。"
    }
   },
   "projects": {
@@ -660,7 +700,11 @@
    "deepseek-ai/3FS": "3FS 分布式文件系统帮AI训练团队应对高吞吐IO瓶颈，解决大规模参数模型训练中数据加载慢、扩展性差的问题。",
    "ZhuLinsen/daily_stock_analysis": "daily_stock_analysis 帮个人投资者实现零成本多市场股票分析，整合行情、新闻与推送，降低实时决策的信息获取门槛。",
    "MengTo/Skills": "Skills 库帮设计师和开发者快速为AI编码代理添加实用功能，解决Codex、Cursor等工具原生能力不足导致的开发断点问题。",
-   "anomalyco/rune": "Rune 是一个原生 UI 框架，帮助 Rust 开发者构建跨平台桌面应用界面，避免 WebView 依赖。"
+   "anomalyco/rune": "Rune 是一个原生 UI 框架，帮助 Rust 开发者构建跨平台桌面应用界面，避免 WebView 依赖。",
+   "NVIDIA/NOCA": "NOCA 帮开发者在隔离机器上统一调度桌面、浏览器和终端任务，降低多环境自动化门槛。",
+   "kalil0321/reverse-api-engineer": "reverse-api-engineer 帮前端与 AI 工程师快速生成强类型网站 API 客户端，减少手动逆向分析耗时。",
+   "alibaba/open-code-review": "open-code-review 帮 Java/JS 等多语言团队在阿里级规模下实现确定性流水线与 LLM 结合的精准代码审查。",
+   "earendil-works/pi": "pi 帮开发者用统一 CLI 和 TUI 快速构建可交互的本地 AI 编程代理，简化 LLM 工具链集成。"
   },
   "editions": {
    "2026-12-21": {
