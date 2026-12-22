@@ -1,5 +1,57 @@
 [
  {
+  "id": "ai-agent-20261222T025039Z",
+  "at": "2026-12-22T02:50:39.923Z",
+  "signals": [
+   {
+    "itemId": "1d7c002f1803fdfe86",
+    "title": "小冰之父李笛新作实测：4B端侧模型搭多智能体Harness，30日留存跑出40%+",
+    "url": "https://www.qbitai.com/2026/12/518289.html"
+   },
+   {
+    "itemId": "f6813f4bfe59083969",
+    "title": "无人在环：让AI智能体自己为机器人搭建Harness，最难精细操作任务登顶，真机零样本部署",
+    "url": "https://www.jiqizhixin.com/articles/2026-12-21-3"
+   },
+   {
+    "itemId": "7f133503e0180fc8bf",
+    "title": "Amnesic Orchestration: Multi-Model Agentic Mathematical Discovery on Small Token Budgets",
+    "url": "https://arxiv.org/abs/2612.29781"
+   },
+   {
+    "itemId": "5b8a11745a71fe792f",
+    "title": "继 Harness 之后，Goal Engineering 又火了？为了清零 Bug，Agent 真敢删掉整个代码库",
+    "url": "https://www.infoq.cn/article/rgtQHz6pDNcaW2rNQPFh"
+   },
+   {
+    "itemId": "6d8e2be82b6acfc308",
+    "title": "美团发布全新“小美”App，基于Personal Agent架构的个人助理",
+    "url": "https://36kr.com/newsflashes/4121957826973961"
+   },
+   {
+    "itemId": "4f04dbb8c367cff8d8",
+    "title": "OpenAI Agents SDK v0.29.0",
+    "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.29.0"
+   },
+   {
+    "itemId": "f7549928ab429cf9de",
+    "title": "Calibrate LLM judges with human experts using dataset generation in Amazon Bedrock AgentCore evaluation",
+    "url": "https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/"
+   },
+   {
+    "itemId": "2ab0d122d084fb0732",
+    "title": "DeepSeek 或将首次向普通用户收费；首款「纯血豆包车型」开卖，预售 25 万元起；Meta 推 Muse Network，家人同事智能体互通｜极客早知道",
+    "url": "https://www.geekpark.net/news/375738"
+   }
+  ],
+  "quarantined": 0,
+  "outcome": "failed",
+  "error": "模型调用未完成",
+  "durationMs": 5,
+  "tools": [],
+  "elpis": {}
+ },
+ {
   "id": "ai-agent-20261221T084121Z",
   "at": "2026-12-21T08:41:21.295Z",
   "signals": [

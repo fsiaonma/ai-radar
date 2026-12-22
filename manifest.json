@@ -3,9 +3,9 @@
  "usage": {
   "date": "2026-12-22",
   "tokens": 54349,
-  "runs": 6
+  "runs": 8
  },
- "updatedAt": "2026-12-22T02:30:28.230Z",
+ "updatedAt": "2026-12-22T02:50:39.923Z",
  "briefs": [
   "2026-12-22",
   "2026-12-21"
@@ -19,8 +19,8 @@
     "reserved": 0
    },
    "news": {
-    "input": 2646,
-    "output": 1453,
+    "input": 3477,
+    "output": 1958,
     "reserved": 0
    },
    "daily": {
@@ -512,6 +512,46 @@
    "46a062a77b6780ca935b6a1c3241d185e350737dcd0588b2af8c4914d0e87dee": {
     "title": "OpenAI推出Voyager计划支持企业与研究机构",
     "summary": "OpenAI启动Voyager计划，向企业和研究者提供下一代AI能力接入通道。"
+   },
+   "d8063ce8a2b0ee9ab40e028aefe467e0914a24c0360e40e04991330e48b5c840": {
+    "title": "Instinct与亚马逊达成合作，成为首个获准接入亚马逊商品列表的第三方AI助手",
+    "summary": "Instinct AI助手获得亚马逊官方授权，可在产品推荐中直接调用亚马逊商品列表。"
+   },
+   "0dfb79a7e6a8e4fbf6df9905d0df5be50e91be26f5843b52a7fa3ef878c7acfd": {
+    "title": "评论指出当前AI讨论普遍存在人类中心主义倾向",
+    "summary": "文章批评公众对AI的想象常局限于个人生活自动化或神化机器，缺乏对技术本质与社会影响的客观审视。"
+   },
+   "9eba337c36e59ef3a54951917e79377d0af93ba7f5abbfb53ec922cd4361229c": {
+    "title": "GPT-Ada助力物理学家推进宇宙加速模型与标准模型实时模拟",
+    "summary": "两篇预印本论文显示，GPT-Ada在建模加速膨胀宇宙和实时模拟粒子物理标准模型方面取得进展。"
+   },
+   "e4570ff4afc767887a7946edb5769d429fe24cecb75d52066a76984a48505c1d": {
+    "title": "OpenAI使用GPT-Ada在两周内构建两款游戏",
+    "summary": "OpenAI基于GPT-Ada开发了CRITTERZ改编版和全新游戏Bite Size Town。"
+   },
+   "f29e711a64970ccd5a75994f59a634f9958ae40556f48aacdf2e4a91af4129c5": {
+    "title": "OpenAI发布GPT-6.2 Cyber网络安全模型",
+    "summary": "GPT-6.2 Cyber是OpenAI新推出的面向漏洞研究与二进制逆向工程的网络安全专用模型，通过Daybreak Red提供早期访问。"
+   },
+   "bbcdcc9ad1603a0191511fa3e93e9e20ead07101a251537da61ca0a536139549": {
+    "title": "Hebbia采用GPT-6.3 Astra缩短尽调信息整合步骤40%",
+    "summary": "Hebbia集成GPT-6.3 Astra后，企业尽调团队处理数据所需步骤减少40%。"
+   },
+   "47ebcaa4230ba060ea04fb40197619cf57350bbeff321602ce5e891577001abc": {
+    "title": "Anthropic更新Claude宪法以调整其行为准则",
+    "summary": "Anthropic发布新版Claude宪法，重新定义模型训练中期望体现的角色特征与行为规范。"
+   },
+   "94ff97ea20b78b63d0478246adaef8ac001622cfef174e28840146c5830418c6": {
+    "title": "研究团队试行为期14天的AI自我改进能力限制实验",
+    "summary": "一项前沿模型能力研究暂停了14天的自我改进相关研究，以观察可控性变化。"
+   },
+   "b0747e8648114c8053f0f3eea8cbcf4f8251a6bf198a96548df51e86f6555394": {
+    "title": "MinervaE开源多语言MoE模型，采用双枢纽语言训练",
+    "summary": "MinervaE是一个开源多语言混合专家模型，训练过程以两种枢纽语言为中介提升跨语言泛化能力。"
+   },
+   "caad587d2441c3716ed0701ef5b35128b7da21af89a5b13dab5f2fe0bf77dfd8": {
+    "title": "Causal Health Agent实现从可穿戴异常信号到循证健康解释的转化",
+    "summary": "该代理系统能将智能手表检测到的生理行为异常，转化为基于医学证据的个性化健康解释。"
    }
   },
   "projects": {
