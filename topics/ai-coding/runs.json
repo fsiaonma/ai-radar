@@ -1,5 +1,57 @@
 [
  {
+  "id": "ai-coding-20261222T181141Z",
+  "at": "2026-12-22T18:11:41.991Z",
+  "signals": [
+   {
+    "itemId": "f1427f95a8b1bb8c6f",
+    "title": "AI Coding的下一站，是一块电路板！Codex、Claude Code都来交卷了",
+    "url": "https://www.qbitai.com/2026/12/518294.html"
+   },
+   {
+    "itemId": "f41cf82d53c667877e",
+    "title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
+    "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/"
+   },
+   {
+    "itemId": "2abd6de9e4f471eeb1",
+    "title": "前谷歌华人女工程师带队、4人9个月干出18万星开源爆款Orca：让Claude和Codex同台组队写代码",
+    "url": "https://www.infoq.cn/article/gEssMDuvMIQ48YmtMrPk"
+   },
+   {
+    "itemId": "63c4d8c8d58965448d",
+    "title": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot",
+    "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
+   },
+   {
+    "itemId": "cee593e982f1bcc742",
+    "title": "GPT-Ada is now in private preview for GitHub Copilot",
+    "url": "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/"
+   },
+   {
+    "itemId": "d86b393eec4463b789",
+    "title": "AI圈爆火的Coding Video，LibTV100积分一条无限玩",
+    "url": "https://www.qbitai.com/2026/12/518369.html"
+   },
+   {
+    "itemId": "dcba4a3bf353bcdfdd",
+    "title": "Claude Code v2.1.355",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.355"
+   },
+   {
+    "itemId": "8a3b972f8b3396dcb2",
+    "title": "Claude Code v2.1.354",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354"
+   }
+  ],
+  "quarantined": 0,
+  "outcome": "failed",
+  "error": "模型调用未完成",
+  "durationMs": 3344,
+  "tools": [],
+  "elpis": {}
+ },
+ {
   "id": "ai-coding-20261222T025039Z",
   "at": "2026-12-22T02:50:39.923Z",
   "signals": [
