@@ -351,5 +351,59 @@
    "ageDays": 0,
    "stale": false
   }
+ },
+ {
+  "id": "Eaed795c6b6",
+  "url": "https://aws.amazon.com/blogs/machine-learning/from-approval-to-enforcement-how-hyland-and-aws-built-ai-agent-governance-with-agentcore/",
+  "title": "From approval to enforcement: How Hyland and AWS built AI agent governance with AgentCore",
+  "sourceName": "AWS 机器学习",
+  "tier": "official",
+  "independence": "amazon.com",
+  "publishedAt": "2026-12-10T17:02:23.000Z",
+  "quote": "Hyland and AWS built and tested a prototype on Amazon Bedrock AgentCore that gives each AI agent version a signed, committee-approved passport and checks it on every call. See what a passport is, how a call passes two governance checkpoints, and how to pause or revoke one agent version without stopping the others.",
+  "claim": "企业已在生产环境中部署 AI Agent 治理机制，包括版本级审批、运行时检查与细粒度生命周期控制。",
+  "kind": "fact",
+  "relations": [
+   {
+    "judgment": "J2",
+    "stance": "supports"
+   }
+  ],
+  "via": "archive",
+  "itemId": "0834f9fcdd74ea710a",
+  "recordedAt": "2026-12-22T17:20:42.636Z",
+  "runId": "programmer-career-20261222T172042Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 12,
+   "stale": false
+  }
+ },
+ {
+  "id": "E6c6f5d06a5",
+  "url": "https://arxiv.org/abs/2612.19277",
+  "title": "Restorative Swarming: Decomposing Behavioral Rehabilitation in LLM Agent Networks",
+  "sourceName": "arXiv · 人工智能",
+  "tier": "research",
+  "independence": "arxiv.org/2612.19277",
+  "publishedAt": "2026-12-15T05:00:00.000Z",
+  "quote": "As LLM agents increasingly operate in multi-agent settings with limited oversight and no single point of control, adversarial agents that violate community norms or infringe on shared infrastructure create a governance problem.",
+  "claim": "多 Agent 协同场景下，缺乏集中控制权导致治理失效，构成真实工程问题。",
+  "kind": "fact",
+  "relations": [
+   {
+    "judgment": "J2",
+    "stance": "supports"
+   }
+  ],
+  "via": "archive",
+  "itemId": "f334fe16123192a1e0",
+  "recordedAt": "2026-12-22T17:20:42.636Z",
+  "runId": "programmer-career-20261222T172042Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 7,
+   "stale": false
+  }
  }
 ]

@@ -6,9 +6,9 @@
   "definition": "AI 编程工具与 Agent 普及后，软件工程师的岗位结构、能力要求和成长路径正在发生怎样的变化。",
   "goal": "持续判断哪些工程任务正在被自动化、哪些能力的价值在上升，并给出有证据支撑的职业方向判断，而不是情绪化的乐观或悲观结论。"
  },
- "version": 3,
+ "version": 4,
  "createdAt": "2026-12-20T18:31:09.975Z",
- "updatedAt": "2026-12-20T18:55:54.204Z",
+ "updatedAt": "2026-12-22T17:20:42.636Z",
  "judgments": [
   {
    "id": "J1",
@@ -43,18 +43,18 @@
    "confidence": "low",
    "status": "active",
    "formedAt": "2026-12-20T18:34:25.873Z",
-   "updatedAt": "2026-12-20T18:55:54.204Z",
+   "updatedAt": "2026-12-22T17:20:42.636Z",
    "supporting": [
     "E27ca900ca9",
     "Ed9cfa792b7",
     "Ec0576e7b1b",
-    "Ed4c60e0cdf"
+    "Ed4c60e0cdf",
+    "Eaed795c6b6",
+    "E6c6f5d06a5"
    ],
    "challenging": [],
    "uncertainties": [
-    "这些机制是企业团队内的附加职责还是独立岗位，仍无招聘数据",
-    "厂商自述的规模化效果与人力投入没有第三方核验",
-    "权限治理是否主要属于安全团队而非普通工程师，尚不清楚"
+    "企业内部是否设立独立岗位仍无招聘数据；权限治理归属团队未明确"
    ],
    "revisions": 0
   }
@@ -75,6 +75,14 @@
     "Ed9cfa792b7"
    ],
    "addedAt": "2026-12-20T18:34:25.873Z"
+  },
+  {
+   "id": "F3",
+   "statement": "多 Agent 协同场景下，缺乏集中控制权导致治理失效，构成真实工程问题。",
+   "evidence": [
+    "E6c6f5d06a5"
+   ],
+   "addedAt": "2026-12-22T17:20:42.636Z"
   }
  ],
  "hypotheses": [
@@ -97,10 +105,13 @@
    "statement": "能够编排、评测和约束 Agent 的工程能力正在成为新的岗位要求。",
    "kind": "inference",
    "origin": "config",
-   "status": "open",
-   "evidence": [],
+   "status": "supported",
+   "evidence": [
+    "Eaed795c6b6",
+    "E6c6f5d06a5"
+   ],
    "addedAt": "2026-12-20T18:31:09.975Z",
-   "updatedAt": "2026-12-20T18:31:09.975Z"
+   "updatedAt": "2026-12-22T17:20:42.636Z"
   },
   {
    "id": "H3",
@@ -215,6 +226,20 @@
    "origin": "agent",
    "status": "open",
    "addedAt": "2026-12-20T18:55:54.204Z"
+  },
+  {
+   "id": "Q9",
+   "text": "FDE岗位在主流招聘平台（BOSS直聘、猎聘、拉勾）近三个月的岗位数量、学历要求、薪资中位数与JD关键词分布如何？",
+   "origin": "agent",
+   "status": "open",
+   "addedAt": "2026-12-22T17:20:42.636Z"
+  },
+  {
+   "id": "Q10",
+   "text": "在已部署Agent治理机制的企业中，治理规则文件（如passport schema、checkpoint policy）由哪类工程师维护？平台团队、安全团队还是业务线SWE？",
+   "origin": "agent",
+   "status": "open",
+   "addedAt": "2026-12-22T17:20:42.636Z"
   }
  ],
  "evolution": [
@@ -365,54 +390,112 @@
     "verdict": "downgrade",
     "note": "三条证据全为厂商或会议观点且同源 infoq.cn，E734647c9cc 本身是推断（kind=inference），Ea278c09753 为 opinion，且原文未直接说 Agent 已「接管跨仓库多步实现」，该概括超出证据，reinforce 的支撑不足。"
    }
+  },
+  {
+   "id": "V6",
+   "at": "2026-12-22T17:20:42.636Z",
+   "runId": "programmer-career-20261222T172042Z",
+   "kind": "judgment",
+   "target": "J2",
+   "type": "reinforced",
+   "before": {
+    "statement": "围绕 Agent 的约束、评测与集成的工程实践正在形成专门的工程问题域：为 Agent 失误建立规则并评估其迁移性与评审可靠性、统一多种 Agent 的交付接口、防护针对 Agent 配置的攻击，这些都有公开的研究或企业部署证据。",
+    "confidence": "low",
+    "status": "active"
+   },
+   "after": {
+    "statement": "围绕 Agent 的约束、评测与集成的工程实践正在形成专门的工程问题域：为 Agent 失误建立规则并评估其迁移性与评审可靠性、统一多种 Agent 的交付接口、防护针对 Agent 配置的攻击，这些都有公开的研究或企业部署证据。",
+    "confidence": "low",
+    "status": "active"
+   },
+   "reason": "S10（AWS+Hyland生产级治理）与S11（arXiv多Agent治理研究）构成两个独立来源的事实支撑，覆盖厂商实践与学术验证，显著提升原判断置信度。",
+   "evidence": [
+    "Eaed795c6b6",
+    "E6c6f5d06a5"
+   ],
+   "uncertainties": [
+    "企业内部是否设立独立岗位仍无招聘数据；权限治理归属团队未明确"
+   ],
+   "review": {
+    "verdict": "downgrade",
+    "note": ""
+   }
+  },
+  {
+   "id": "V7",
+   "at": "2026-12-22T17:20:42.636Z",
+   "runId": "programmer-career-20261222T172042Z",
+   "kind": "hypothesis",
+   "target": "H2",
+   "type": "supported",
+   "before": {
+    "statement": "能够编排、评测和约束 Agent 的工程能力正在成为新的岗位要求。",
+    "status": "open"
+   },
+   "after": {
+    "statement": "能够编排、评测和约束 Agent 的工程能力正在成为新的岗位要求。",
+    "status": "supported"
+   },
+   "reason": "S10与S11证实该能力已进入工程实践，虽岗位化证据不足，但已超越纯概念阶段。",
+   "evidence": [
+    "Eaed795c6b6",
+    "E6c6f5d06a5"
+   ],
+   "uncertainties": [],
+   "review": null
   }
  ],
  "lastResearch": {
-  "runId": "programmer-career-20261220T185554Z",
-  "at": "2026-12-20T18:55:54.204Z",
+  "runId": "programmer-career-20261222T172042Z",
+  "at": "2026-12-22T17:20:42.636Z",
   "outcome": "updated",
-  "summary": "本轮无新 signals，主动检索后外部来源次数迅速耗尽，只拿到 InfoQ 两篇与 AICon 一篇。证据显示审查与治理正被显式化为规范文件和 Policy-as-Code，J1、J2 方向不变；招聘、初级工程师路径仍只有社区讨论，没有可核对数据。",
+  "summary": "本轮新增两条独立事实证据：AWS与Hyland已部署Agent版本护照与运行时治理机制；arXiv论文证实多Agent协同中缺乏集中控制权构成真实治理问题。J2判断获得强化，H2假设获得首个事实支撑；但招聘、初级路径等核心问题仍无一手数据，Q2、Q3、Q8持续悬置。",
   "reason": "",
-  "signals": 0,
-  "evidenceAdded": 5,
+  "signals": 8,
+  "evidenceAdded": 2,
   "changes": [
-   "V4",
-   "V5"
+   "V6",
+   "V7"
   ],
-  "rejected": 3,
+  "rejected": 2,
   "review": "done",
   "usage": {
-   "inputTokens": 34455,
-   "outputTokens": 3222,
-   "totalTokens": 37677
+   "inputTokens": 54438,
+   "outputTokens": 1897,
+   "totalTokens": 56335
   }
  },
  "runs": {
-  "count": 2,
-  "lastRunAt": "2026-12-20T18:55:54.204Z",
-  "lastSuccessAt": "2026-12-20T18:55:54.204Z",
-  "failures": {
-   "date": "2026-12-22",
-   "count": 2
-  }
+  "count": 3,
+  "lastRunAt": "2026-12-22T17:20:42.636Z",
+  "lastSuccessAt": "2026-12-22T17:20:42.636Z",
+  "failures": null
  },
  "seen": [
   "79d2f71d8c998b2c71",
   "6681973aaab4976f0c",
   "6be085b0e8673bab9f",
   "458d5dc73e11396724",
-  "51365ddc70bc8e1ad7"
+  "51365ddc70bc8e1ad7",
+  "7102e0a5f29f00cbe8",
+  "8da1276c9392aabbeb",
+  "2abd6de9e4f471eeb1",
+  "287a9457509933cc76",
+  "54fc6cff72eb812dfe",
+  "a0b24a61e163776eff",
+  "3166dc1a22f8cace37",
+  "0daeba9715b87059fc"
  ],
  "humanInputs": [
   "zx-2026-12-21-01"
  ],
  "counters": {
   "J": 2,
-  "F": 2,
+  "F": 3,
   "H": 3,
   "C": 0,
   "B": 8,
-  "Q": 8,
-  "V": 5
+  "Q": 10,
+  "V": 7
  }
 }

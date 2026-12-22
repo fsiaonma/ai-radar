@@ -1,5 +1,57 @@
 [
  {
+  "id": "ai-native-apps-20261222T172042Z",
+  "at": "2026-12-22T17:20:42.636Z",
+  "signals": [
+   {
+    "itemId": "d19e04ffd2c5be6bc1",
+    "title": "《中国具身智能商业化报告（2026）》发布，五大年度科技榜单揭晓",
+    "url": "https://www.qbitai.com/2026/12/518693.html"
+   },
+   {
+    "itemId": "399c0fbc7948949b9b",
+    "title": "AI助手Pickle融资1000亿韩元",
+    "url": "https://36kr.com/newsflashes/4123109259137285"
+   },
+   {
+    "itemId": "5988f1565417ddc654",
+    "title": "融资千万，前 LV 高管跨界造 AI 戒指",
+    "url": "https://www.geekpark.net/news/375732"
+   },
+   {
+    "itemId": "bfdd1be991d54d5634",
+    "title": "一家 20 亿体量的服务公司，如何转型 AI native",
+    "url": "https://www.geekpark.net/news/375702"
+   },
+   {
+    "itemId": "be76277694d54f97da",
+    "title": "对话李开复：企业如何让AI真正创造经营价值？",
+    "url": "https://36kr.com/p/4123233222676481"
+   },
+   {
+    "itemId": "8af5772772b87d1326",
+    "title": "Kara raises $8.2M to cool AI chips with lab-grown diamonds",
+    "url": "https://techcrunch.com/2026/12/14/kara-raises-8-2m-to-cool-ai-chips-with-lab-grown-diamonds/"
+   },
+   {
+    "itemId": "78bcd789126e6784c3",
+    "title": "OpenAI reportedly sees major revenue slowdown",
+    "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/"
+   },
+   {
+    "itemId": "78263f3b82b4e4769d",
+    "title": "Mercor acknowledges customers paused projects after security incident",
+    "url": "https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/"
+   }
+  ],
+  "quarantined": 0,
+  "outcome": "failed",
+  "error": "模型调用未完成",
+  "durationMs": 7987,
+  "tools": [],
+  "elpis": {}
+ },
+ {
   "id": "ai-native-apps-20261222T023028Z",
   "at": "2026-12-22T02:30:28.230Z",
   "signals": [

@@ -1,41 +1,31 @@
 {
  "schema": 1,
  "usage": {
-  "date": "2026-12-22",
-  "tokens": 54349,
-  "runs": 11
+  "date": "2026-12-23",
+  "tokens": 56335,
+  "runs": 2
  },
- "updatedAt": "2026-12-22T09:43:33.775Z",
+ "updatedAt": "2026-12-22T17:20:42.636Z",
  "briefs": [
   "2026-12-22",
   "2026-12-21"
  ],
  "ledger": {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "modules": {
    "research": {
-    "input": 77137,
-    "output": 2846,
+    "input": 64732,
+    "output": 2165,
     "reserved": 0
    },
    "news": {
-    "input": 6334,
-    "output": 3461,
-    "reserved": 0
-   },
-   "daily": {
-    "input": 6330,
-    "output": 1806,
-    "reserved": 0
-   },
-   "brief": {
-    "input": 2188,
-    "output": 813,
+    "input": 828,
+    "output": 460,
     "reserved": 0
    },
    "trending": {
-    "input": 952,
-    "output": 200,
+    "input": 468,
+    "output": 159,
     "reserved": 0
    }
   }
@@ -677,6 +667,46 @@
    "bf8c3c915a457498eeee04935bbc740054757da51b4dd3a82b3a0018202eeeb5": {
     "title": "PART++：面向类无关运动目标检测的物理感知雷达Transformer",
     "summary": "改进Physics-Aware Radar Transformer，提升稀疏雷达点云下罕见运动目标检测与轨迹估计能力。"
+   },
+   "2ab82257c940d154beee16f4a8a8056a71064ebe1d98eafc998c69827a5848de": {
+    "title": "AWS发布迁移工具：将自定义评估器迁移到Amazon Bedrock AgentCore",
+    "summary": "Agent Toolkit for AWS新增migrating-evaluators-to-agentcore技能，自动将现有自定义评估器映射至AgentCore评估部署路径并生成处理程序。"
+   },
+   "74e3ff98bbb416cbcce1142d80e12e92afcb28a8f6d95ddcdcb2a6939646a83a": {
+    "title": "Cognition将AI编程代理Devin上线iPhone和iPad",
+    "summary": "Devin支持iOS设备，开发者可在手机和平板上委托编码任务、审查及合并Pull Request。"
+   },
+   "030cdd347eaf2d02af35660e7f608c5e07be11f3310e14c4bf469ae1587d3a42": {
+    "title": "Mistral发布Python SDK v3.14.0",
+    "summary": "移除beta版observability.evaluations.runs.compare()接口，调整compute_statistics()等方法的request字段。"
+   },
+   "1e2dd6b7f1564f8328ab7888ca9871980dbb7af90b0b2b03a227ef2f515d5183": {
+    "title": "Mistral发布Python SDK v3.13.0",
+    "summary": "更新SDK基线，修改稳定类型定义与方法签名，适配OpenAPI变更日志。"
+   },
+   "4920a461d6059975de7decc588fdc8a51a14ca74e3a6b1690791b094ad8e8721": {
+    "title": "Meta提出AI代理社交构想：你的Muse与朋友的Muse自主对接",
+    "summary": "Meta设想用户AI代理之间直接交互，协同安排日程等社交活动。"
+   },
+   "23c91034aef48d05843a63e814f8ee9ca171fa67ec70706c3675edc762f01317": {
+    "title": "多家AI实验室限制密码分析引发美国密码学界抗议",
+    "summary": "AI公司对加密分析施加新限制，被批为加密控制权之争的新一轮冲突。"
+   },
+   "829b4603f4f4460bb0313aea6ce407af1fe948aaa28894d1b631931c297a77d5": {
+    "title": "谷歌DeepMind推出AI代理内置实时安全监督机制",
+    "summary": "DeepMind测试安全监督代理，用于实时监控AI代理行为并干预潜在风险。"
+   },
+   "398e86c931ac305dfc339285751e86f9d7ed22f89c4ab4de419f772f1b9c2077": {
+    "title": "印度非营利组织就Muse垄断问题向监管机构投诉",
+    "summary": "印度组织要求竞争监管机构阻止Muse在WhatsApp上线，除非允许第三方AI助手接入。"
+   },
+   "3e75ac636b0fff4abcaf0e1ef98f61356b062db144f748833c6aa6fc5ca0d2e5": {
+    "title": "谷歌承认AI搜索功能导致网站访问量显著下降",
+    "summary": "谷歌云博客曾披露AI搜索减少用户跳转至原始网站，该文后被删除。"
+   },
+   "f64422dac8c89798f96ea610df4c155affb89136fc534d362d6b47e1573015b7": {
+    "title": "Meta上线Muse网络：不同用户的Muse可跨账户协作",
+    "summary": "Muse Network启用，支持个人Muse与亲友同事的Muse互联，共同完成目标。"
    }
   },
   "projects": {
@@ -704,7 +734,13 @@
    "NVIDIA/NOCA": "NOCA 帮开发者在隔离机器上统一调度桌面、浏览器和终端任务，降低多环境自动化门槛。",
    "kalil0321/reverse-api-engineer": "reverse-api-engineer 帮前端与 AI 工程师快速生成强类型网站 API 客户端，减少手动逆向分析耗时。",
    "alibaba/open-code-review": "open-code-review 帮 Java/JS 等多语言团队在阿里级规模下实现确定性流水线与 LLM 结合的精准代码审查。",
-   "earendil-works/pi": "pi 帮开发者用统一 CLI 和 TUI 快速构建可交互的本地 AI 编程代理，简化 LLM 工具链集成。"
+   "earendil-works/pi": "pi 帮开发者用统一 CLI 和 TUI 快速构建可交互的本地 AI 编程代理，简化 LLM 工具链集成。",
+   "google/skills": "开发者借助 Google 官方 Agent Skills 快速集成搜索、地图等 Google 服务功能",
+   "twbs/bootstrap": "前端开发者用 Bootstrap 快速构建响应式、移动优先的网页界面",
+   "nextlevelbuilder/ui-ux-pro-max-skill": "产品与设计团队通过 AI 技能获取跨平台 UI/UX 设计建议与实现参考",
+   "Jakubantalik/transitions.dev": "前端工程师在项目中嵌入预设的高质量 UI 动效，提升交互表现",
+   "vitejs/vite": "开发者利用 Vite 实现极速启动与热更新，优化现代前端开发体验",
+   "hacksider/Deep-Live-Cam": "个人用户使用 Deep-Live-Cam 基于单张图像生成实时人脸替换视频"
   },
   "editions": {
    "2026-12-21": {
