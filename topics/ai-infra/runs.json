@@ -1,5 +1,57 @@
 [
  {
+  "id": "ai-infra-20261223T033729Z",
+  "at": "2026-12-23T03:37:29.218Z",
+  "signals": [
+   {
+    "itemId": "6a39aa4b87928e9d87",
+    "title": "英特尔获字节、阿里、腾讯超 200 万颗 AI 芯片采购承诺，能填补英伟达留下的空缺吗？",
+    "url": "https://www.zhihu.com/question/2118749022332768486"
+   },
+   {
+    "itemId": "68fee2ec94b55e38e2",
+    "title": "黄仁勋发布年终信，再次为出轨事件致歉，称英伟达将从地球上的AI工厂走向太空计算，还有哪些内容值得关注？",
+    "url": "https://www.zhihu.com/question/2118622241575532516"
+   },
+   {
+    "itemId": "810a9b8c2cfc367aa2",
+    "title": "券商前瞻2027年AI投资，国产算力产业链受青睐",
+    "url": "https://36kr.com/newsflashes/4124005514252288"
+   },
+   {
+    "itemId": "9b4cdb49eb0531d2e7",
+    "title": "Ollama v0.40.23",
+    "url": "https://github.com/ollama/ollama/releases/tag/v0.40.23"
+   },
+   {
+    "itemId": "ba486b7b80738e37ba",
+    "title": "Set numeric targets in Amazon SageMaker AI inference recommendations",
+    "url": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/"
+   },
+   {
+    "itemId": "dfbf6954443921af51",
+    "title": "RSI不止在模型层：算力底座也要从“人优化系统”走向“系统优化系统”丨无问芯穹@MEET2027",
+    "url": "https://www.qbitai.com/2026/12/517135.html"
+   },
+   {
+    "itemId": "f77d1829cfd14ef63c",
+    "title": "Where to split large models across GPU nodes, Part 1: Training",
+    "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training/"
+   },
+   {
+    "itemId": "a6d724bad9edb32daa",
+    "title": "Open source local AI for text, speech, and LLMs with memory on macOS",
+    "url": "https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/"
+   }
+  ],
+  "quarantined": 0,
+  "outcome": "failed",
+  "error": "模型调用未完成",
+  "durationMs": 14,
+  "tools": [],
+  "elpis": {}
+ },
+ {
   "id": "ai-infra-20261223T030040Z",
   "at": "2026-12-23T03:00:40.084Z",
   "signals": [
