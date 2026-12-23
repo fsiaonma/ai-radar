@@ -20,8 +20,8 @@
     "reserved": 0
    },
    "news": {
-    "input": 5500,
-    "output": 3042,
+    "input": 6474,
+    "output": 3629,
     "reserved": 0
    },
    "trending": {
@@ -910,6 +910,46 @@
    "128d9328f1e21892a2508d0131bfa05ff8ee6cc5d2d6662484fc9228fa4ee474": {
     "title": "Diana方法校准微调LLM中逐token成员推断零假设",
     "summary": "针对微调语言模型成员推断攻击，该方法重新定义并校准每个token在微调前后概率变化的零分布。"
+   },
+   "c8ae521df66562663c5e12bbfec112a0dc40372f61864d42206469a9b8e8fd76": {
+    "title": "MiniSkydive开源实时全双工桌面交互代理",
+    "summary": "MiniSkydive提出开源全双工代理架构，支持人机在桌面环境中的实时双向交互，突破现有开源CUA的回合制限制。"
+   },
+   "ab04e739f8433b515be42f540c2ff09f6eecb3d320a3df11e7e5455027d4ec28": {
+    "title": "CK-Red发布针对语音代理的多轮语音红队攻击框架",
+    "summary": "CK-Red构建可逐轮切换语音指令的攻击者，实测攻击客服电话线上的语音代理，触发取消预订、退款等高危操作。"
+   },
+   "75ad5f91002e38a613c2185c016c22c7620eb51c0a32d93ef61e7778b2798c6b": {
+    "title": "CoPack-Agents实现共置AI代理的零交换内存回收与KV调度",
+    "summary": "CoPack-Agents针对单机Linux环境下多代理与本地LLM共存的内存瓶颈，提出零交换内存回收和相位感知KV缓存调度机制。"
+   },
+   "d448d342ad1eac844e6b2a1aaf51d2623193cc2a82e6d5ae5976fb8e909779e5": {
+    "title": "Counterfactual Ground Truth提出代理轨迹信用分配的反事实真值评估法",
+    "summary": "该方法构建反事实轨迹作为信用分配基准，用于检验强化学习中对LLM代理各步骤贡献度归因的准确性。"
+   },
+   "790f96a5345d29fc9b79e5eeef4168918001d418133c392878f2cb4baefe0eda": {
+    "title": "FinMAS评估金融多代理系统中间接提示注入风险",
+    "summary": "FinMAS设计测试框架，验证金融场景下代理分工模式（如数据读取与决策分离）如何改变间接提示注入攻击的成功率。"
+   },
+   "6b65c586c510b7d9e2160fb7a1bc2e4443f6bfb73f8c9fd2fa8a06c0e67cfde0": {
+    "title": "HERMES发布面向日内交易预测的预训练基础模型",
+    "summary": "HERMES基于一分钟级行情数据，专为日内波动率与成交量预测任务设计，支持交易执行与风控场景建模。"
+   },
+   "5c74f1ad6e08acf474f9cefacaed9877007b3eefec05b2f0aaa98cb1fe2724a8": {
+    "title": "RT-Glance提出面向驾驶VLAs的上下文自适应推理框架",
+    "summary": "RT-Glance通过动态调整视觉语言动作模型推理粒度，在边缘设备上满足10Hz规划频率所需的100ms/步实时性约束。"
+   },
+   "afdeee2637d5d9cf7fe240f600b0e2274aa5ecdcff92dcdd16401c88485e315d": {
+    "title": "Babylonian Talmud形式化项目采用双层核验证与多遍共识机制",
+    "summary": "项目对整部《巴比伦塔木德》进行形式化建模，结合双层语义核验证与跨章节多遍共识，应对大型规范文本的争议性推理验证挑战。"
+   },
+   "10b8be3ece7dd2e2f4a697364f06b0cec3dad92343e196b9b4f2e01896903050": {
+    "title": "Just-in-Time Speculative Decoding提出即时式推测解码方法",
+    "summary": "该方法改进推测解码流程，使草稿模型仅在目标模型空闲时动态生成候选token，减少冗余计算与延迟。"
+   },
+   "40411de91025d4f8d1e6c3a2f7fd5ffb0716835936cef75c7ac92da0cd444f09": {
+    "title": "Towards a Broad View on Meaningful Data Context探讨代理AI的数据上下文意义",
+    "summary": "论文指出当前LLM代理缺乏稳定数据上下文建模能力，导致推理不可靠，并呼吁建立统一的数据语境表征框架。"
    }
   },
   "projects": {
