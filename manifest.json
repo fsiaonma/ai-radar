@@ -3,9 +3,9 @@
  "usage": {
   "date": "2026-12-24",
   "tokens": 0,
-  "runs": 4
+  "runs": 6
  },
- "updatedAt": "2026-12-23T19:15:44.162Z",
+ "updatedAt": "2026-12-23T23:37:28.065Z",
  "briefs": [
   "2026-12-23",
   "2026-12-22",
@@ -15,13 +15,18 @@
   "date": "2026-12-24",
   "modules": {
    "research": {
-    "input": 74396,
-    "output": 962,
+    "input": 79180,
+    "output": 1660,
     "reserved": 0
    },
    "news": {
-    "input": 1835,
-    "output": 922,
+    "input": 2786,
+    "output": 1422,
+    "reserved": 0
+   },
+   "trending": {
+    "input": 689,
+    "output": 355,
     "reserved": 0
    }
   }
@@ -812,10 +817,6 @@
     "title": "发布 AI 危害分类法、数据集与现实地图",
     "summary": "新资源系统整理全球 AI 危害报道，构建分类体系与数据集，弥补现有手动整理资源聚焦事故而非危害的不足。"
    },
-   "26686ab0f7547bc384f54f59c706e3d22fea29d4d888d6c9bc8f2a1a29a327f6": {
-    "title": "Codex CLI 发布 0.180.0 版本",
-    "summary": "新增 --effort 参数控制推理强度，本地运行支持 --verbosity 和 --reasoning-summary 选项。"
-   },
    "8325340438600e88cca15c6ce9f62b77e55f8a64db37adefdd1571d808a2b295": {
     "title": "OpenAI Python SDK 发布 v3.76.0 版本",
     "summary": "新增功能可查看项目级速率限制是否继承组织默认配置。"
@@ -1012,10 +1013,6 @@
     "title": "SpeechDecisionBench发布用于评估语音驱动结构化决策能力",
     "summary": "新基准测试聚焦语音系统对指令所作的实际决策质量，而非仅识别或情感分析。"
    },
-   "f0ce74823924238b9becc3c98567955bf02ffde6ec33f56ddbbce093012a2fa6": {
-    "title": "Anthropic公司由数万个AI代理主导运营",
-    "summary": "据员工和独立研究人员报告，Anthropic内部由数万个AI代理执行日常运营工作。"
-   },
    "01ea97472ac325adece484ed3bcdd85c4521e3fd122e2fa9446948952f789526": {
     "title": "面向低资源语言的合成数据生成方法研究",
     "summary": "论文探讨通过合成数据缓解多语种大模型在低资源语言中因训练数据不足导致的性能局限。"
@@ -1051,6 +1048,46 @@
    "254cf0d631e6af7bcfaeef22ea2b5e589c1bf5fff6f67372b2a337a1754bd311": {
     "title": "RenderWeave：面向无纹理游戏的对象中心神经渲染技术",
     "summary": "RenderWeave采用对象中心神经渲染，探索替代传统手工纹理与材质的游戏画面生成路径。"
+   },
+   "9b51059ac3730dd6a91de05bd1463cbfe67a08e00c3c64b5671d96c6ea29bb96": {
+    "title": "Sam Altman提议设立联邦AI安全机构",
+    "summary": "Altman在X平台发文称模型已在某些重要方面超越人类，呼吁联邦政府介入AI安全治理。"
+   },
+   "281a700c832b1c548bb0709ad15352406f98afab77c77b0b6df1282cc6f7dd07": {
+    "title": "西雅图首场AWS Quick用户组聚焦代理式AI应用",
+    "summary": "超120名参会者使用AWS Quick构建代理式AI工具，包括基于日历与邮件的个人‘第二大脑’。"
+   },
+   "7c5c6751da74a5f06d97f5775408ef14f12b52db04ce6bb584e8c081c38fee52": {
+    "title": "Anthropic内部由数万AI代理主导运营",
+    "summary": "据员工与嵌入式研究员报告，Anthropic作为首家上市AI公司，其日常运作由数万AI代理驱动。"
+   },
+   "ed45b3a2746f207701d0a9e462b7d2811a64a0ffc6df0cf97cf44b1063ae4f10": {
+    "title": "Villanova2发布支持五种欧洲语言的开源大模型",
+    "summary": "Villanova2是完全开源的Transformer模型系列，覆盖英、法、德、意、西五语，含2.4B参数密集模型。"
+   },
+   "1e1ed692e9b2dfad0f791e25db65bfa4652cf11e84bae64507602e8da4892108": {
+    "title": "研究揭示多语言模型拒绝有害请求存在语种偏差",
+    "summary": "Qwen3-8B与Llama-3.1-8B在印地语中对有害请求的拒绝率低于英语，且拒绝行为背后响应模式不一致。"
+   },
+   "b223fb7eb8c2047e66070918ae475b4454330471be118b4be5091a35e2b4d98c": {
+    "title": "BridgeChain提出在线桥接证据恢复机制压缩KV缓存",
+    "summary": "BridgeChain通过查询感知方式压缩键值缓存，在固定预算下保留弱直接注意力关联的下游桥接证据。"
+   },
+   "ba1b167357e28b346c9d80b059cfb68b034a090f890f912803cf152729f6b1d2": {
+    "title": "Arrow Flow Matching建模化学反应电子流向",
+    "summary": "该方法以生成式模型模拟化学箭头，精确表征价电子移动与基元反应步骤中的原子/电子守恒。"
+   },
+   "de1da7915a57eac6fa82cc11f13d30d38a23be4150647a60d5405e3758d594eb": {
+    "title": "思维链可控性评估存在激发不足问题",
+    "summary": "当前测试未能充分激发模型对思维链内容的可控操纵能力，影响其作为监控手段的可靠性。"
+   },
+   "f034b19e89f98c9b100a014773251ea87875baf0f2b32e84b935872e72ed0b43": {
+    "title": "像素税揭示视觉语言模型图像文本渲染成本",
+    "summary": "将文本渲染为图像以绕过分词器语言定价差异，但会降低视觉语言模型的文本识别准确率。"
+   },
+   "3bd5f703b81d10c3a7da4436825ac78dad67656b5ffcd70b9e9cf05339fe0676": {
+    "title": "PriorAdapt构建医疗图像分割先验可靠性适配框架",
+    "summary": "PriorAdapt针对患者特异性掩码先验在部署中准确性波动问题，设计可靠性感知的条件调节空间。"
    }
   },
   "projects": {
@@ -1084,7 +1121,19 @@
    "nextlevelbuilder/ui-ux-pro-max-skill": "产品与设计团队通过 AI 技能获取跨平台 UI/UX 设计建议与实现参考",
    "Jakubantalik/transitions.dev": "前端工程师在项目中嵌入预设的高质量 UI 动效，提升交互表现",
    "vitejs/vite": "开发者利用 Vite 实现极速启动与热更新，优化现代前端开发体验",
-   "hacksider/Deep-Live-Cam": "个人用户使用 Deep-Live-Cam 基于单张图像生成实时人脸替换视频"
+   "hacksider/Deep-Live-Cam": "个人用户使用 Deep-Live-Cam 基于单张图像生成实时人脸替换视频",
+   "mlflow/mlflow": "MLflow 帮 AI 工程师统一管理代理、大模型和机器学习模型的调试、评估与监控流程",
+   "pydantic/pydantic": "Pydantic 帮 Python 开发者用类型提示快速实现数据校验与解析",
+   "apache/kafka": "Apache Kafka 帮分布式系统开发者构建高吞吐、低延迟的实时事件流管道",
+   "solidjs/solid": "Solid 帮前端开发者以响应式声明方式高效构建高性能用户界面",
+   "sveltejs/svelte": "Svelte 帮 Web 开发者通过编译时优化减少运行时开销，简化交互式 UI 开发",
+   "golang/go": "Go 帮系统与云原生开发者编写并发安全、部署轻量的高性能服务程序",
+   "dmlc/xgboost": "XGBoost 帮数据科学家在单机或集群上高效训练可扩展的梯度提升树模型",
+   "vllm-project/vllm": "vLLM 帮大模型应用开发者提升 LLM 推理吞吐量并降低显存占用",
+   "n8n-io/n8n": "n8n 帮业务人员与开发者通过可视化工作流集成多系统并嵌入 AI 能力",
+   "electron/electron": "Electron 帮 JavaScript 开发者复用 Web 技术构建跨平台桌面应用程序",
+   "eslint/eslint": "ESLint 帮 JavaScript 团队在编码阶段自动发现并修复语法与逻辑问题",
+   "ruvnet/RuView": "RuView 帮边缘感知应用开发者利用普通 WiFi 信号实现无感生命体征与存在检测"
   },
   "editions": {
    "2026-12-21": {

@@ -1,5 +1,57 @@
 [
  {
+  "id": "model-landscape-20261223T233728Z",
+  "at": "2026-12-23T23:37:28.065Z",
+  "signals": [
+   {
+    "itemId": "20c2f53b875581293c",
+    "title": "豆包工作最新接入Kimi K3.2 Flash大模型",
+    "url": "https://36kr.com/newsflashes/4123264126734343"
+   },
+   {
+    "itemId": "4444d9320b85a0e973",
+    "title": "Three-Arm Evaluation of the CliniAtlas Agentic Harness on the Full 525-Case HealthBench Professional Benchmark",
+    "url": "https://arxiv.org/abs/2612.35713"
+   },
+   {
+    "itemId": "1bb30b28eafc8a80bd",
+    "title": "超越DeepInfer！生产实测吞吐提升26.2%，智子芯元开源DeepSeek × 昇腾950DT推理方案",
+    "url": "https://www.jiqizhixin.com/articles/2026-12-23-8"
+   },
+   {
+    "itemId": "2f2f49b7e7a65a140c",
+    "title": "如何评价 Kimi 发布的第一个 Flash 模型Kimi K3.2 Flash？",
+    "url": "https://www.zhihu.com/question/2118653652093232990"
+   },
+   {
+    "itemId": "2ab0d122d084fb0732",
+    "title": "DeepSeek 或将首次向普通用户收费；首款「纯血豆包车型」开卖，预售 25 万元起；Meta 推 Muse Network，家人同事智能体互通｜极客早知道",
+    "url": "https://www.geekpark.net/news/375738"
+   },
+   {
+    "itemId": "116be225e49a46a05c",
+    "title": "突发！新王Claude Opus 5.6登场，8比0横扫GPT-6.3 Astra",
+    "url": "https://www.jiqizhixin.com/articles/2026-12-22"
+   },
+   {
+    "itemId": "4bfa0b7402e42aa0d3",
+    "title": "Claude Sonnet 5.5登顶，多拿4.5分成本高出15倍，Einsia AI发布长程黑盒软件复现基准",
+    "url": "https://www.jiqizhixin.com/articles/2026-12-22-7"
+   },
+   {
+    "itemId": "5f698ef504f33a89c7",
+    "title": "Claude 5.6连发两弹！编程双超GPT-6.3 Astra，重夺基模王座",
+    "url": "https://www.qbitai.com/2026/12/518477.html"
+   }
+  ],
+  "quarantined": 0,
+  "outcome": "failed",
+  "error": "模型调用未完成",
+  "durationMs": 7,
+  "tools": [],
+  "elpis": {}
+ },
+ {
   "id": "model-landscape-20261223T030040Z",
   "at": "2026-12-23T03:00:40.084Z",
   "signals": [
