@@ -3,9 +3,9 @@
  "usage": {
   "date": "2026-12-24",
   "tokens": 0,
-  "runs": 6
+  "runs": 8
  },
- "updatedAt": "2026-12-23T23:37:28.065Z",
+ "updatedAt": "2026-12-23T23:50:00.497Z",
  "briefs": [
   "2026-12-23",
   "2026-12-22",
@@ -20,13 +20,13 @@
     "reserved": 0
    },
    "news": {
-    "input": 2786,
-    "output": 1422,
+    "input": 3713,
+    "output": 1921,
     "reserved": 0
    },
    "trending": {
-    "input": 689,
-    "output": 355,
+    "input": 1124,
+    "output": 524,
     "reserved": 0
    }
   }
@@ -1088,6 +1088,46 @@
    "3bd5f703b81d10c3a7da4436825ac78dad67656b5ffcd70b9e9cf05339fe0676": {
     "title": "PriorAdapt构建医疗图像分割先验可靠性适配框架",
     "summary": "PriorAdapt针对患者特异性掩码先验在部署中准确性波动问题，设计可靠性感知的条件调节空间。"
+   },
+   "2e68e7576275b4bde3b0f9cce02db2c41133dc33aa393cc6d0a2ae3a456178da": {
+    "title": "PathGrow模型改进全切片病理报告生成",
+    "summary": "PathGrow通过分析报告错误来迭代优化全切片病理报告，增强形态描述与诊断结论的组织学证据支撑和医学知识一致性。"
+   },
+   "4b20aa4ebc385c59346b5aab2d3f815cfeedb6117af0afc08014d278fcf18c48": {
+    "title": "PointEdit实现基于稀疏控制点的精准图像编辑",
+    "summary": "PointEdit提出用少量交互式控制点替代文本或掩码输入，提升生成式图像编辑中对特定物体的精确操控能力。"
+   },
+   "055b85a2606f79b40401ebb617e8b5ee3392070ba9c7501324123785f706ab03": {
+    "title": "BoLeBench评估大语言模型的科研选题能力",
+    "summary": "研究使用BoLeBench基准测试LLM在递归自我改进中生成并实施有价值科研想法的能力。"
+   },
+   "5303cf8559675c2dcd0352a09861c8f6ea2857fa5d2587b7743a708dd5202531": {
+    "title": "StatefulSplats支持高斯泼溅三维变化检测",
+    "summary": "StatefulSplats从像素级输入联合估计姿态与变化，实现无需配准的3D高斯泼溅变化检测。"
+   },
+   "0779380456bbf1fc6722b6fc6c7533ff91db3b40a2708754f4e5227ce419bc8e": {
+    "title": "TOBA Aksara语言模型可读印尼传统文字手稿",
+    "summary": "TOBA Aksara专为识别印尼群岛地区传统文字（如爪夷文、巴厘文等）设计，兼顾字形识别与语言知识。"
+   },
+   "5bca82eab4356b049e79e6d3e7fb8e16ad33721083584a6ea856733a92f28b1e": {
+    "title": "新方法无需标注账号即可检测社交机器人",
+    "summary": "该方法利用平台中立、语言感知的行为监督信号，识别未标注样本下的LLM驱动社交机器人。"
+   },
+   "40b99d934b8dab17390842d166389cdc87d3e2406dec5fffb03e1a362fc45c09": {
+    "title": "综述梳理CT三维影像报告自动生成技术进展",
+    "summary": "系统回顾CT容积影像到结构化文本报告的端到端生成方法，涵盖解剖建模、临床推理与报告规范。"
+   },
+   "6eeef93e43652c4221b52ba43e128f88dcbc7d9c1881b69b633683e1cc21c271": {
+    "title": "W⁴Mem构建面向长时序视频世界的记忆机制",
+    "summary": "W⁴Mem引入关联性、可靠性与时序性三重约束，提升视频世界模型在长跨度生成中的场景一致性。"
+   },
+   "f89a6df6dcf7b9aa152699fa0a5c7810358b2ec8e366ca25c767b538f2c144f6": {
+    "title": "Peer Check揭示二模型交叉验证优于自评置信度",
+    "summary": "实验表明，在二分类任务中，独立第二模型的判断常比原模型自评置信分更可靠。"
+   },
+   "f5afae28e1bd7e7e1cbad784753fb7e0ce7f1eacfd1401d7f7aa8c836b563362": {
+    "title": "Hierarchical Conditional Flow Matching用于分层概率预测",
+    "summary": "该方法结合流匹配与分层聚合约束，生成满足严格加总关系的多尺度不确定性预测分布。"
    }
   },
   "projects": {
@@ -1133,7 +1173,13 @@
    "n8n-io/n8n": "n8n 帮业务人员与开发者通过可视化工作流集成多系统并嵌入 AI 能力",
    "electron/electron": "Electron 帮 JavaScript 开发者复用 Web 技术构建跨平台桌面应用程序",
    "eslint/eslint": "ESLint 帮 JavaScript 团队在编码阶段自动发现并修复语法与逻辑问题",
-   "ruvnet/RuView": "RuView 帮边缘感知应用开发者利用普通 WiFi 信号实现无感生命体征与存在检测"
+   "ruvnet/RuView": "RuView 帮边缘感知应用开发者利用普通 WiFi 信号实现无感生命体征与存在检测",
+   "gohugoio/hugo": "Hugo 帮开发者快速生成静态网站，无需服务器运行时，适合文档、博客等轻量场景",
+   "mongodb/mongo": "MongoDB 帮应用开发者处理非结构化数据，提供灵活模式和水平扩展能力",
+   "keycloak/keycloak": "Keycloak 帮企业开发者统一管理现代应用的身份认证与权限控制",
+   "appwrite/appwrite": "Appwrite 为全栈开发者提供开源后端服务，降低自建基础设施复杂度",
+   "mrdoob/three.js": "Three.js 帮前端开发者在浏览器中渲染 3D 内容，无需原生图形编程",
+   "evanw/esbuild": "Esbuild 帮前端工程师加速 JavaScript/TypeScript 构建过程，提升本地开发体验"
   },
   "editions": {
    "2026-12-21": {
