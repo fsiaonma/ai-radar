@@ -3,9 +3,9 @@
  "usage": {
   "date": "2026-12-24",
   "tokens": 0,
-  "runs": 2
+  "runs": 4
  },
- "updatedAt": "2026-12-23T18:28:40.358Z",
+ "updatedAt": "2026-12-23T19:15:44.162Z",
  "briefs": [
   "2026-12-23",
   "2026-12-22",
@@ -15,13 +15,13 @@
   "date": "2026-12-24",
   "modules": {
    "research": {
-    "input": 65950,
-    "output": 735,
+    "input": 74396,
+    "output": 962,
     "reserved": 0
    },
    "news": {
-    "input": 925,
-    "output": 465,
+    "input": 1835,
+    "output": 922,
     "reserved": 0
    }
   }
@@ -740,10 +740,6 @@
     "title": "RIPPLE框架实现无监督递归参数优化",
     "summary": "提出无需标注任务、验证器或更强教师的递归改进框架，支持语言智能体自主优化权重。"
    },
-   "bdd7ff94e381a65ac2398693b3c2b9bd1f4b8942a44713c50fe4ea6283f84b40": {
-    "title": "LiteLLM 发布 v1.115.0 版本",
-    "summary": "新增 Docker 镜像签名验证功能，支持通过 cosign 工具校验镜像来源。"
-   },
    "25baa950301f48489e37677ac4f3d1f67e8243fec3c6e328c466e7ba201dd946": {
     "title": "Amazon Bedrock AgentCore 支持在编码代理中编写 Dogwood 策略",
     "summary": "新技能 writing-agentcore-policy 可将自然语言策略规则自动转为经验证的 Dogwood 策略。"
@@ -1015,6 +1011,46 @@
    "b9e3f6473c15b81138e48b8e8c809daaf547319e460192b696bc79d06d632e44": {
     "title": "SpeechDecisionBench发布用于评估语音驱动结构化决策能力",
     "summary": "新基准测试聚焦语音系统对指令所作的实际决策质量，而非仅识别或情感分析。"
+   },
+   "f0ce74823924238b9becc3c98567955bf02ffde6ec33f56ddbbce093012a2fa6": {
+    "title": "Anthropic公司由数万个AI代理主导运营",
+    "summary": "据员工和独立研究人员报告，Anthropic内部由数万个AI代理执行日常运营工作。"
+   },
+   "01ea97472ac325adece484ed3bcdd85c4521e3fd122e2fa9446948952f789526": {
+    "title": "面向低资源语言的合成数据生成方法研究",
+    "summary": "论文探讨通过合成数据缓解多语种大模型在低资源语言中因训练数据不足导致的性能局限。"
+   },
+   "b26aad2d383c4ed2d9ecc4bddd426abdcae6501513c6151ce147c0ab302dc466": {
+    "title": "图像空间物理问题求解新基准WISP-Physics发布",
+    "summary": "研究者提出WISP-Physics基准，测试静态图像编辑能否生成可执行且有效的物理干预方案。"
+   },
+   "cdac4bce2b2b3598b4e08c572747ad84feb43fe24e9c29671ee2efa3636e0100": {
+    "title": "基于物理的手-物交互高保真重建方法",
+    "summary": "新方法从视频中重建手与物体交互的三维结构，支持机器人策略学习与任务理解等应用。"
+   },
+   "47dfb38c058e76eb5ff5b0d72c6a1d35b21c5d590f4f013641da6a43a6f92073": {
+    "title": "CliniAtlas智能体框架在525例医疗基准测试中完成三臂评估",
+    "summary": "CliniAtlas临床智能体框架在HealthBench专业基准上完成全量案例的三组对照评估。"
+   },
+   "466a7e63592969dd1048e00f82028f03261167994037dfe1ca0dfb4ec1d6c95c": {
+    "title": "人工智能在兵棋推演中的应用进展分析",
+    "summary": "文章指出作战方案生成已高度自动化，而针对对抗性敌方的兵棋推演自动化仍是关键挑战。"
+   },
+   "784958952e70a92c5f0d06f19e29b5a797e248e5dc63552d497986d3d41dd2fb": {
+    "title": "DemandKV：面向大模型服务的分层KV缓存稀疏注意力机制",
+    "summary": "DemandKV提出学习型稀疏注意力与分级KV缓存策略，应对多轮对话中键值缓存溢出GPU显存问题。"
+   },
+   "9a7ebf08c6c5d57d735768a39b0bedcaf2e074ae40a59b08b9ed2b8e842abed8": {
+    "title": "交互建模对行人轨迹预测价值的量化研究",
+    "summary": "研究通过实验量化交互建模对提升行人轨迹预测准确性的实际贡献。"
+   },
+   "67953da6c5fa7c32c28b0666bd745fe5fbd5299ec41c8ab7cf35ea84a2d9c56e": {
+    "title": "语言模型重复错误的条件依赖性分析",
+    "summary": "研究发现模型是否重复自身先前错误，取决于错误形式及其在对话历史中的出现顺序。"
+   },
+   "254cf0d631e6af7bcfaeef22ea2b5e589c1bf5fff6f67372b2a337a1754bd311": {
+    "title": "RenderWeave：面向无纹理游戏的对象中心神经渲染技术",
+    "summary": "RenderWeave采用对象中心神经渲染，探索替代传统手工纹理与材质的游戏画面生成路径。"
    }
   },
   "projects": {
