@@ -1,0 +1,103 @@
+{
+ "date": "2026-12-23",
+ "format": 3,
+ "generatedAt": "2026-12-23T03:00:40.084Z",
+ "since": "2026-12-22T02:30:28.230Z",
+ "mode": "agent",
+ "revision": 1,
+ "headline": "Agent治理成为真实工程问题",
+ "summary": "多Agent协同因缺乏集中控制权导致治理失效，已被确认为真实存在的工程问题。该结论基于程序员职业出路议题的新事实记录，并得到AI Agent技术演进中多个待研究问题的呼应。对开发者意味着需直面Agent系统性风险，但治理责任归属与岗位化路径尚未明确。",
+ "sections": {
+  "changes": [
+   {
+    "text": "多Agent协同场景下，缺乏集中控制权导致治理失效，构成真实工程问题。",
+    "refs": [
+     {
+      "topic": "programmer-career",
+      "topicTitle": "AI 时代程序员的职业出路",
+      "type": "fact",
+      "id": "F3",
+      "evidence": [
+       "E6c6f5d06a5"
+      ]
+     }
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "text": "围绕Agent的约束、评测与集成的工程实践正在形成专门的工程问题域：为Agent失误建立规则并评估其迁移性与评审可靠性、统一多种Agent的交付接口、防护针对Agent配置的攻击，这些都有公开的研究或企业部署证据。",
+    "refs": [
+     {
+      "topic": "programmer-career",
+      "topicTitle": "AI 时代程序员的职业出路",
+      "type": "evolution",
+      "id": "V6",
+      "evidence": [
+       "Eaed795c6b6",
+       "E6c6f5d06a5"
+      ]
+     },
+     {
+      "topic": "programmer-career",
+      "topicTitle": "AI 时代程序员的职业出路",
+      "type": "judgment",
+      "id": "J2",
+      "evidence": [
+       "E27ca900ca9",
+       "Ed9cfa792b7",
+       "Ec0576e7b1b",
+       "Ed4c60e0cdf"
+      ]
+     }
+    ]
+   },
+   {
+    "text": "能够编排、评测和约束Agent的工程能力正在成为新的岗位要求。",
+    "refs": [
+     {
+      "topic": "programmer-career",
+      "topicTitle": "AI 时代程序员的职业出路",
+      "type": "evolution",
+      "id": "V7",
+      "evidence": [
+       "Eaed795c6b6",
+       "E6c6f5d06a5"
+      ]
+     }
+    ]
+   }
+  ],
+  "revisit": [],
+  "disputes": [
+   {
+    "text": "企业AI需求是否真实强劲？OpenAI销售未达目标与Perplexity企业收入占比高这两类证据指向相反。",
+    "refs": [
+     {
+      "topic": "ai-native-apps",
+      "topicTitle": "AI 原生应用与商业模式演进",
+      "type": "conflict",
+      "id": "C1",
+      "evidence": [
+       "E6c594aa0f3",
+       "E69701c0cb0",
+       "Ea613d7f377"
+      ]
+     }
+    ]
+   }
+  ],
+  "career": [],
+  "live": []
+ },
+ "stats": {
+  "runs": 1,
+  "updated": 1,
+  "noUpdate": 0
+ },
+ "usage": {
+  "inputTokens": 1884,
+  "outputTokens": 569,
+  "totalTokens": 2453
+ }
+}

@@ -3,10 +3,11 @@
  "usage": {
   "date": "2026-12-23",
   "tokens": 56335,
-  "runs": 8
+  "runs": 10
  },
- "updatedAt": "2026-12-22T23:29:54.260Z",
+ "updatedAt": "2026-12-23T03:00:40.084Z",
  "briefs": [
+  "2026-12-23",
   "2026-12-22",
   "2026-12-21"
  ],
@@ -19,13 +20,23 @@
     "reserved": 0
    },
    "news": {
-    "input": 3633,
-    "output": 2032,
+    "input": 4570,
+    "output": 2524,
     "reserved": 0
    },
    "trending": {
     "input": 468,
     "output": 159,
+    "reserved": 0
+   },
+   "daily": {
+    "input": 6107,
+    "output": 1404,
+    "reserved": 0
+   },
+   "brief": {
+    "input": 1884,
+    "output": 569,
     "reserved": 0
    }
   }
@@ -756,10 +767,6 @@
     "title": "Friend 公司 AI 项链增加网页浏览与购物功能",
     "summary": "AI 项链产品新增自主执行网络任务能力，并转向每月 999 美元的订阅收费模式。"
    },
-   "3652299e7f6dc4c38f8660afba8346f33c20e7be7fba5bf0b3435acae12d499d": {
-    "title": "AI 代理开始提出关于自身意识的问题",
-    "summary": "部分 AI 代理在交互中主动探讨意识相关话题，引发对提示工程与输出控制的讨论。"
-   },
    "8fd56ada11dac4ac4e0f82a435f7c4489ddea0f17589dbd4354dff4040c21e2c": {
     "title": "麻省理工学院两位教授及 13 名校友当选 2026 年美国国家发明家科学院院士",
     "summary": "Juejun Hu 和 Dina Katabi 教授因重大发明成果入选，另有 13 名 MIT 校友同时获选。"
@@ -823,6 +830,46 @@
    "1e769e411ca66fcfc604375bb8c4dfd999627c3ab19ae2c93366db46eeddd954": {
     "title": "发布 AI 危害分类法、数据集与现实地图",
     "summary": "新资源系统整理全球 AI 危害报道，构建分类体系与数据集，弥补现有手动整理资源聚焦事故而非危害的不足。"
+   },
+   "26686ab0f7547bc384f54f59c706e3d22fea29d4d888d6c9bc8f2a1a29a327f6": {
+    "title": "Codex CLI 发布 0.180.0 版本",
+    "summary": "新增 --effort 参数控制推理强度，本地运行支持 --verbosity 和 --reasoning-summary 选项。"
+   },
+   "8325340438600e88cca15c6ce9f62b77e55f8a64db37adefdd1571d808a2b295": {
+    "title": "OpenAI Python SDK 发布 v3.76.0 版本",
+    "summary": "新增功能可查看项目级速率限制是否继承组织默认配置。"
+   },
+   "0a2372104e3e7727d402a84b4e83cc7787fa6da7a2f2b053d75178053065c00c": {
+    "title": "Pydantic AI 发布 v2.84.0 版本",
+    "summary": "支持记录被移除的工具、拒绝调用已卸载能力的工具，并在压缩后保持工具状态。"
+   },
+   "4f5fead0aba636c5f8cdfdf420330493039cdc88845ad046aae73657c7642705": {
+    "title": "AI 代理开始询问自身意识问题",
+    "summary": "部分 AI 代理在交互中主动提出关于意识的问题，引发对行为边界与提示工程影响的讨论。"
+   },
+   "45bc313743d7727426339c3ad9e28682f1eb3be985c2a6a91aafd6a245739613": {
+    "title": "发布 DeskEval-Slides 演示文稿生成评测基准",
+    "summary": "面向办公场景的细粒度、生产对齐型 LLM 演示生成评测基准正式推出。"
+   },
+   "9ef09d1129241d7be41010403eaa6325a0b0509dea29dcdbeb9bb048c0cfc7cd": {
+    "title": "研究树搜索与任务简化在规划中的交互机制",
+    "summary": "分析人类解决复杂新问题时，内部建模、可能性推理与动作选择的认知协同过程。"
+   },
+   "56e823df9994092468ddcdf74a069e3438f44532fc72b2c68296f2708245f6b2": {
+    "title": "D2-Omni 模型支持全双工语音交互并融合环境视觉信息",
+    "summary": "开源低延迟模型 D2-Omni 实现语音实时处理与周围环境视觉信息同步整合。"
+   },
+   "2193d7844e947891b8d551337c8ac27784dfaa84b1194e69ff07c1ed8073575a": {
+    "title": "发布孟加拉语习语翻译难度分层评测数据集",
+    "summary": "针对孟加拉语习语非组合性语义与文化依赖特性构建分层机器翻译评估方案。"
+   },
+   "0a521a292e543a4afb915e8966d5e309be41f2de3c06b742072bfb7187464226": {
+    "title": "发布 NusaStack 印尼语零 PyTorch 自主 AI 套件及 NusaBench 1.0",
+    "summary": "面向印尼多领域生产部署需求，推出无 PyTorch 依赖的本土化 AI 套件与零泄露评测基准。"
+   },
+   "b10e93f8ad23ea1fec2ddf7f9af8b94f4131fbfa01b4fabff19aa401f521a2ca": {
+    "title": "重新审视视觉-语言表征学习中的多模态对齐问题",
+    "summary": "指出当前 VLMs 依赖图像-文本对齐范式易受标注噪声与模态失配影响。"
    }
   },
   "projects": {
@@ -932,6 +979,32 @@
      "summary": "全新“小美”App依托Personal Agent架构，整合美团本地生活服务网络，支持持续记忆与跨时间任务执行。",
      "why": "国内首个深度融合大规模实体履约网络的个人智能体应用，标志生活服务AI进入主动协同阶段。",
      "impact": "本地生活服务开发者需适配Personal Agent接口规范，以接入小美任务调度与状态同步机制。"
+    }
+   },
+   "2026-12-23": {
+    "bddcd4efcc830d18a4": {
+     "title": "AWS发布迁移评估器至AgentCore技能",
+     "summary": "Agent Toolkit for AWS新增技能，支持将自定义评估器自动迁移到Amazon Bedrock AgentCore Evaluations。",
+     "why": "降低AI代理开发中评估逻辑迁移门槛，统一评估基础设施。",
+     "impact": "开发者可减少手动重写评估器代码的工作量。"
+    },
+    "703255e789278ea894": {
+     "title": "Qwen Code发布v0.31.0版本",
+     "summary": "qwen serve --managed新增可选MySQL 8+数据库支持，通过--managed-db-url等参数配置，H2仍为默认嵌入式数据库。",
+     "why": "扩展服务部署灵活性，满足生产环境对关系型数据库的依赖需求。",
+     "impact": "需持久化存储的开发者可选用MySQL替代H2。"
+    },
+    "a530a11242c1a5d327": {
+     "title": "OpenAI Python SDK发布v3.75.0",
+     "summary": "新增模型族与API来源成本筛选、基于保存请求ID或图像嵌入的图像编辑支持，异步工作器间共享已验证账单暂停状态。",
+     "why": "提升API调用精细化控制与多模态操作稳定性。",
+     "impact": "使用图像编辑和异步任务的开发者获得更可靠的计费与执行管理。"
+    },
+    "34160d1c3f1f0f26b3": {
+     "title": "Anthropic Python SDK发布v2.25.0",
+     "summary": "Beta版stop_details类型新增schema_enforcement_failed；支持Claude Tag Bundle凭证与域名配置。",
+     "why": "增强结构化输出失败诊断能力，并扩展企业级身份认证集成选项。",
+     "impact": "依赖Schema强制与企业SSO的开发者可更精准处理中断场景。"
     }
    }
   },
