@@ -146,6 +146,10 @@ test('a complete JSON fence is accepted without accepting surrounding prose or u
   await assert.rejects(analyze(fenced(advice) + fenced(advice)), { code: 'GUIDE_JSON' });
   await assert.rejects(analyze(fenced({ ...advice, refs: ['aaa', 'other'] })), { code: 'GUIDE_REFS' });
   await assert.rejects(analyze(fenced({ ...advice, summary: '版本 99' })), { code: 'GUIDE_NUMBERS' });
+  // Planning quantities are advice, not claims. Figures about the world stay strict.
+  for (const bad of ['增长 30%。', '用了 3.5 天。', '涉及 5000 个岗位。', '2027 年会更难。'])
+    await assert.rejects(analyze(fenced({ ...advice, summary: advice.summary + bad })), { code: 'GUIDE_NUMBERS' }, bad);
+  assert.ok(await analyze(fenced({ ...advice, summary: advice.summary + '可在 2 到 3 周内做 1 个小项目。' })));
   await assert.rejects(analyze(fenced({ ...advice, summary: '危险<script>' })), { code: 'GUIDE_UNSAFE' });
 });
 

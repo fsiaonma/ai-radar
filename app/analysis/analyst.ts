@@ -118,9 +118,19 @@ function readAnalysis(raw: unknown, issue: Issue, filterCareer: boolean) {
   // often repeated from a neighbouring story, which is not an invention.
   const numbers = (s: string) => s.normalize('NFKC').match(/\d+(?:\.\d+)*/g) ?? [];
   const known = new Set(stories.flatMap((s) => numbers(s.title + ' ' + s.summary)));
+  // Advice needs small planning quantities ("2 周内做 1 个项目") that no story prints.
+  // A whole number up to 100 directly followed by a time or count unit is a plan, not a
+  // claim about the world. Versions, decimals, percentages and larger figures stay strict.
+  const plans = (s: string) =>
+    s
+      .normalize('NFKC')
+      .replace(
+        /(?<![\d.])(?:100|[1-9]?\d)\s*(?=(?:个月|个|天|周|日内|小时|分钟|次|步|项|条|种|类|份|轮|篇|套|(?:到|至|[-~–])\s*\d))(?![\d.%])/gu,
+        ' ',
+      );
   function checkNumbers(value: string, _ids: string[]) {
     check(
-      numbers(value).every((n) => known.has(n)),
+      numbers(plans(value)).every((n) => known.has(n)),
       'GUIDE_NUMBERS',
     );
   }
