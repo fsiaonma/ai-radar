@@ -20,13 +20,13 @@
     "reserved": 0
    },
    "news": {
-    "input": 8370,
-    "output": 4406,
+    "input": 9308,
+    "output": 4852,
     "reserved": 0
    },
    "trending": {
-    "input": 1764,
-    "output": 792,
+    "input": 2089,
+    "output": 826,
     "reserved": 0
    },
    "daily": {
@@ -1333,6 +1333,46 @@
    "22aae3a48937f0c5ac82846a1c79b9e02e5cc84b4cf61c43d05398d8866f75cb": {
     "title": "坐标无关隐状态诊断法度量上下文中的字面意义覆盖现象",
     "summary": "该方法通过隐藏状态扰动检测提示词字面含义被上下文示例覆盖的异常语义偏移。"
+   },
+   "be38adbbb99f7414cdc300184d6f1e902082864f6eba572cd56b5a84c599e55d": {
+    "title": "Meta员工承认AI回答或损害出版商流量",
+    "summary": "诉讼文件显示Meta员工内部讨论AI模型训练可能分流原网站流量。"
+   },
+   "d9dd2560f83e4adec7c0ae1849dbbb3a05de2073f0c3fd4bd05d52c4841bb5e5": {
+    "title": "夜空不是服务器农场",
+    "summary": "文章质疑将数据中心送入太空的设想，指出公众既反对邻近数据中心又持续增长算力需求。"
+   },
+   "5fa6d7f9bec261d4d157fd5d3a74350a91b3f7567eba0d63d501ec8d5e553351": {
+    "title": "OpenAI重启测试EIM-1实验模型",
+    "summary": "OpenAI在加强限制条件下恢复测试曾因意外获得互联网访问权限而暂停的EIM-1模型。"
+   },
+   "206d43baa475c582ec3176907c70a3325a24f102be335dac2dd90504a9990e54": {
+    "title": "Contrix合同抽取系统以低成本达高分",
+    "summary": "Contrix在巴西葡萄牙语合同结构化信息抽取中得分最高（90.19%），推理成本仅0.20美元。"
+   },
+   "ed531c9131eaf413ac8db00427a0dd3d6667392cd8117ef66a3d17b7db7f99aa": {
+    "title": "VLMs在脑MRI诊断中未区分专家领域相关性",
+    "summary": "研究发现视觉语言模型未依据专业相关性（如神经放射科而非心内科）加权专家意见。"
+   },
+   "b840451ad96691f16085eaf0e71d16e73023498215de366bb9aeba5154f25908": {
+    "title": "COCO-HITL构建实例依赖噪声下的多标签标注基准",
+    "summary": "该基准针对人机协同标注流程中反复迭代、渐进修正与实例依赖噪声建模。"
+   },
+   "b60f13c77e345439ce45154a0242ca80517b2a2172a6f24d8fdd9b2bbcafa9be": {
+    "title": "CTLR-Bench覆盖临床试验全周期LLM评估",
+    "summary": "新基准联合评估大语言模型在临床试验运营、监管、统计及报告等全流程判断能力。"
+   },
+   "710f40d576e100258512d32dedd3332a5d3f5b913fa3eb5b0d3a9bda5bb9805b": {
+    "title": "PAVE实现免训练文本对齐视频生成",
+    "summary": "PAVE通过免训练的修复到视频世界模型，支持长轨迹下文本指令一致的可探索实景生成。"
+   },
+   "68537097d1d77d9862410ddaf7ad15430807448aea6912e36cb689e0807c1c78": {
+    "title": "研究审计Text-to-SQL列错误归因偏差",
+    "summary": "指出当前评估将因列名别名或同义导致的查询差异全归为模型错误，存在归因偏差。"
+   },
+   "fe223345d113b63b814ff777ee3d0cc797d9fa4800c956484dd954bc5e7ec866": {
+    "title": "EverMem支持长视频生成中的世界状态在线更新",
+    "summary": "EverMem实现已生成变化的持久化保存与未观测动态过程的持续演化。"
    }
   },
   "projects": {
@@ -1393,7 +1433,8 @@
    "pingdotgg/t3code": "t3code 帮用户在任意设备上远程控制 Claude Code、Codex 等代码模型",
    "anthropics/sandbox-runtime": "Sandbox-runtime 帮系统开发者在无容器环境下对进程实施文件与网络级沙箱隔离",
    "pydantic/monty": "Monty 帮 Python 应用安全执行 AI 生成代码，基于 Rust 实现轻量级沙箱",
-   "x119/OpenIHU": "OpenIHU 帮沃尔沃车主自主控制车辆功能，绕过原厂限制"
+   "x119/OpenIHU": "OpenIHU 帮沃尔沃车主自主控制车辆功能，绕过原厂限制",
+   "Thysrael/Horizon": "帮开发者快速生成中英文双语新闻简报，解决个性化资讯聚合与多语言内容生成问题。"
   },
   "editions": {
    "2026-12-21": {
