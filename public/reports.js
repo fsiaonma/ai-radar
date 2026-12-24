@@ -173,13 +173,13 @@ const reports = (() => {
       active.some((s) => e.company === s.name && e.url.startsWith(s.url + '/')));
     const bars = roles.map((r) =>
       `<tr><th scope="row">${r.name}</th><td>${r.week}</td><td>${r.previous}</td>
-       <td><div class="month-cell"><span aria-hidden="true"><i style="width:${(100 * r.month / peak).toFixed(2)}%"></i></span>${r.month}</div></td></tr>`).join('');
+       <td><div class="month-cell"><span aria-hidden="true"><i style="width:${(100 * r.month / peak).toFixed(2)}%"></i></span>${r.month}</div></td><td class="fill"></td></tr>`).join('');
     return `<section class="employment-sample">
       <div class="employment-title"><h3>海外科技公司在招公告</h3><span>截至 ${esc(day)} · ${active.length} 家公司</span></div>
       <table class="role-counts">
-        <thead><tr><th scope="col">岗位方向</th><th scope="col">近 7 天</th><th scope="col">此前 7 天</th><th scope="col">近 30 天</th></tr></thead>
+        <thead><tr><th scope="col">岗位方向</th><th scope="col">近 7 天</th><th scope="col">此前 7 天</th><th scope="col">近 30 天</th><td class="fill"></td></tr></thead>
         <tbody>${bars}</tbody>
-        <tfoot><tr><th scope="row">合计</th><td>${week}</td><td>${previous}</td><td>${month}</td></tr></tfoot>
+        <tfoot><tr><th scope="row">合计</th><td>${week}</td><td>${previous}</td><td>${month}</td><td class="fill"></td></tr></tfoot>
       </table>
       <p class="employment-note">仅统计采集时仍在招且能按标题归类的公告。按最近发布日期分组，含重发，近 30 天包含近 7 天。0 表示样本中未匹配到公告。以上数据无法代表中国市场或新增就业人数。</p>
       <details class="job-sources">
@@ -209,13 +209,13 @@ const reports = (() => {
       active.some((s) => e.company === s.name));
     const bars = roles.map((r) =>
       `<tr><th scope="row">${r.name}</th><td>${r.week}</td><td>${r.previous}</td>
-       <td><div class="month-cell"><span aria-hidden="true"><i style="width:${(100 * r.month / peak).toFixed(2)}%"></i></span>${r.month}</div></td></tr>`).join('');
+       <td><div class="month-cell"><span aria-hidden="true"><i style="width:${(100 * r.month / peak).toFixed(2)}%"></i></span>${r.month}</div></td><td class="fill"></td></tr>`).join('');
     return `<section class="employment-sample employment-sample-cn">
       <div class="employment-title"><h3>国内科技公司在招公告</h3><span>截至 ${esc(day)} · ${active.length} 家公司</span></div>
       <table class="role-counts">
-        <thead><tr><th scope="col">岗位方向</th><th scope="col">近 7 天</th><th scope="col">此前 7 天</th><th scope="col">近 30 天</th></tr></thead>
+        <thead><tr><th scope="col">岗位方向</th><th scope="col">近 7 天</th><th scope="col">此前 7 天</th><th scope="col">近 30 天</th><td class="fill"></td></tr></thead>
         <tbody>${bars}</tbody>
-        <tfoot><tr><th scope="row">合计</th><td>${week}</td><td>${previous}</td><td>${month}</td></tr></tfoot>
+        <tfoot><tr><th scope="row">合计</th><td>${week}</td><td>${previous}</td><td>${month}</td><td class="fill"></td></tr></tfoot>
       </table>
       <p class="employment-note">仅统计采集时仍在招且能按标题归类的研发相关公告。有更新时间的岗位按最近更新日期分组，近 30 天包含近 7 天；米哈游等仅提供在招列表的岗位只计入近 30 天。拼多多为官网公开的校招池。唯品会、虎牙、欢聚待接入公开接口。0 表示未匹配到公告。不能代表全行业就业。</p>
       <details class="job-sources">

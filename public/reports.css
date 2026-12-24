@@ -943,8 +943,7 @@ footer {
   justify-content: space-between;
 }
 .role-counts {
-  width: max-content;
-  max-width: 100%;
+  width: 100%;
   margin-top: 8px;
   border-collapse: collapse;
   text-align: right;
@@ -973,12 +972,23 @@ footer {
 .role-counts tfoot > tr > * {
   border-bottom: 0;
 }
-.role-counts th:last-child {
-  width: 12.5rem;
+/* Counts stay in a readable block on the left; the empty last cell carries the row lines to the edge. */
+.role-counts th:first-child {
+  width: 10rem;
+}
+.role-counts tr > :nth-child(2) {
+  width: 7rem;
+}
+.role-counts tr > :nth-child(3) {
+  width: 8rem;
+}
+.role-counts tr > :nth-child(4) {
+  width: 18rem;
+  padding-left: 22px;
 }
 .month-cell {
   display: grid;
-  grid-template-columns: minmax(7rem, 9rem) minmax(3ch, auto);
+  grid-template-columns: 1fr minmax(3ch, auto);
   align-items: center;
   gap: 8px;
 }
@@ -1081,8 +1091,17 @@ footer {
   .role-counts th {
     padding: 8px 3px;
   }
-  .role-counts th:last-child {
-    width: 8.5rem;
+  .role-counts th:first-child,
+  .role-counts tr > :nth-child(2),
+  .role-counts tr > :nth-child(3) {
+    width: auto;
+  }
+  .role-counts tr > :nth-child(4) {
+    width: 28%;
+    padding-left: 3px;
+  }
+  .role-counts .fill {
+    display: none;
   }
   .month-cell {
     gap: 4px;
