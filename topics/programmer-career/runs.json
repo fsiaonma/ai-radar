@@ -1,5 +1,47 @@
 [
  {
+  "id": "programmer-career-20261224T091641Z",
+  "at": "2026-12-24T09:16:41.887Z",
+  "signals": [
+   {
+    "itemId": "6a67d9dc8034062475",
+    "title": "聚焦数字经济、人工智能等领域，新职业征集启动",
+    "url": "https://36kr.com/newsflashes/4125959841714953"
+   },
+   {
+    "itemId": "6ee87ca400648ecc24",
+    "title": "AI人才培养实效，听企业说｜头部智能终端企业AI人才体系化升级实践",
+    "url": "https://www.infoq.cn/article/RFf8Qkhugpsuzxi8YgSM"
+   },
+   {
+    "itemId": "6ff1c181b99f593af9",
+    "title": "「智能体时代，AI 人才粮仓怎么建？」极客时间赵钰莹2026培训年会DTDS专场分享精华",
+    "url": "https://www.infoq.cn/article/Vl5qzju3IdoC4xpRuKpG"
+   },
+   {
+    "itemId": "82a1158666a8d606ff",
+    "title": "告别文档苦力！智能体接手用例编写，工程师回归实车测试",
+    "url": "https://www.qbitai.com/2026/12/519077.html"
+   },
+   {
+    "itemId": "bfb9c42729025df0d7",
+    "title": "智能体时代企业如何培养“超级员工”？极客时间解码AI人才培养的底层逻辑",
+    "url": "https://www.infoq.cn/article/VKOJjW5JKtmx4RptZkeV"
+   },
+   {
+    "itemId": "31cfef68044d9ef685",
+    "title": "心动公司CEO黄一孟对游戏开发者说：恕我直言，画面60分的游戏现在到哪里都没竞争力，你认同吗？",
+    "url": "https://www.zhihu.com/question/2119127822820287084"
+   }
+  ],
+  "quarantined": 0,
+  "outcome": "failed",
+  "error": "模型调用未完成",
+  "durationMs": 15,
+  "tools": [],
+  "elpis": {}
+ },
+ {
   "id": "programmer-career-20261222T172042Z",
   "at": "2026-12-22T17:20:42.636Z",
   "signals": [

@@ -469,7 +469,10 @@
   "count": 3,
   "lastRunAt": "2026-12-22T17:20:42.636Z",
   "lastSuccessAt": "2026-12-22T17:20:42.636Z",
-  "failures": null
+  "failures": {
+   "date": "2026-12-24",
+   "count": 1
+  }
  },
  "seen": [
   "79d2f71d8c998b2c71",
