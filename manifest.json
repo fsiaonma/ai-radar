@@ -3,9 +3,9 @@
  "usage": {
   "date": "2026-12-24",
   "tokens": 0,
-  "runs": 11
+  "runs": 12
  },
- "updatedAt": "2026-12-24T09:16:41.887Z",
+ "updatedAt": "2026-12-24T12:02:19.612Z",
  "briefs": [
   "2026-12-23",
   "2026-12-22",
@@ -20,13 +20,13 @@
     "reserved": 0
    },
    "news": {
-    "input": 7447,
-    "output": 3887,
+    "input": 8370,
+    "output": 4406,
     "reserved": 0
    },
    "trending": {
-    "input": 1124,
-    "output": 524,
+    "input": 1764,
+    "output": 792,
     "reserved": 0
    },
    "daily": {
@@ -1293,6 +1293,46 @@
    "ddeb4042b8f3b7782b757b0c1579ac6c31e649f188f1fc4712da713abdbd24f2": {
     "title": "ParalleLM揭示多语言并行训练不等于并行学习",
     "summary": "实证表明语言模型跨语言性能差异不能仅归因于训练数据量不均，存在更深层学习机制偏差。"
+   },
+   "ec492fb2dcbc439e472346cc61820768f57c57a7568685bc5dcc981493d3432e": {
+    "title": "研究提出两层分位数间隙损失函数用于单图身份训练",
+    "summary": "该方法通过样本对的分位数间隙损失，缓解人脸识别中训练多图但部署仅单图导致的配对偏差问题。"
+   },
+   "e703599447909f5973c89572d18c35c717b57e31bf3842fc5ca825121c544d12": {
+    "title": "BEYOND数据集发布，支持七层人类交互理解",
+    "summary": "BEYOND是首个连接意图、后果、错误响应等七层语义的多模态人类交互理解数据集。"
+   },
+   "335f381005c7368c40ee182011306c20f532b369076fc633cda9b175e29e6fcd": {
+    "title": "MIMIR方法实现全切片图像在病理基础模型特征空间中的自监督配准",
+    "summary": "MIMIR利用冻结的UNI病理基础模型，在其特征空间中完成显微镜图像配准，无需微调。"
+   },
+   "29e64820d613dfca07eead00daa07f6f7dd3768c8c12645a871559f59c2b53b1": {
+    "title": "Glass-Box Compaction提出基于图编辑的记忆解释与控制方法",
+    "summary": "该方法将智能体工作记忆压缩建模为可解释、可编辑的图结构操作，替代黑箱截断或重排序。"
+   },
+   "b6bdd8c1c1cea26f9359957fb3f04ed869f3959d32f64d7600a2739dbfae72c8": {
+    "title": "Edit-Path Cache Repair解决长上下文编辑后的KV缓存修复问题",
+    "summary": "该技术在原地编辑上下文后动态修复预取的键值缓存，保障后续生成一致性。"
+   },
+   "3b62b563c8cfdf7003057eddfad97884de3c01e4798b386f9a63932841d14c23": {
+    "title": "SIRA提出可见性耦合内存以支持室内长视频推理",
+    "summary": "SIRA构建轻量在线内存，仅保留与当前可视区域关联的语义状态，避免存储原始视频。"
+   },
+   "fbdb883e780e69c534441ce08e632cf18251226cfa83954292fe6696fb14b4ff": {
+    "title": "评估五种开源大模型在印地语等语言指令遵循能力",
+    "summary": "研究系统评测了五个开放权重大语言模型对印地语等指示性语言指令的遵守程度与生成质量。"
+   },
+   "cd4d14b0870f8d1a0dbd67f0a63a2aaa1eec1ca8db563d57e556d41f56e373d3": {
+    "title": "预算约束下代理断言验证需兼顾选择器与校验器协同优化",
+    "summary": "研究发现高分句子选择器未必降低整体验证损失，揭示选择-校验级联链的非单调性。"
+   },
+   "f6ce61484f946cd163718de60480c5b6a9f704d5675c84e35fc106a89949b11f": {
+    "title": "ASEC提出任务引导的语义事件链自适应建模方法",
+    "summary": "ASEC根据操作任务动态划分事件边界，平衡运动细节与证据采集成本。"
+   },
+   "22aae3a48937f0c5ac82846a1c79b9e02e5cc84b4cf61c43d05398d8866f75cb": {
+    "title": "坐标无关隐状态诊断法度量上下文中的字面意义覆盖现象",
+    "summary": "该方法通过隐藏状态扰动检测提示词字面含义被上下文示例覆盖的异常语义偏移。"
    }
   },
   "projects": {
@@ -1344,7 +1384,16 @@
    "keycloak/keycloak": "Keycloak 帮企业开发者统一管理现代应用的身份认证与权限控制",
    "appwrite/appwrite": "Appwrite 为全栈开发者提供开源后端服务，降低自建基础设施复杂度",
    "mrdoob/three.js": "Three.js 帮前端开发者在浏览器中渲染 3D 内容，无需原生图形编程",
-   "evanw/esbuild": "Esbuild 帮前端工程师加速 JavaScript/TypeScript 构建过程，提升本地开发体验"
+   "evanw/esbuild": "Esbuild 帮前端工程师加速 JavaScript/TypeScript 构建过程，提升本地开发体验",
+   "google-gemini/demolab": "开发者用 Gemini Demo Lab 的技能、提示词和脚本快速复现和构建模型演示",
+   "stablyai/orca": "Orca 帮开发者统一调度多厂商 AI 模型（如 Claude Code、Grok），支持跨端运行",
+   "f/prompts.chat": "Prompts.chat 帮团队安全共享与管理提示词，支持私有化部署保障数据隐私",
+   "BerriAI/litellm": "LiteLLM 帮开发者用统一接口调用 100+ LLM 服务，集成成本追踪与安全管控",
+   "anthropics/skills": "Anthropic Skills 仓库帮 Agent 开发者复用和发布标准化技能模块",
+   "pingdotgg/t3code": "t3code 帮用户在任意设备上远程控制 Claude Code、Codex 等代码模型",
+   "anthropics/sandbox-runtime": "Sandbox-runtime 帮系统开发者在无容器环境下对进程实施文件与网络级沙箱隔离",
+   "pydantic/monty": "Monty 帮 Python 应用安全执行 AI 生成代码，基于 Rust 实现轻量级沙箱",
+   "x119/OpenIHU": "OpenIHU 帮沃尔沃车主自主控制车辆功能，绕过原厂限制"
   },
   "editions": {
    "2026-12-21": {
