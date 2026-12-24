@@ -311,6 +311,9 @@ const reports = (() => {
         ? blank('这期精选未收录', '这里可以回看最近 30 期精选。', '#daily', '阅读最新一期')
         : blank('今日精选', '暂时没有已发布的精选，先浏览最新资讯。', '#home', '查看资讯');
     const { date: day, stories } = issue;
+    const releases = (Array.isArray(issue.releases) ? issue.releases : []).filter(
+      (r) => r && typeof r.title === 'string' && urlOK(r.url),
+    );
     const teaser = developerGuide(issue)
       ? `<a class="career-teaser" href="#topic/programmer-career/career/${day}"><b>${icon('trending', 16)}就业趋势</b>
           <span>${esc(reading(issue).career?.outlook || issue.employmentReading || '本期招聘数据已更新。')}</span>
@@ -341,18 +344,27 @@ const reports = (() => {
           <div class="edition-stories" id="stories">
             ${stories
               .map(
-                (i, index) => `<section class="brief-item">
+                (i, index) => `${i.section && i.section !== stories[index - 1]?.section ? `<h3 class="edition-part">${esc(i.section)}</h3>` : ''}
+            <section class="brief-item${i.section === '头条' ? ' brief-lead' : ''}">
               <b class="brief-index">${rankText(index + 1)}</b>
               <div class="brief-text">
-                <div class="brief-meta">${source(i)}<span>${esc(i.category)}</span>${find(i.id) ? bookmark(i) : ''}</div>
+                <div class="brief-meta">${source(i)}<span>${esc(i.type || i.category)}</span>${i.outlets > 1 ? `<span class="outlets">${i.outlets} 家报道</span>` : ''}${find(i.id) ? bookmark(i) : ''}</div>
                 <h2><a href="${esc(i.url)}" ${external}>${esc(i.title)} ${icon('external', 16)}</a></h2>
                 ${i.summary ? `<p>${esc(i.summary)}</p>` : ''}
-                ${i.why ? `<p class="angle"><b>为何关注</b> ${esc(i.why)}</p>` : ''}
+                ${i.why ? `<p class="angle"><b>${i.section ? '为什么值得看' : '为何关注'}</b> ${esc(i.why)}</p>` : ''}
                 ${i.impact ? `<p class="angle"><b>开发者影响</b> ${esc(i.impact)}</p>` : ''}
               </div>
             </section>`,
               )
               .join('')}
+            ${
+              releases.length
+                ? `<h3 class="edition-part">版本速览</h3>
+            <p class="edition-releases">${releases
+              .map((r) => `<a href="${esc(r.url)}" ${external}>${esc(r.title)}</a>`)
+              .join('<span>·</span>')}</p>`
+                : ''
+            }
           </div>
         </article>
         <aside class="archive-side">
@@ -365,7 +377,7 @@ const reports = (() => {
           }
           <section class="panel issue-info">
             <h2>${icon('clock', 18)}出刊时间</h2>
-            <p>${issue.cutoff ? "北京时间每天 08:00 截稿，精选过去 24 小时的要闻，按重要性与来源多样性选取。" : "历史日报按北京时间自然日汇总。"}点击标题可阅读原文。</p>
+            <p>${issue.cutoff ? (stories[0].section ? '北京时间每天 08:00 截稿。AI 编辑逐条读过过去 24 小时的资讯，只留下对转向 AI 的程序员有用的内容，没有值得看的就少选。' : '北京时间每天 08:00 截稿，精选过去 24 小时的要闻。') : '历史日报按北京时间自然日汇总。'}点击标题可阅读原文。</p>
             <p>本期生成于 ${stamp(issue.generatedAt)}</p>
             <a class="full" href="#trending">浏览开源热榜 ${icon('arrow', 15)}</a>
           </section>

@@ -4,7 +4,7 @@
 
 # AI Radar · AI 智探
 
-**AI 行业认知引擎。每小时读一遍资讯，对六个长期议题保持判断，只在证据变了的时候才改判断。**
+**给程序员的 AI 资讯与职业洞察。每小时读一遍资讯，由 AI 编辑挑出值得看的，并对「AI 时代程序员的职业出路」保持判断，只在证据变了的时候才改判断。**
 
 [![工作流](https://github.com/fsiaonma/elpis-radar/actions/workflows/update-news.yml/badge.svg)](https://github.com/fsiaonma/elpis-radar/actions/workflows/update-news.yml)
 ![Node.js 22.12 或更高](https://img.shields.io/badge/node-%E2%89%A5%2022.12-09ae78)
@@ -16,7 +16,7 @@
 
 [English](./README.md) · **简体中文**
 
-<a href="https://fsiaonma.github.io/elpis-radar/#insight"><img src="docs/screenshots/insight.jpg" alt="AI Radar 趋势洞察页：顶部是当日研究简报，下面是各议题的近期变化和对应证据" width="900"></a>
+<a href="https://fsiaonma.github.io/elpis-radar/#career"><img src="docs/screenshots/topic.jpg" alt="AI Radar 议题页：当前结论、置信度和证据" width="900"></a>
 
 </div>
 
@@ -24,7 +24,7 @@
 
 AI Radar 基于 [Elpis](https://github.com/fsiaonma/elpis) 构建，面向开发者，尤其是正在转向 AI 应用开发的程序员。
 
-它每小时采集 54 个来源的资讯，出日报和 GitHub 热榜。这些资讯是原料：每个长期议题由一个 Topic Agent 负责，它读新资讯、核对原文、和自己已有的判断对比，只在证据足够时更新认知，并把每次变化连同证据记录下来。
+它每小时采集 54 个来源的资讯。一位 AI 编辑逐条判断每条资讯对转向 AI 的程序员有没有用，最新资讯默认只显示值得看的，今日精选也从中选出。这些资讯同时是研究的原料：长期议题由 Topic Agent 负责，它读新资讯、核对原文、和自己已有的判断对比，只在证据足够时更新认知，并把每次变化连同证据记录下来。
 
 整套系统只用 GitHub：Actions 定时运行，认知状态存在仓库的 `radar-cognition` 分支，Pages 发布静态站，Secrets 保管模型密钥。没有服务器和数据库。
 
@@ -42,19 +42,16 @@ AI Radar 基于 [Elpis](https://github.com/fsiaonma/elpis) 构建，面向开发
 
 ## 功能
 
-- **趋势洞察。** 六个长期议题，各有当前结论、置信度、正反两面的证据，以及判断变化的完整记录。
-- **每日研究简报。** 每天北京时间 08:00 后最多生成一份，素材只有当期真实发生的变化。每一句都必须引用素材编号，否则丢弃。
-- **今日精选。** 从过去 24 小时的资讯中按主题、来源多样性和推荐分选出最多 8 条，同一来源最多 2 条。保留 30 期，每期可下载 Markdown。
+- **今日精选。** 每天北京时间 08:00 从过去 24 小时里编辑判断值得看的资讯中选出。结构固定：一条头条，最多 3 条工具与模型更新、2 条工程实践、2 条行业与职业，版本更新合并成一行「版本速览」。每条都写明为什么值得看，同一来源最多 2 条，没有值得看的就少选。保留 30 期，每期可下载 Markdown。
+- **最新资讯。** 默认只显示值得看的内容，按日期和类型（发布、实践、观点、行业、招聘）分组，标题和摘要统一为中文，多家报道同一件事时合并成一条并标出家数。点「全部」可以看到其余内容。论文列表、逐提交构建和补丁版本只在搜索和来源页里出现。
+- **程序员出路。** 长期议题「AI 时代程序员的职业出路」的当前结论、置信度、正反两面的证据，以及判断变化的完整记录。
 - **程序员就业趋势。** 8 家海外公司和 6 家国内公司的在招职位按七类方向归类，加上 Indeed Hiring Lab 的软件开发招聘指数和分岗建议。
 - **开源热榜。** 每小时记录一次 GitHub Trending 日榜，保留 24 次记录，显示与上次记录相比的星标变化。
-- **技术雷达。** 统计资料库里各跟踪词按日出现的文章数，每周生成一次技术阶段观察。
 - **阅读器。** 按 `/` 搜索，支持收藏、关注来源、「上次访问后新增」和深色模式。这些数据只保存在浏览器里。
 
-| 今日精选 | 议题与当前结论 |
+| 今日精选 | 开源热榜 |
 |:---:|:---:|
-| [![今日精选](docs/screenshots/daily.jpg)](https://fsiaonma.github.io/elpis-radar/#daily) | [![议题页：当前结论、置信度和证据](docs/screenshots/topic.jpg)](https://fsiaonma.github.io/elpis-radar/#topic/ai-agent) |
-| **开源热榜** | **技术雷达** |
-| [![开源热榜](docs/screenshots/trending.jpg)](https://fsiaonma.github.io/elpis-radar/#trending) | [![技术雷达](docs/screenshots/radar.jpg)](https://fsiaonma.github.io/elpis-radar/#radar) |
+| [![今日精选](docs/screenshots/daily.jpg)](https://fsiaonma.github.io/elpis-radar/#daily) | [![开源热榜](docs/screenshots/trending.jpg)](https://fsiaonma.github.io/elpis-radar/#trending) |
 
 ## 在线站点
 
@@ -63,11 +60,9 @@ AI Radar 基于 [Elpis](https://github.com/fsiaonma/elpis) 构建，面向开发
 | 页面 | 内容 |
 |---|---|
 | [今日精选](https://fsiaonma.github.io/elpis-radar/#daily) | 每日精选和往期 |
-| [最新资讯](https://fsiaonma.github.io/elpis-radar/#home) | 全部已采集资讯，可按推荐分或时间排序 |
-| [趋势洞察](https://fsiaonma.github.io/elpis-radar/#insight) | 研究简报和六个议题 |
-| [程序员职业出路](https://fsiaonma.github.io/elpis-radar/#topic/programmer-career) | 职业议题，含招聘数据和分岗建议 |
+| [最新资讯](https://fsiaonma.github.io/elpis-radar/#home) | 编辑判断值得看的资讯，按日期和类型分组，可切换到全部 |
+| [程序员出路](https://fsiaonma.github.io/elpis-radar/#career) | 职业议题的结论与证据，含招聘数据和分岗建议 |
 | [开源热榜](https://fsiaonma.github.io/elpis-radar/#trending) | 每小时的 GitHub Trending 记录 |
-| [技术雷达](https://fsiaonma.github.io/elpis-radar/#radar) | 近 7、30、90 天的词频 |
 | [认知快照](https://fsiaonma.github.io/elpis-radar/cognition.json) · [Markdown 索引](https://fsiaonma.github.io/elpis-radar/news/index.md) | 同一份结果的 JSON 和 Markdown |
 
 ## 快速开始
@@ -89,10 +84,10 @@ npm start
 ```bash
 npm run collect
 RADAR_RESEARCH_API_KEY="你的密钥" npm run research
-RADAR_RESEARCH_API_KEY="你的密钥" npm run research -- --topic ai-coding --force
+RADAR_RESEARCH_API_KEY="你的密钥" npm run research -- --topic programmer-career --force
 ```
 
-研究会把公开资讯的标题、摘录和抓取到的网页片段发送给该服务，并产生费用。一个议题一轮大约 3 至 5 万 Token。
+研究会把公开资讯的标题、摘录和抓取到的网页片段发送给该服务，并产生费用。一个议题一轮大约 5 至 8 万 Token。
 
 ### 命令
 
@@ -150,7 +145,7 @@ flowchart LR
 
 ### 议题
 
-内置六个议题，配置在 [config/topics](config/topics)：AI 时代程序员的职业出路、AI Coding 与软件工程范式演进、AI Agent 技术与工程体系演进、全球大模型能力与竞争格局、AI 原生应用与商业模式演进、AI 基础设施与算力成本演进。
+当前只研究一个议题：AI 时代程序员的职业出路。[config/topics](config/topics) 里还有五个已停用的议题（AI Coding、AI Agent、大模型格局、AI 原生应用、AI 基础设施），配置里标了 `"enabled": false`，不参与研究，也不在站点上显示。去掉这一行就能重新启用，站点的「程序员出路」页面只展示职业议题。
 
 新增议题只需要加一个 JSON 文件，不改代码。构建时 [topic-agents.mjs](scripts/topic-agents.mjs) 为每个文件生成一个 Elpis Agent。
 
@@ -184,7 +179,7 @@ flowchart LR
 |---|---|
 | Job | [topic-research](app/jobs/topic-research.job.ts)、[research-brief](app/jobs/research-brief.job.ts)、[collect-news](app/jobs/collect-news.job.ts)、[daily-report](app/jobs/daily-report.job.ts) 和 [github-trending](app/jobs/github-trending.job.ts)，都经 `jobStart` 运行 |
 | Module | [CognitionService](app/modules/cognition/cognition.service.ts) 负责加载状态、调度 Agent 和发布。[RadarService](app/modules/radar/radar.service.ts) 供本地定时器、命令行和 Pages 构建共用 |
-| Agent | 每个议题一个 `topic-<id>`，另有 [cognition-reviewer](app/agents/cognition-reviewer.agent.ts)、[brief-editor](app/agents/brief-editor.agent.ts) 和 [industry-analyst](app/agents/industry-analyst.agent.ts) |
+| Agent | 每个议题一个 `topic-<id>`，另有 [cognition-reviewer](app/agents/cognition-reviewer.agent.ts)、[brief-editor](app/agents/brief-editor.agent.ts)、[industry-analyst](app/agents/industry-analyst.agent.ts) 和给资讯打分的 [news-editor](app/agents/news-editor.agent.ts) |
 | Skill | [recall_cognition](app/skills/recall-cognition.skill.ts)、[search_signals](app/skills/search-signals.skill.ts)、[search_external](app/skills/search-external.skill.ts)、[read_source](app/skills/read-source.skill.ts)、[record_evidence](app/skills/record-evidence.skill.ts)、[read_history](app/skills/read-history.skill.ts) |
 | 编排 | Elpis 的规划、执行、观察循环驱动研究，步数上限来自 `ai.runtime.maxIterations` |
 | Trace 与评测 | 每轮的 `runId`、步骤概要和 `runAssertions` 结果写入 `runs.json`，可与本机 `.elpis/trace` 对照 |
@@ -197,7 +192,7 @@ flowchart LR
 |---|---|---|
 | `RADAR_RESEARCH_API_KEY` | – | 启用议题研究和研究简报 |
 | `RADAR_RESEARCH_BASE_URL` / `RADAR_RESEARCH_MODEL` | 百炼北京地域 / `qwen-plus` | 任何兼容 Chat Completions 的服务 |
-| `RADAR_DAILY_API_KEY` | – | 启用日报里的就业解读和分岗建议 |
+| `RADAR_DAILY_API_KEY` | – | 启用资讯的编辑判断（值得看、类型、中文标题和理由）以及日报里的就业解读和分岗建议 |
 | `RADAR_API_KEY` / `RADAR_MODEL` | – | 启用单条资讯的中文摘要，结果保存在 `data/summaries.json` |
 | `RADAR_BASE_URL` | `https://api.openai.com/v1` | 摘要使用的接口地址，仅支持 HTTPS 或本机 HTTP |
 | `RADAR_AI_LIMIT` | `5` | 每轮摘要条数，0 至 30 |
@@ -208,15 +203,16 @@ flowchart LR
 
 | 配置 | 默认 | 含义 |
 |---|---|---|
-| `maxTopicsPerRun` | 2 | 每次运行最多研究几个议题，其余排到下一轮 |
+| `maxTopicsPerRun` | 1 | 每次运行最多研究几个议题，其余排到下一轮 |
 | `dailyTokenBudget` | 100000 | 每个北京时间自然日的 Token 上限，用完后当日不再研究 |
+| `minRunTokens` | 60000 | 当日剩余额度低于这个数就不再开始新一轮，留到第二天 |
 | `maxSteps` | 10 | 单个 Agent 的最大规划步数 |
 | `maxToolCalls` / `maxReads` / `maxExternalSearches` | 14 / 3 / 2 | 单轮工具调用、全文阅读和外部检索次数 |
 | `runTimeoutMs` | 300000 | 单个议题的研究时限 |
 | `maxFailuresPerDay` | 2 | 同一议题当日失败达到次数后暂停 |
 | `minIndependentForRevision` | 2 | 推翻判断所需的独立来源数 |
 
-**Pages 端预算。** 线上站点按北京时间自然日核算，共 20 万 Token：精选含就业解读 2 万，最新资讯 3 万，议题研究 10 万，每日简报 3 万，开源热榜与技术雷达各 1 万。每次调用前按请求大小和输出上限预留，返回用量后结算。Actions Summary 列出分项数字。工作流中断可能丢失当轮用量，建议同时配置供应商费用上限。
+**Pages 端预算。** 线上站点按北京时间自然日核算，共 20 万 Token：就业解读 3 万，资讯的编辑判断 4 万，议题研究 10 万，每日简报 2 万，开源热榜 1 万。每次调用前按估算的 Token 数和输出上限预留，返回用量后结算。额度用完属于正常跳过：不记为失败，不占用当日的失败次数，第二天继续。Actions Summary 列出分项数字。工作流中断可能丢失当轮用量，建议同时配置供应商费用上限。
 
 ## 部署
 
@@ -228,10 +224,10 @@ GitHub Actions 计划在每小时整点和半点运行。先采集并去重，�
 
 1. 把源码推到自己的仓库，默认分支为 `main`。
 2. 在 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
-3. 可选：新建仓库密钥 `DASHSCOPE_API_KEY`（百炼北京地域），启用日报解读和议题研究。研究要换用其他服务时，设置密钥 `RADAR_RESEARCH_API_KEY` 以及变量 `RADAR_RESEARCH_BASE_URL` 和 `RADAR_RESEARCH_MODEL`。
+3. 可选：新建仓库密钥 `DASHSCOPE_API_KEY`（百炼北京地域），启用编辑判断、日报解读和议题研究。研究要换用其他服务时，设置密钥 `RADAR_RESEARCH_API_KEY` 以及变量 `RADAR_RESEARCH_BASE_URL` 和 `RADAR_RESEARCH_MODEL`。
 4. 在 **Actions → AI Radar** 查看首次运行。站点地址通常是 `https://OWNER.github.io/REPO/`。
 
-没有密钥也能采集并发布基础日报和就业图表，并展示随项目提供的 `data/cognition-seed` 中的认知。公开仓库意味着网站、源码、资讯归档和认知状态均可公开访问。
+没有密钥也能采集并发布就业图表和按推荐分选出的基础日报（没有编辑判断时，最新资讯显示全部内容），并展示随项目提供的 `data/cognition-seed` 中的认知。公开仓库意味着网站、源码、资讯归档和认知状态均可公开访问。
 
 ## 可靠性与安全
 
@@ -244,10 +240,11 @@ GitHub Actions 计划在每小时整点和半点运行。先采集并去重，�
 ## 数据与限制
 
 - **信息源。** [lib/feeds.mjs](lib/feeds.mjs) 配置 54 个来源，通过 RSS、Atom、GitHub 发布记录、官方日志或站点公开的列表接口获取。综合类来源只收录标题或摘要提到 AI 的条目，每源每次最多保留 18 条。
-- **资料库。** `data/cache.json` 保留近 90 天的记录，总量上限 5000。某个来源出错会保留历史数据。
-- **排序。** [lib/rank.mjs](lib/rank.mjs) 基于规范化 URL、明确的产品版本及同日同标题合并内容，可能漏掉不同媒体对同一事件的改写。
+- **资料库。** `data/cache.json` 保留近 30 天的记录和每个来源最近的一条，总量上限 5000。某个来源出错会保留历史数据。
+- **分层。** arXiv 论文列表、llama.cpp 的逐提交构建和各项目的补丁版本属于背景材料：可以搜索，研究也会读，但不进资讯列表和今日精选。
+- **编辑判断。** [lib/editor.mjs](lib/editor.mjs) 把近三天的新资讯分批交给模型，每条只判断一次：0 至 3 分的阅读价值、类型、中文标题、一句事实摘要和值得看的理由。2 分及以上才算值得看。这是模型的判断，可能看走眼，原文标题和摘录在详情里可以展开。
+- **去重与合并。** [lib/rank.mjs](lib/rank.mjs) 基于规范化 URL、明确的产品版本及同日同标题合并内容。不同媒体对同一事件的改写由编辑模型识别后并成一条，可能有漏并或误并。
 - **招聘数据。** 海外职位来自 [Ashby 公开职位接口](https://developers.ashbyhq.com/docs/public-job-posting-api)，国内职位来自各公司官网，市场指数节选自 [Indeed Hiring Lab](https://github.com/hiring-lab/job_postings_tracker)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。这些都是样本，不能据此推断录用人数，也不能代表任何国家的全行业。
-- **技术雷达。** 统计只反映本站资料库，不能推断全网热度。
 - **生成内容。** 引用和结构校验无法保证模型对原文的理解完全准确。发布信息和研究主张应以原始链接为准。
 
 ## 项目结构
@@ -266,11 +263,12 @@ config/
 lib/
   cognition/         感知、状态、证据、演进、周期、简报、发布
   feeds.mjs          54 个信息源
-  rank.mjs           去重与评分
+  rank.mjs           去重、分层与评分
+  editor.mjs         编辑判断与同一事件合并
   daily.mjs、trending.mjs、hiring*.mjs、market.mjs
 public/              静态阅读器：index.html、app.js、样式、图标
 scripts/             Pages 构建、研究运行、归档、Topic Agent 生成
-data/                中文精选、初始数据，以及来自真实研究的认知起点数据
+data/                人工精选条目（默认为空），以及来自真实研究的认知起点数据
 test/                解析、去重、快照和认知门控的测试
 ```
 

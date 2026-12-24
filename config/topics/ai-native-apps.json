@@ -1,4 +1,5 @@
 {
+  "enabled": false,
   "id": "ai-native-apps",
   "title": "AI 原生应用与商业模式演进",
   "definition": "以模型和 Agent 为核心能力构建的应用正在形成怎样的产品形态、定价方式和商业模式。",

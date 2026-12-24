@@ -4,7 +4,7 @@
 
 # AI Radar
 
-**A cognition engine for the AI industry. It reads the news every hour, keeps a standing judgment on six long-running topics, and changes that judgment only when the evidence does.**
+**AI news and career insight for programmers. It reads the news every hour, has an AI editor pick what is worth reading, keeps a standing judgment on where programmer careers are heading in the AI era, and changes that judgment only when the evidence does.**
 
 [![Workflow](https://github.com/fsiaonma/elpis-radar/actions/workflows/update-news.yml/badge.svg)](https://github.com/fsiaonma/elpis-radar/actions/workflows/update-news.yml)
 ![Node.js 22.12 or later](https://img.shields.io/badge/node-%E2%89%A5%2022.12-09ae78)
@@ -16,7 +16,7 @@
 
 **English** · [简体中文](./README.zh-CN.md)
 
-<a href="https://fsiaonma.github.io/elpis-radar/#insight"><img src="docs/screenshots/insight.jpg" alt="AI Radar insights page: today's research brief on top, followed by the recent changes of each topic with their evidence" width="900"></a>
+<a href="https://fsiaonma.github.io/elpis-radar/#career"><img src="docs/screenshots/topic.jpg" alt="AI Radar topic page with its current conclusions, confidence and evidence" width="900"></a>
 
 </div>
 
@@ -24,7 +24,7 @@
 
 AI Radar is built on [Elpis](https://github.com/fsiaonma/elpis) for developers, and especially for programmers moving into AI application work.
 
-It collects news from 54 sources every hour and publishes a daily digest and a GitHub trending board. The news is raw material. Each long-running topic is owned by a Topic Agent that reads what is new, checks the original text, compares it with the judgments it already holds, and updates them only when the evidence is sufficient. Every change is recorded together with the evidence behind it.
+It collects news from 54 sources every hour. An AI editor judges each item for its use to a programmer moving into AI. The news list shows only what is worth reading by default, and the daily picks are chosen from it. The same news is raw material for research. A long-running topic is owned by a Topic Agent that reads what is new, checks the original text, compares it with the judgments it already holds, and updates them only when the evidence is sufficient. Every change is recorded together with the evidence behind it.
 
 The whole system runs on GitHub alone. Actions runs it on a schedule, the cognition state lives on the `radar-cognition` branch, Pages publishes the static site, and Secrets holds the model key. There is no server and no database.
 
@@ -44,19 +44,16 @@ An AI news feed tells you what happened today and forgets it tomorrow. AI Radar 
 
 ## Features
 
-- **Insights.** Six long-running topics, each with current conclusions, confidence, supporting and opposing evidence, and the full record of how the judgment changed.
-- **Daily research brief.** Generated at most once a day after 08:00 Beijing time from the changes that really happened. Every sentence must cite a material id or it is dropped.
-- **Today's picks.** Up to 8 items from the previous 24 hours, chosen by topic, source diversity and score, at most 2 per source. 30 issues are kept and each can be downloaded as Markdown.
+- **Today's picks.** Chosen every day at 08:00 Beijing time from what the editor found worth reading in the previous 24 hours. The structure is fixed: one lead story, up to 3 tool and model updates, 2 engineering practices and 2 industry and career items, with version updates folded into one line. Each item says why it is worth reading, a source appears at most twice, and a quiet day gets a shorter issue. 30 issues are kept and each can be downloaded as Markdown.
+- **Latest news.** Shows only what is worth reading by default, grouped by date and kind (release, practice, opinion, industry, hiring). Titles and summaries are in Chinese, and several outlets covering one event become one entry with the number of outlets. "All" shows the rest. Paper listings, per-commit builds and patch releases appear only in search and on source pages.
+- **Programmer careers.** The current conclusions of the long-running topic "programmer careers in the AI era", with confidence, supporting and opposing evidence, and the full record of how the judgment changed.
 - **Programmer job trends.** Open roles at 8 overseas and 6 Chinese companies sorted into seven directions, the Indeed Hiring Lab software development index, and per-role advice.
 - **Open source trending.** The GitHub Trending daily list recorded every hour, 24 records kept, with the star change since the previous record.
-- **Tech radar.** How many collected articles mention each tracked term per day, plus a weekly stage observation.
 - **Reader.** Search with `/`, bookmarks, followed sources, "new since last visit", and dark mode. All of it is stored in the browser only.
 
-| Today's picks | A topic and its conclusions |
+| Today's picks | Open source trending |
 |:---:|:---:|
-| [![Today's picks](docs/screenshots/daily.jpg)](https://fsiaonma.github.io/elpis-radar/#daily) | [![A topic page with its current conclusions, confidence and evidence](docs/screenshots/topic.jpg)](https://fsiaonma.github.io/elpis-radar/#topic/ai-agent) |
-| **Open source trending** | **Tech radar** |
-| [![Open source trending](docs/screenshots/trending.jpg)](https://fsiaonma.github.io/elpis-radar/#trending) | [![Tech radar](docs/screenshots/radar.jpg)](https://fsiaonma.github.io/elpis-radar/#radar) |
+| [![Today's picks](docs/screenshots/daily.jpg)](https://fsiaonma.github.io/elpis-radar/#daily) | [![Open source trending](docs/screenshots/trending.jpg)](https://fsiaonma.github.io/elpis-radar/#trending) |
 
 ## Live Site
 
@@ -65,11 +62,9 @@ An AI news feed tells you what happened today and forgets it tomorrow. AI Radar 
 | Page | What it shows |
 |---|---|
 | [Today's picks](https://fsiaonma.github.io/elpis-radar/#daily) | The daily digest and past issues |
-| [Latest news](https://fsiaonma.github.io/elpis-radar/#home) | Everything collected, sorted by score or time |
-| [Insights](https://fsiaonma.github.io/elpis-radar/#insight) | The research brief and the six topics |
-| [Programmer careers](https://fsiaonma.github.io/elpis-radar/#topic/programmer-career) | The career topic with hiring data and per-role advice |
+| [Latest news](https://fsiaonma.github.io/elpis-radar/#home) | What the editor found worth reading, grouped by date and kind, with a switch to everything |
+| [Programmer careers](https://fsiaonma.github.io/elpis-radar/#career) | The career topic's conclusions and evidence, with hiring data and per-role advice |
 | [Open source trending](https://fsiaonma.github.io/elpis-radar/#trending) | The hourly GitHub Trending record |
-| [Tech radar](https://fsiaonma.github.io/elpis-radar/#radar) | Term frequency over 7, 30 or 90 days |
 | [Cognition snapshot](https://fsiaonma.github.io/elpis-radar/cognition.json) · [Markdown index](https://fsiaonma.github.io/elpis-radar/news/index.md) | The same results as JSON and Markdown |
 
 ## Quick Start
@@ -91,7 +86,7 @@ Model calls are off by default. To run one round of research with any service co
 ```bash
 npm run collect
 RADAR_RESEARCH_API_KEY="your key" npm run research
-RADAR_RESEARCH_API_KEY="your key" npm run research -- --topic ai-coding --force
+RADAR_RESEARCH_API_KEY="your key" npm run research -- --topic programmer-career --force
 ```
 
 Research sends the titles, excerpts and fetched page fragments of public news to that service and costs money. One round for one topic uses roughly 30,000 to 50,000 tokens.
@@ -152,7 +147,7 @@ flowchart LR
 
 ### Topics
 
-Six topics ship in [config/topics](config/topics): programmer careers in the AI era, AI coding and software engineering, AI agent engineering, the global model landscape, AI-native applications and business models, and AI infrastructure and compute cost.
+One topic is researched at present: programmer careers in the AI era. [config/topics](config/topics) also holds five paused topics (AI coding, AI agents, the model landscape, AI-native applications and AI infrastructure). They carry `"enabled": false`, so they are neither researched nor shown on the site. Removing that line turns a topic back on. The site's career page shows the career topic only.
 
 Adding a topic is one JSON file and no code change. At build time [topic-agents.mjs](scripts/topic-agents.mjs) generates one Elpis agent per file.
 
@@ -186,7 +181,7 @@ The engine has no agent framework of its own. It runs on what Elpis provides.
 |---|---|
 | Job | [topic-research](app/jobs/topic-research.job.ts), [research-brief](app/jobs/research-brief.job.ts), [collect-news](app/jobs/collect-news.job.ts), [daily-report](app/jobs/daily-report.job.ts) and [github-trending](app/jobs/github-trending.job.ts), all started through `jobStart` |
 | Module | [CognitionService](app/modules/cognition/cognition.service.ts) loads state, schedules agents and publishes. [RadarService](app/modules/radar/radar.service.ts) serves the timer, the command line and the Pages build |
-| Agent | One `topic-<id>` per topic, plus [cognition-reviewer](app/agents/cognition-reviewer.agent.ts), [brief-editor](app/agents/brief-editor.agent.ts) and [industry-analyst](app/agents/industry-analyst.agent.ts) |
+| Agent | One `topic-<id>` per topic, plus [cognition-reviewer](app/agents/cognition-reviewer.agent.ts), [brief-editor](app/agents/brief-editor.agent.ts), [industry-analyst](app/agents/industry-analyst.agent.ts) and the [news-editor](app/agents/news-editor.agent.ts) that rates the news |
 | Skill | [recall_cognition](app/skills/recall-cognition.skill.ts), [search_signals](app/skills/search-signals.skill.ts), [search_external](app/skills/search-external.skill.ts), [read_source](app/skills/read-source.skill.ts), [record_evidence](app/skills/record-evidence.skill.ts), [read_history](app/skills/read-history.skill.ts) |
 | Orchestration | The Elpis plan, act, observe loop drives the research. The step limit comes from `ai.runtime.maxIterations` |
 | Trace and evaluation | Each round's `runId`, step outline and `runAssertions` result are written to `runs.json` and can be compared with the local `.elpis/trace` |
@@ -199,7 +194,7 @@ Every model feature is off until its key is set. Keys belong in environment vari
 |---|---|---|
 | `RADAR_RESEARCH_API_KEY` | – | Enables topic research and the research brief |
 | `RADAR_RESEARCH_BASE_URL` / `RADAR_RESEARCH_MODEL` | Bailian Beijing region / `qwen-plus` | Any service compatible with Chat Completions |
-| `RADAR_DAILY_API_KEY` | – | Enables the job trend reading and per-role advice in the digest |
+| `RADAR_DAILY_API_KEY` | – | Enables the editor's verdict on news (worth reading, kind, Chinese title and reason) and the job trend reading with per-role advice |
 | `RADAR_API_KEY` / `RADAR_MODEL` | – | Enables Chinese summaries for single news items, stored in `data/summaries.json` |
 | `RADAR_BASE_URL` | `https://api.openai.com/v1` | Endpoint for the summaries. HTTPS or local HTTP only |
 | `RADAR_AI_LIMIT` | `5` | Summaries per round, 0 to 30 |
@@ -210,15 +205,16 @@ Research limits are set in [config/research.json](config/research.json).
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `maxTopicsPerRun` | 2 | Topics researched per run. The rest wait for the next one |
+| `maxTopicsPerRun` | 1 | Topics researched per run. The rest wait for the next one |
 | `dailyTokenBudget` | 100000 | Token limit per Beijing calendar day. Research stops for the day once it is used |
+| `minRunTokens` | 60000 | No new round starts when less than this is left for the day. It waits for the next day |
 | `maxSteps` | 10 | Planning steps per agent |
 | `maxToolCalls` / `maxReads` / `maxExternalSearches` | 14 / 3 / 2 | Tool calls, full-text reads and external searches per round |
 | `runTimeoutMs` | 300000 | Time limit for one topic |
 | `maxFailuresPerDay` | 2 | A topic pauses for the day after this many failures |
 | `minIndependentForRevision` | 2 | Independent sources needed to overturn a judgment |
 
-**Budget on Pages.** The hosted site accounts for 200,000 tokens per Beijing calendar day: 20,000 for the digest with the job reading, 30,000 for latest news, 100,000 for topic research, 30,000 for the brief, and 10,000 each for the trending board and the tech radar. Each call reserves by request size and output limit, then settles on the reported usage. The Actions summary lists the figures per item. An interrupted workflow can lose the usage of that round, so set a spending limit with your provider as well.
+**Budget on Pages.** The hosted site accounts for 200,000 tokens per Beijing calendar day: 30,000 for the job reading, 40,000 for the editor's verdicts on news, 100,000 for topic research, 20,000 for the brief and 10,000 for the trending board. Each call reserves an estimated token count plus the output limit, then settles on the reported usage. Running out of budget is an ordinary skip. It is not recorded as a failure, does not count toward the daily failure limit, and work resumes the next day. The Actions summary lists the figures per item. An interrupted workflow can lose the usage of that round, so set a spending limit with your provider as well.
 
 ## Deployment
 
@@ -230,10 +226,10 @@ To run your own copy:
 
 1. Push the source to a repository of your own with `main` as the default branch.
 2. In **Settings → Pages → Build and deployment → Source**, choose **GitHub Actions**.
-3. Optional: add the repository secret `DASHSCOPE_API_KEY` (Bailian, Beijing region) to enable the digest reading and topic research. To use another provider for research, set the secret `RADAR_RESEARCH_API_KEY` and the variables `RADAR_RESEARCH_BASE_URL` and `RADAR_RESEARCH_MODEL`.
+3. Optional: add the repository secret `DASHSCOPE_API_KEY` (Bailian, Beijing region) to enable the editor's verdicts, the job reading and topic research. To use another provider for research, set the secret `RADAR_RESEARCH_API_KEY` and the variables `RADAR_RESEARCH_BASE_URL` and `RADAR_RESEARCH_MODEL`.
 4. Open **Actions → AI Radar** and check the first run. The site address is usually `https://OWNER.github.io/REPO/`.
 
-Without a key the site still collects and publishes the basic digest and the hiring charts, and shows the cognition that ships in `data/cognition-seed`. A public repository makes the site, the source, the news archive and the cognition state public.
+Without a key the site still collects and publishes the hiring charts and a basic digest ordered by score (with no verdicts, the news list shows everything), and shows the cognition that ships in `data/cognition-seed`. A public repository makes the site, the source, the news archive and the cognition state public.
 
 ## Reliability and Safety
 
@@ -246,10 +242,11 @@ Without a key the site still collects and publishes the basic digest and the hir
 ## Data and Limits
 
 - **Sources.** [lib/feeds.mjs](lib/feeds.mjs) configures 54 sources read through RSS, Atom, GitHub releases, official changelogs or public list endpoints. General outlets contribute only items whose title or summary mentions AI. Each source keeps at most 18 items per run.
-- **Archive.** `data/cache.json` keeps about 90 days and at most 5,000 records. A failing source keeps its history.
-- **Ranking.** [lib/rank.mjs](lib/rank.mjs) merges items by normalised URL, explicit product version, and same-day identical title. It can miss rewrites of the same event by different outlets.
+- **Archive.** `data/cache.json` keeps about 30 days plus the latest record of each source, at most 5,000 records. A failing source keeps its history.
+- **Tiers.** arXiv listings, llama.cpp per-commit builds and patch releases are background material. They can be searched and research reads them, but they stay out of the news list and the daily picks.
+- **The editor's verdict.** [lib/editor.mjs](lib/editor.mjs) sends the new items of the last three days to the model in batches and judges each one once: a reading value from 0 to 3, a kind, a Chinese title, one sentence of fact and the reason to read it. From 2 upward an item counts as worth reading. This is a model's judgment and it can be wrong. The original title and excerpt can be opened in the detail view.
+- **Deduplication and merging.** [lib/rank.mjs](lib/rank.mjs) merges items by normalised URL, explicit product version, and same-day identical title. Rewrites of one event by different outlets are recognised by the editor model and folded into one entry, which can miss some or merge wrongly.
 - **Hiring data.** Overseas roles come from the [Ashby public job posting API](https://developers.ashbyhq.com/docs/public-job-posting-api), Chinese roles from company career sites, and the market index from [Indeed Hiring Lab](https://github.com/hiring-lab/job_postings_tracker) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). These are samples. They do not show hiring volume, and they do not represent the whole market of any country.
-- **Tech radar.** The counts describe this site's archive only and say nothing about attention across the web.
 - **Generated text.** Citation and structure checks cannot guarantee that the model understood a source correctly. Release details and research claims should be read at the original link.
 
 ## Project Structure
@@ -268,11 +265,12 @@ config/
 lib/
   cognition/         perceive, state, evidence, evolve, cycle, brief, publish
   feeds.mjs          the 54 sources
-  rank.mjs           deduplication and scoring
+  rank.mjs           deduplication, tiers and scoring
+  editor.mjs         the editor's verdicts and merging of one event
   daily.mjs, trending.mjs, hiring*.mjs, market.mjs
 public/              the static reader: index.html, app.js, styles, logos
 scripts/             Pages build, research runner, archive, topic agent generation
-data/                curated items, seeds, and the cognition seed from real research rounds
+data/                hand-curated items (empty by default) and the cognition seed from real research rounds
 test/                parsers, deduplication, snapshots and the cognition gates
 ```
 

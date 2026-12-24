@@ -19,7 +19,7 @@ const collector = async () => ({
   status: [{ id: 'deepseek', ok: true, count: 3 }],
 });
 
-async function fixture(t, chat) {
+async function fixture(t, chat, edit = async () => ({ role: 'assistant', content: '{"rows":[]}' })) {
   const dir = await mkdtemp(join(tmpdir(), 'ai-radar-jobs-'));
   const llm = config.ai.llm;
   const previous = config.ai.store;
@@ -30,7 +30,11 @@ async function fixture(t, chat) {
       daily: {
         apiKey: 'fixture',
         use: class {
-          chat = chat;
+          // The news editor shares the model. These tests are about the analyst.
+          chat = (messages, options) =>
+            messages.some((m) => typeof m.content === 'string' && m.content.includes('"task":"edit"'))
+              ? edit(messages)
+              : chat(messages, options);
         },
       },
     },
@@ -155,4 +159,42 @@ test('GitHub receives a safe failure annotation without API error text or model 
   assert.match(annotations[0], /HTTP 401/);
   assert.match(annotations[1], /JSON/);
   assert.doesNotMatch(annotations.join(' '), /private/);
+});
+
+test('the news editor judges the feed inside the job and the morning edition is picked from its verdicts', async (t) => {
+  const packets = [];
+  const options = await fixture(
+    t,
+    async () => ({ role: 'assistant', content: 'no guide today' }),
+    async (messages) => {
+      const packet = JSON.parse(messages.at(-1).content);
+      packets.push(packet);
+      return {
+        role: 'assistant',
+        content: JSON.stringify({
+          rows: packet.records.map(({ n, title }) => ({
+            n,
+            score: title.includes('审查') ? 3 : title.includes('测试') ? 1 : 2,
+            type: '发布',
+            title,
+            summary: '这里有一篇公开的版本说明。',
+            why: '可以对照自己的审查流程。',
+          })),
+        }),
+      };
+    },
+  );
+  const state = await runRadar(options);
+  assert.equal(packets.length, 1);
+  assert.deepEqual(packets[0].records.map((r) => r.source), ['DeepSeek', 'DeepSeek', 'DeepSeek']);
+  assert.deepEqual(state.items.map((i) => i.worth).sort(), [1, 2, 3]);
+  const [today, yesterday] = state.daily;
+  assert.deepEqual(today.stories.map((s) => [s.title, s.section, s.why]), [
+    ['编程工具支持自动化审查', '头条', '可以对照自己的审查流程。'],
+  ]);
+  assert.equal(yesterday.stories[0].title, '上期模型发布');
+  // Verdicts are saved with the archive and not asked for again.
+  assert.equal(Object.keys((await load(options.dir)).judgments).length, 3);
+  await runRadar({ ...options, now: morning + 1800000 });
+  assert.equal(packets.length, 1);
 });

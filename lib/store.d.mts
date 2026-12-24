@@ -20,5 +20,6 @@ export function build(
     task: RadarTask;
     signal: AbortSignal;
     analyze?: (issue: Request['issue'], history: Request['history']) => ReturnType<typeof analyzeIssue>;
+    edit?: (packet: Record<string, unknown>) => Promise<string>;
   },
 ): Promise<unknown>;

@@ -415,6 +415,29 @@ test('failed, repeated and over-budget runs leave cognition untouched', async (t
     research: quiet,
   });
   assert.deepEqual(spent.results, [{ topic: 'twin', outcome: 'budget' }]);
+  // A run is not started on a remainder it could not finish with.
+  const thin = await runResearchCycle({
+    dir: shared,
+    topics: [topic, twin],
+    settings: { ...settings, dailyTokenBudget: 5000, minRunTokens: 4500 },
+    items: [news],
+    now: start + 120000,
+    research: quiet,
+  });
+  assert.deepEqual(thin.results, [{ topic: 'twin', outcome: 'budget' }]);
+  // Running out of budget mid-run is a skip, not a failure: no backoff, no failed run on record.
+  const broke = await workspace(t);
+  const refused = async () => {
+    throw Object.assign(new Error('模型预算不足'), { code: 'BUDGET' });
+  };
+  for (let n = 0; n < 3; n++)
+    assert.deepEqual((await cycle(broke, { ...options, now: start + n * 1800000, research: refused })).results, [
+      { topic: 'demo', outcome: 'budget' },
+    ]);
+  ({ state, runs } = await load(broke));
+  assert.equal(state.runs.failures ?? null, null);
+  assert.deepEqual(runs, []);
+  assert.deepEqual(state.seen, []);
   const capped = await workspace(t);
   await cycle(capped, {
     items: [news],
@@ -685,30 +708,11 @@ test('the reader shows judgments, evidence and history from the snapshot alone a
   const code = await readFile(new URL('../public/cognition-view.js', import.meta.url), 'utf8');
   const reader = view(snapshot);
   assert.equal(reader.available(), true);
-  const home = reader.home();
-  assert.match(home, /<h1>本期 1 个议题有新变化<\/h1>/);
-  assert.match(home, /href="#topic\/demo"/);
-  assert.match(home, /评审正在转向 Agent 初审。/);
-  // The brief opens the page, the topics follow, and its remaining sections are open below them.
-  assert.match(home, /近期变化[\s\S]*形成新判断[\s\S]*长期议题[\s\S]*<details class="cg-process" open>[\s\S]*代码评审流程正在如何变化/);
-  // A topic card gives the conclusion, not a score. Confidence is on the topic page.
-  assert.doesNotMatch(home, /置信度/);
-  assert.match(home, /href="briefs\/2026-12-10\.md"/);
-  // Earlier briefs are reached from the date switch in the corner, shown from the first brief on.
-  assert.match(home, /<select class="report-select" id="edition"[^>]*><option value="2026-12-10" selected>2026-12-10 · 最新</);
-  const later = structuredClone(snapshot);
-  later.briefs.unshift({ ...later.briefs[0], date: '2026-12-11', headline: '第二天' });
-  assert.match(view(later).home('2026-12-10'), /2026-12-10 简报[\s\S]*<option value="2026-12-11">2026-12-11 · 最新<\/option><option value="2026-12-10" selected>2026-12-10</);
-  // A title too long for one line becomes the explanation under a short generated title.
-  const wordy = structuredClone(snapshot);
-  wordy.briefs[0].headline = '工具协议趋于标准化、模型竞争转向单位任务成本，编码 Agent 的约束与验收正成为专门的工程问题。';
-  assert.match(view(wordy).home(), /<h1>本期 1 个议题有新变化<\/h1>\s*<p class="cg-summary">工具协议趋于标准化/);
-  // The list of changes names its real origin, and an edited brief explains its title.
-  assert.match(home, /本期均来自「演示议题」/);
-  const explained = structuredClone(snapshot);
-  Object.assign(explained.briefs[0], { headline: '评审分工出现变化', summary: '初审交给 <b>Agent</b>。' });
-  assert.match(view(explained).home(), /<h1>评审分工出现变化<\/h1>\s*<p class="cg-summary">初审交给 &lt;b&gt;Agent/);
+  // The site follows one topic, so there is no overview page between the menu and it.
+  assert.equal(reader.home, undefined);
   const page = reader.topic('demo');
+  assert.match(page, /<h1>演示议题<\/h1>/);
+  assert.doesNotMatch(page, /趋势洞察|#insight/);
   const headings = ['当前结论', '最近变化', '已知事实', '待验证的假设', '争议', '下一步研究方向', '全部变化记录', '研究记录'];
   for (const heading of headings) assert.ok(page.includes(heading), heading);
   // Conclusions and the latest change are read first. The research trail is one fold below them.
@@ -716,20 +720,20 @@ test('the reader shows judgments, evidence and history from the snapshot alone a
   assert.ok(page.indexOf('最近变化') < trail && trail < page.indexOf('已知事实'));
   assert.match(page.slice(0, trail), /形成判断[\s\S]*原因/);
   // Internal identifiers are for the state files, not for readers.
-  assert.doesNotMatch(home + page, /<code>/);
+  assert.doesNotMatch(page, /<code>/);
   assert.match(reader.topic('demo'), /置信度 低/);
   assert.match(page, /置信度 低/);
   assert.match(page, /样本只有一个/);
   assert.match(page, /没有缺陷率数据/);
-  assert.doesNotMatch(home + page, /<img src=x|<script>|javascript:/);
+  assert.doesNotMatch(page, /<img src=x|<script>|javascript:/);
   assert.match(page, /&lt;script&gt;alert\(2\)/);
-  assert.match(reader.topic('nope'), /没有找到这个议题/);
+  assert.match(reader.topic('nope'), /研究还没有结果/);
   // A malformed or older snapshot never replaces what is on screen.
   assert.equal(reader.update({ schema: 1, topics: 'x' }), false);
   assert.equal(reader.update(snapshot), false);
   assert.equal(reader.update({ ...snapshot, generatedAt: new Date(start + 2 * HOUR).toISOString() }), true);
   assert.equal(view(undefined).available(), false);
-  assert.match(view(undefined).home(), /还没有研究结果/);
+  assert.match(view(undefined).topic('demo'), /研究还没有结果/);
 });
 
 test('a credential echoed by a model is never written to the state that gets published', async (t) => {

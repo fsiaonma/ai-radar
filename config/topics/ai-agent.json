@@ -1,4 +1,5 @@
 {
+  "enabled": false,
   "id": "ai-agent",
   "title": "AI Agent 技术与工程体系演进",
   "definition": "Agent 的运行时、工具协议、记忆、编排、评测与安全等工程体系如何从实验走向生产。",

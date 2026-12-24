@@ -1,5 +1,5 @@
 {
-  "maxTopicsPerRun": 2,
+  "maxTopicsPerRun": 1,
   "dailyTokenBudget": 100000,
   "signalDriven": true,
   "maxSteps": 10,
@@ -8,6 +8,7 @@
   "maxExternalSearches": 2,
   "runTimeoutMs": 300000,
   "maxFailuresPerDay": 2,
+  "minRunTokens": 60000,
   "minIndependentForRevision": 2,
   "externalSearch": true
 }

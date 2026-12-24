@@ -1,4 +1,5 @@
 {
+  "enabled": false,
   "id": "model-landscape",
   "title": "全球大模型能力与竞争格局",
   "definition": "中美及其他地区主要模型厂商在能力、价格、开放程度和生态上的相对位置及其变化。",

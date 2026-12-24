@@ -1,4 +1,5 @@
 {
+  "enabled": false,
   "id": "ai-coding",
   "title": "AI Coding 与软件工程范式演进",
   "definition": "编程 Agent、AI IDE 和代码模型如何改变软件的编写、评审、测试和交付方式。",

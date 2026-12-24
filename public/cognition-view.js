@@ -175,97 +175,20 @@ const cognition = (() => {
               ),
             )
             .join('')}
-          ${refs.length ? `<p class="cg-tags">${refs.map((r) => `<a class="cg-ref" href="#topic/${esc(r.topic)}">${esc(find(r.topic).title)}</a>`).join('')}</p>` : ''}
         </li>`;
       })
       .join('')}</ul>`;
   }
 
-  const MORE = [
-    ['validated', '得到进一步验证的判断', '得到验证'],
-    ['revisit', '需要重新审视的判断', '需要重新审视'],
-    ['disputes', '存在争议的地方', '存在争议'],
-    ['live', '值得继续思考的问题', '待思考的问题'],
-  ];
-  function home(date) {
-    const list = topics();
-    if (!list.length)
-      return '<section class="cg-hero"><h1>趋势洞察</h1><p>还没有研究结果。首轮研究结束后，这里会显示各议题的结论和每天的简报。</p><a class="pill" href="#home">先看最新资讯</a></section>';
-    const brief = data.briefs.find((b) => b.date === date) || data.briefs[0];
-    const part = (key) => brief?.sections?.[key] || [];
-    const more = MORE.filter(([key]) => part(key).length);
-    // Say where the changes really come from: one busy topic can account for all of them.
-    const sources = [...new Set(part('changes').flatMap((item) => item.refs.map((r) => r.topic)))].filter(find);
-    const origin =
-      sources.length > 1
-        ? '来自 ' + sources.length + ' 个议题的最新研究'
-        : sources.length
-          ? '本期均来自「' + find(sources[0]).title + '」'
-          : '';
-    // The title is one short line. A long sentence from an older brief is shown as the explanation instead.
-    const short = [...(brief?.headline || '')].length <= 24;
-    const headline =
-      (short && brief?.headline) ||
-      (sources.length ? '本期 ' + sources.length + ' 个议题有新变化' : list.length + ' 个议题正在被持续研究');
-    const summary = brief?.summary || (short ? '' : brief.headline);
-    const dates =
-      brief &&
-      `<span class="report-picker"><select class="report-select" id="edition" aria-label="选择简报日期">${data.briefs
-        .map(
-          (b, i) =>
-            `<option value="${esc(b.date)}"${b === brief ? ' selected' : ''}>${esc(b.date)}${i ? '' : ' · 最新'}</option>`,
-        )
-        .join('')}</select>${icon('down', 18)}</span>`;
-    return `<section class="cg-hero">
-        <div class="cg-head"><p class="cg-eyebrow">趋势洞察${brief ? ' · ' + esc(brief.date) + ' 简报' : ''}</p>${dates || ''}</div>
-        <h1>${esc(headline)}</h1>
-        ${summary ? `<p class="cg-summary">${esc(summary)}</p>` : ''}
-        <p class="cg-note">AI 每天阅读新资讯，更新对 ${list.length} 个长期议题的判断。这里先给结论，依据和研究过程可以展开查看。</p>
-        <p class="cg-foot"><span>更新于 ${when(data.generatedAt)}</span>
-          ${brief ? `<a href="briefs/${esc(brief.date)}.md" ${external}>下载简报</a>` : ''}</p>
-      </section>
-      ${part('changes').length ? block('近期变化', origin, briefItems(part('changes'))) : ''}
-      ${block(
-        '长期议题',
-        '点开看结论和依据',
-        `<div class="cg-topics">${list
-          .map((t) => {
-            const j = lead(t);
-            return `<a class="cg-topic" href="#topic/${esc(t.id)}">
-              <h3>${esc(t.title)}</h3>
-              ${
-                j
-                  ? `<p class="cg-lead">${esc(j.statement)}</p>`
-                  : '<p class="cg-lead cg-none">证据还不够，暂时没有结论。</p>'
-              }
-              <p class="cg-foot"><span>${active(t).length} 条结论</span>
-                ${t.id === CAREER && jobs('') ? '<span>含招聘数据与分岗建议</span>' : ''}
-                <span>更新于 ${when(t.updatedAt)}</span></p>
-            </a>`;
-          })
-          .join('')}</div>`,
-      )}
-      ${
-        more.length
-          ? `<details class="cg-process" open><summary><b>简报的其余内容</b><small>${more
-              .map(([key, , short]) => short + ' ' + part(key).length)
-              .join(' · ')}</small></summary>
-              ${more.map(([key, title]) => block(title, '', briefItems(part(key)))).join('')}
-            </details>`
-          : ''
-      }`;
-  }
-
   function topic(topicId, date) {
     const t = find(topicId);
-    const back = `<a class="cg-back" href="#insight">${icon('arrow', 15)}趋势洞察</a>`;
     const career = topicId === CAREER ? jobs(date) : '';
     const report = career ? `<section class="cg-block">${career}</section>` : '';
     if (!t)
       return career
-        ? `${back}<section class="cg-hero cg-detail"><p class="cg-eyebrow">长期议题</p><h1>AI 时代程序员的职业出路</h1>
+        ? `<section class="cg-hero cg-detail"><p class="cg-eyebrow">程序员出路</p><h1>AI 时代程序员的职业出路</h1>
             <p>这个议题的研究还没有结果，先看每期的招聘数据与分岗建议。</p></section>${report}`
-        : '<section class="cg-hero"><h1>没有找到这个议题</h1><a class="pill" href="#insight">返回趋势洞察</a></section>';
+        : '<section class="cg-hero"><p class="cg-eyebrow">程序员出路</p><h1>研究还没有结果</h1><p>首轮研究结束后，这里会显示结论、依据和每期的招聘数据。</p><a class="pill" href="#home">先看最新资讯</a></section>';
     const judgments = active(t).toSorted((a, b) => rank(b) - rank(a));
     const retired = t.judgments.filter((j) => j.status === 'retired');
     const hypotheses = t.hypotheses.filter((h) => h.status !== 'dropped');
@@ -279,9 +202,9 @@ const cognition = (() => {
       q.origin === 'human'
         ? human(q)
         : `<span class="cg-by">${q.origin === 'agent' ? '研究中提出' : '议题设定'}</span>`;
-    return `${back}
+    return `
       <section class="cg-hero cg-detail">
-        <p class="cg-eyebrow">长期议题</p>
+        <p class="cg-eyebrow">程序员出路 · AI 每天读新资讯，更新这里的判断</p>
         <h1>${esc(t.title)}</h1>
         <p>${esc(t.definition)}</p>
         <p class="cg-goal"><b>研究目标</b>${esc(t.goal)}</p>
@@ -427,7 +350,6 @@ const cognition = (() => {
 
   return {
     valid,
-    home,
     topic,
     career: CAREER,
     available: () => topics().length > 0,

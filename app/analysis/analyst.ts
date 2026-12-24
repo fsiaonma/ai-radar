@@ -113,12 +113,12 @@ function readAnalysis(raw: unknown, issue: Issue, filterCareer: boolean) {
     );
     return [...ids];
   }
-  // Do not allow unsupported versions, response codes or other numeric claims.
-  function checkNumbers(value: string, ids: string[]) {
-    const numbers = (s: string) => s.normalize('NFKC').match(/\d+(?:\.\d+)*/g) ?? [];
-    const known = new Set(
-      stories.filter((s) => ids.includes(s.id)).flatMap((s) => numbers(s.title + ' ' + s.summary)),
-    );
+  // Do not allow unsupported versions, response codes or other numeric claims. A number
+  // is supported when this edition prints it: product names such as a model version are
+  // often repeated from a neighbouring story, which is not an invention.
+  const numbers = (s: string) => s.normalize('NFKC').match(/\d+(?:\.\d+)*/g) ?? [];
+  const known = new Set(stories.flatMap((s) => numbers(s.title + ' ' + s.summary)));
+  function checkNumbers(value: string, _ids: string[]) {
     check(
       numbers(value).every((n) => known.has(n)),
       'GUIDE_NUMBERS',

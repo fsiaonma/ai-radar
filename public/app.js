@@ -88,8 +88,13 @@ function routine(i) {
   const v = semver(i);
   return !v || Number(v[3]) > 0 || /@[^/]+@/.test(i.version);
 }
-// The news list leaves routine releases out. They stay on the project's source page and in search.
-const news = (items) => items.filter((i) => !routine(i));
+// The news list leaves paper listings, per-commit builds and routine releases out.
+// They stay on the project's source page and in search.
+const news = (items) => items.filter((i) => !(i.background ?? routine(i)));
+// From 2 upward the editor marked an item as worth a programmer's time.
+const worthy = (i) => i.worth >= 2;
+const edited = () => data.items.some((i) => Number.isInteger(i.worth));
+const kinds = ['发布', '实践', '观点', '行业', '招聘'];
 function headline(i) {
   if (!routine(i)) return i.title;
   const version = String(i.version).replace(/^v/, '');
@@ -195,19 +200,26 @@ $('repo-link').innerHTML = icon('github');
 $('lens').innerHTML = icon('search', 17);
 let detailId = '',
   edition = '';
+const PAGE = 30;
 let route = 'home',
   cat = '全部',
+  kind = '',
+  // The reading list opens on what the editor found worth reading. "all" is one tap away.
+  view = read('view', 'worth') === 'all' ? 'all' : 'worth',
   sort = '推荐',
   filter = '',
-  limit = 12,
-  range = 7,
-  period = 0,
+  limit = PAGE,
   busy = false,
   updating = false;
 // Runs of one source that the reader chose to expand, keyed by the first hidden item.
 const unfolded = new Set();
 const sourceCount = () => data.sources.filter((s) => s.ok).length;
 const isNew = (i) => time(i.firstSeenAt || i.publishedAt) > (previous || firstVisit) && !seen.has(i.id);
+// What the reading list holds before any filter: the editor's choice, or everything.
+const browsing = () => (view === 'worth' && edited() ? data.items.filter(worthy) : news(data.items));
+// Search, a single source and the bookmarks are plain lists. The rest reads as a dated digest.
+const plain = () =>
+  route === 'saved' || Boolean(search.value.trim()) || data.sources.some((s) => s.id === filter);
 function find(id) {
   return data.items.find((i) => i.id === id) || saved[id];
 }
@@ -268,7 +280,7 @@ function tabs() {
   );
 }
 function story(i) {
-  const note = i.ai ? 'AI 摘要' : i.curated ? '精选解读' : i.kind;
+  const note = i.ai ? 'AI 编译' : i.curated ? '精选解读' : i.kind;
   return (
     '<article class="row clickable ' +
     (seen.has(i.id) ? 'read' : '') +
@@ -279,8 +291,9 @@ function story(i) {
     '<span class="dot"></span><time>' +
     dated(i) +
     '</time><span class="type">' +
-    esc(i.category) +
+    esc(i.type || i.category) +
     '</span>' +
+    (i.outlets > 1 ? '<span class="outlets" title="多家来源报道了同一件事">' + i.outlets + ' 家报道</span>' : '') +
     (isNew(i) ? '<span class="new">新</span>' : '') +
     bookmark(i) +
     '</div>' +
@@ -288,10 +301,8 @@ function story(i) {
     esc(headline(i)) +
     '</button></h3>' +
     (hasSummary(i) ? '<p>' + esc(listed(i)) + '</p>' : '') +
-    '<div class="details"><span class="score" title="根据实用性、来源、变化程度、时效与佐证评分">' +
-    icon('activity', 15) +
-    i.score +
-    '</span><span class="note">' +
+    (i.why && worthy(i) ? '<p class="why"><b>为什么值得看</b>' + esc(i.why) + '</p>' : '') +
+    '<div class="details"><span class="note">' +
     esc(note) +
     '</span>' +
     '<a class="original" target="_blank" rel="noopener noreferrer" href="' +
@@ -302,24 +313,21 @@ function story(i) {
   );
 }
 function list() {
+  const query = search.value.trim();
   let items =
     route === 'saved'
       ? Object.keys(saved).reverse().map(find)
-      : filter && data.sources.some((s) => s.id === filter)
+      : // Search and a source's own page cover everything, including what the list leaves out.
+        query || data.sources.some((s) => s.id === filter)
         ? data.items.slice()
-        : news(data.items);
-  const query = search.value.trim();
-  // Search covers every release, including the routine ones the news list leaves out.
-  if (query && route !== 'saved') items = data.items.slice();
+        : browsing();
   if (query) items = items.filter((i) => related(i, query));
-  if (period) items = news(items).filter((i) => inPeriod(i, period) && mentions(i, query));
-  if (cat !== '全部') items = items.filter((i) => i.category === cat);
+  if (kind) items = items.filter((i) => i.type === kind);
   if (filter === 'follow') items = items.filter((i) => follows.has(i.sourceId));
   else if (filter === 'new') items = items.filter(isNew);
-  else if (filter === 'cn') items = items.filter((i) => /\p{Script=Han}/u.test(i.title));
   else if (filter) items = items.filter((i) => i.sourceId === filter);
-  if (sort === '最新') items.sort((a, b) => time(b.publishedAt) - time(a.publishedAt));
-  else if (route !== 'saved') items.sort((a, b) => b.score - a.score);
+  if (!plain() || sort === '最新') items.sort((a, b) => time(b.publishedAt) - time(a.publishedAt));
+  else if (route !== 'saved') items.sort((a, b) => (b.worth ?? 1) - (a.worth ?? 1) || b.score - a.score);
   return items;
 }
 // arXiv's three category feeds arrive as one batch.
@@ -335,6 +343,37 @@ function folded(items) {
     const open = run.length < 4 || unfolded.has(run[2].id);
     for (const item of open ? run : run.slice(0, 2)) rows.push({ item });
     if (!open) rows.push({ rest: run.slice(2) });
+  }
+  return rows;
+}
+function groupBy(items, key) {
+  const groups = new Map();
+  for (const i of items) {
+    const k = key(i);
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(i);
+  }
+  return groups;
+}
+// One heading per day, and inside a day the editor's five kinds in a fixed order.
+function digestRows(items) {
+  const today = day(Date.now());
+  const label = (d) =>
+    (d === today ? '今天 · ' : d === day(Date.now() - DAY) ? '昨天 · ' : '') + date(time(d));
+  const rows = [];
+  for (const [d, group] of groupBy(items, (i) => day(time(i.publishedAt)))) {
+    rows.push({ day: label(d), count: group.length });
+    const sets = groupBy(group, (i) => (kinds.includes(i.type) ? i.type : ''));
+    const named = kinds.filter((k) => sets.has(k));
+    for (const k of [...named, '']) {
+      if (!sets.has(k)) continue;
+      // A single kind, or a list already narrowed to one, needs no second heading.
+      if (!kind && (named.length > 1 || (k === '' && named.length)))
+        rows.push({ kind: k || '其他', count: sets.get(k).length });
+      // The important ones first, then by time.
+      const ordered = sets.get(k).slice().sort((a, b) => (b.worth ?? 0) - (a.worth ?? 0));
+      for (const item of ordered) rows.push({ item });
+    }
   }
   return rows;
 }
@@ -354,21 +393,32 @@ function fold(rest) {
     '</b></button>'
   );
 }
+function kindTabs() {
+  const base = browsing();
+  const chip = (k, label) =>
+    '<button data-kind="' + k + '" class="' + (k === kind ? 'active' : '') + '">' + label + '</button>';
+  return (
+    '<div class="tabs">' +
+    chip('', '全部') +
+    kinds
+      .filter((k) => k === kind || base.some((i) => i.type === k))
+      .map((k) => chip(k, k))
+      .join('') +
+    '</div>'
+  );
+}
 function feed() {
-  const items = folded(list());
+  const all = list();
+  const flat = plain();
+  const rows = flat ? folded(all) : digestRows(all.slice(0, limit));
+  const shown = flat ? rows.slice(0, limit) : rows;
+  const picked = data.items.filter(worthy).length;
+  const switchable = !flat && edited();
   const opt = route === 'saved' ? ['收藏时间', '最新'] : ['推荐', '最新'];
-  const title =
-    route === 'saved'
-      ? '我的收藏'
-      : search.value.trim()
-        ? period
-          ? '近 ' + period + ' 天'
-          : '搜索结果'
-        : '资讯动态';
-  const newCount = news(data.items).filter(isNew).length;
+  const title = route === 'saved' ? '我的收藏' : search.value.trim() ? '搜索结果' : '资讯动态';
+  const newCount = browsing().filter(isNew).length;
   const opts = [
-    ['', '全部内容'],
-    ['cn', '中文标题'],
+    ['', '全部来源'],
     ['follow', '已关注'],
     ['new', '上次访问后新增 ' + newCount + ' 条'],
   ];
@@ -394,7 +444,9 @@ function feed() {
     icon('down', 13) +
     '</label>';
   const more =
-    items.length > limit ? '<button class="more" id="more">加载更多 ' + icon('down', 16) + '</button>' : '';
+    (flat ? rows.length : all.length) > limit
+      ? '<button class="more" id="more">加载更多 ' + icon('down', 16) + '</button>'
+      : '';
   let empty = '没有找到匹配的资讯',
     hint = '调整筛选条件或换个关键词。',
     link = '<button class="pill" data-clear>清空筛选</button>';
@@ -406,34 +458,69 @@ function feed() {
     empty = '还没有关注信息源';
     hint = '从信息源列表选几个你感兴趣的产品。';
     link = '<a class="pill" href="#sources">选择信息源</a>';
+  } else if (switchable && view === 'worth' && !queryActive()) {
+    empty = '这几天没有特别值得看的';
+    hint = '编辑还没有挑出内容，可以先看全部资讯。';
+    link = '<button class="pill" data-view="all">查看全部</button>';
   }
+  const toggle = switchable
+    ? '<div class="order" role="group" aria-label="显示范围">' +
+      [
+        ['worth', '值得看 ' + picked, '由 AI 编辑逐条判断，只留下对转向 AI 的程序员有用的内容'],
+        ['all', '全部', '包括编辑认为可看可不看的内容'],
+      ]
+        .map(
+          ([v, text, tip]) =>
+            '<button data-view="' +
+            v +
+            '" title="' +
+            tip +
+            '" aria-pressed="' +
+            (view === v) +
+            '" class="' +
+            (view === v ? 'active' : '') +
+            '">' +
+            text +
+            '</button>',
+        )
+        .join('') +
+      '</div>'
+    : flat
+      ? '<div class="order">' +
+        opt
+          .map(
+            (o, n) =>
+              '<button data-sort="' +
+              o +
+              '" class="' +
+              ((sort === '最新') === !!n ? 'active' : '') +
+              '">' +
+              o +
+              '</button>',
+          )
+          .join('') +
+        '</div>'
+      : '';
+  const line = (row) =>
+    row.rest
+      ? fold(row.rest)
+      : row.day
+        ? '<h3 class="dayhead">' + row.day + '<span>' + row.count + ' 条</span></h3>'
+        : row.kind
+          ? '<h4 class="kindhead">' + row.kind + '<span>' + row.count + '</span></h4>'
+          : story(row.item);
   return (
     '<div class="feed"><div class="listhead"><h2>' +
     title +
     '</h2>' +
-    (queryActive() ? '<span class="total">' + items.length + ' 条</span>' : '') +
-    '<div class="order">' +
-    opt
-      .map(
-        (o, n) =>
-          '<button data-sort="' +
-          o +
-          '" class="' +
-          ((sort === '最新') === !!n ? 'active' : '') +
-          '">' +
-          o +
-          '</button>',
-      )
-      .join('') +
-    '</div></div><div class="filters">' +
-    tabs() +
+    (queryActive() ? '<span class="total">' + all.length + ' 条</span>' : '') +
+    toggle +
+    '</div><div class="filters">' +
+    (route === 'saved' ? '<span></span>' : kindTabs()) +
     controls +
     '</div>' +
-    (items.length
-      ? items
-          .slice(0, limit)
-          .map((row) => (row.rest ? fold(row.rest) : story(row.item)))
-          .join('') + more
+    (shown.length
+      ? shown.map(line).join('') + more
       : '<div class="empty">' +
         icon('bookmark', 26) +
         '<h3>' +
@@ -447,101 +534,7 @@ function feed() {
   );
 }
 function queryActive() {
-  return search.value.trim() || filter || cat !== '全部' || route === 'saved';
-}
-function inPeriod(i, days) {
-  const end = time(data.lastSuccess) || Date.now();
-  return time(i.publishedAt) >= time(day(end)) - (days - 1) * DAY && time(i.publishedAt) <= end;
-}
-function mentions(i, name) {
-  if (!['CLI', 'SDK', 'MCP', 'OCR', 'RAG'].includes(name)) return related(i, name);
-  return [i.title, i.summary, i.originalTitle, i.sourceName, ...i.tags]
-    .join(' ')
-    .toLowerCase()
-    .split(/[^a-z0-9]+/)
-    .includes(name.toLowerCase());
-}
-function topics(days) {
-  const end = time(data.lastSuccess) || Date.now();
-  const start = time(day(end)) - (days - 1) * DAY;
-  const periodItems = news(data.items).filter((i) => time(i.publishedAt) >= start && time(i.publishedAt) <= end);
-  const names = [
-    'Agent',
-    'Claude',
-    'OpenAI',
-    'Codex',
-    'Gemini',
-    'Qwen',
-    'GPT',
-    'Copilot',
-    'DeepSeek',
-    'MCP',
-    'RAG',
-    'Cursor',
-    'Llama',
-    'LangChain',
-    '多模态',
-    'Dify',
-    'OCR',
-    'OpenCode',
-    'ChatGPT',
-    'Vercel',
-    'NVIDIA',
-    'PyTorch',
-    'Hugging Face',
-    'Google',
-    'Ollama',
-    'Anthropic',
-    'vLLM',
-    '语音',
-    '推理',
-    'SDK',
-    'CLI',
-  ];
-  return names
-    .map((name) => {
-      const vals = Array(days).fill(0);
-      const items = periodItems.filter((i) => mentions(i, name));
-      for (const i of items) vals[Math.floor((time(i.publishedAt) - start) / DAY)]++;
-      return { name, vals, count: items.length };
-    })
-    .filter((t) => t.count)
-    .sort((a, b) => b.count - a.count);
-}
-function chart(vals) {
-  const max = Math.max(...vals, 1);
-  const points = vals.map((y, i) => [2 + (i * 92) / (vals.length - 1), 26 - (22 * y) / max]);
-  let d = 'M' + points[0].join(' ');
-  for (let i = 1; i < points.length; i++) {
-    const [a, b] = points[i - 1],
-      [x, y] = points[i],
-      dx = (x - a) / 2;
-    d += ' C' + (a + dx) + ' ' + b + ' ' + (x - dx) + ' ' + y + ' ' + x + ' ' + y;
-  }
-  return (
-    '<svg class="sparkline" viewBox="0 0 96 30" aria-label="按日统计 ' +
-    vals.join('，') +
-    '"><path d="' +
-    d +
-    ' V30H2Z" fill="currentColor" opacity=".08"/><path d="' +
-    d +
-    '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
-  );
-}
-function topic(t, n) {
-  return (
-    '<button class="topic" data-topic="' +
-    esc(t.name) +
-    '"><b>' +
-    String(n + 1).padStart(2, '0') +
-    '</b><strong>' +
-    esc(t.name) +
-    '</strong>' +
-    chart(t.vals) +
-    '<span>' +
-    t.count +
-    ' 篇</span></button>'
-  );
+  return search.value.trim() || filter || kind || route === 'saved';
 }
 function status() {
   const ok = sourceCount();
@@ -565,51 +558,7 @@ function status() {
   );
 }
 function side() {
-  return (
-    '<aside>' +
-    (route === 'home' && !queryActive() ? reports.preview() : '') +
-    '<section class="panel"><div class="listhead"><h2>' +
-    icon('trending', 21) +
-    '热门话题</h2><span>近 7 日</span></div>' +
-    topics(7).slice(0, 6).map(topic).join('') +
-    '<a class="full" href="#radar">查看技术雷达 ' +
-    icon('arrow', 15) +
-    '</a></section>' +
-    status() +
-    '</aside>'
-  );
-}
-function radar() {
-  const ts = topics(range),
-    count = ts.length;
-  return (
-    '<div class="sectiontitle"><h1>技术雷达</h1><div class="order">' +
-    [7, 30, 90]
-      .map(
-        (x) =>
-          '<button data-range="' +
-          x +
-          '" class="' +
-          (x === range ? 'active' : '') +
-          '">' +
-          x +
-          ' 天</button>',
-      )
-      .join('') +
-    '</div></div>' +
-    '<p class="intro">近 ' +
-    range +
-    ' 天的资讯中有 ' +
-    count +
-    ' 个跟踪词出现。曲线表示每天提及该词的本站文章数，未收录时计为 0。点击话题查看相关文章。</p>' +
-    (data.radar?.rows?.length ? `<section class="weekly"><h2>技术阶段观察 · ${esc(data.radar.date)}</h2>
-      <p>阶段为研究推断，文章数量只反映本站关注度。</p>
-      ${data.radar.rows.map(r => `<article><strong>${esc(r.name)}</strong> <span class="pill">${esc(r.stage)}</span>
-        <p>${esc(r.reason)}</p>${r.ids.map(find).filter(Boolean).map(i => `<button class="story" data-id="${esc(i.id)}">${esc(i.title)}</button>`).join('')}</article>`).join('')}</section>` : '') +
-    '<div class="trends">' +
-    ts.map(topic).join('') +
-    '</div>'
-  );
+  return '<aside>' + (route === 'home' && !queryActive() ? reports.preview() : '') + status() + '</aside>';
 }
 function sources() {
   const ok = sourceCount();
@@ -673,13 +622,13 @@ function sources() {
 }
 function screen() {
   document.querySelectorAll('nav a').forEach((a) => {
-    const on = a.hash === '#' + (route === 'topic' ? 'insight' : route);
+    const on = a.hash === '#' + (route === 'topic' ? 'career' : route);
     a.classList.toggle('current', on);
     if (on) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
   const h = route === 'home' && !search.value.trim() && !filter;
-  const count = news(data.items).filter(isNew).length;
+  const count = browsing().filter(isNew).length;
   const changes =
     route === 'home' && !queryActive() && count
       ? '<button class="changes" data-new>上次访问后新增 ' +
@@ -715,21 +664,14 @@ function screen() {
     updated +
     (online ? icon('refresh', 14) : '') +
     '</button>';
-  const study =
-    route === 'insight'
-      ? cognition.home(detailId)
-      : route === 'topic'
-        ? cognition.topic(detailId, edition)
-        : '';
+  const study = route === 'topic' ? cognition.topic(detailId, edition) : '';
   root.innerHTML =
     study ||
     (route === 'daily'
       ? reports.daily()
       : route === 'trending'
         ? reports.trending()
-        : route === 'radar'
-          ? radar()
-          : route === 'sources'
+        : route === 'sources'
             ? sources()
             : (h ? '<div class="sectiontitle"><h1>最新资讯</h1>' + sync + '</div>' : '') +
               changes +
@@ -785,7 +727,7 @@ function detail(i) {
     '</div>' +
     (hasSummary(i)
       ? '<h3>' +
-        (i.ai ? 'AI 摘要' : i.curated ? '发生了什么' : release(i) ? '更新内容' : '原文摘录') +
+        (i.ai ? '发生了什么' : i.curated ? '发生了什么' : release(i) ? '更新内容' : '原文摘录') +
         '</h3><p>' +
         esc(listed(i)) +
         '</p>' +
@@ -793,6 +735,7 @@ function detail(i) {
           ? '<details><summary>查看原始更新说明</summary><p>' + esc(i.summary) + '</p></details>'
           : '')
       : '<p>此来源没有提供可用摘要，详情请查看原文。</p>') +
+    (i.why && worthy(i) ? '<div class="take"><h3>为什么值得看</h3><p>' + esc(i.why) + '</p></div>' : '') +
     (i.impact
       ? '<div class="take"><h3>对开发者的影响</h3><p>' +
         esc(i.impact) +
@@ -801,13 +744,13 @@ function detail(i) {
         '</p></div>'
       : '') +
     (i.ai
-      ? '<details><summary>查看原始摘录</summary><p>' +
+      ? '<details><summary>查看原文标题与摘录</summary><p>' +
         esc(i.originalTitle) +
         '<br>' +
         esc(i.originalSummary) +
         '</p></details>'
       : '') +
-    '<h3>原始来源</h3>' +
+    '<h3>' + (i.sources.length > 1 ? i.sources.length + ' 处来源' : '原始来源') + '</h3>' +
     i.sources
       .map(
         (s) =>
@@ -821,9 +764,6 @@ function detail(i) {
           '</a>',
       )
       .join('') +
-    '<details><summary>推荐分 ' +
-    i.score +
-    ' · 评分依据</summary><p>按开发实用性、来源类型、变化程度、时效、补充证据分别计入最高 30、25、20、15、10 分。旧内容与小补丁降权。推荐分仅供排序，不能代表事实可信度或全网人气。</p></details>' +
     (others.length
       ? '<h3>同一来源的其他更新</h3>' +
         others
@@ -846,10 +786,10 @@ function detail(i) {
 }
 function reset() {
   cat = '全部';
+  kind = '';
   sort = '推荐';
   filter = '';
-  limit = 12;
-  period = 0;
+  limit = PAGE;
   unfolded.clear();
 }
 function jump(hash) {
@@ -877,14 +817,15 @@ function navigate() {
     value = decodeURIComponent(param || '');
   } catch {}
   search.value = section === 'find' ? value : '';
-  if (section === 'find' && [7, 30, 90].includes(Number(days))) period = Number(days);
-  // Preserve the existing links to news, topics and past editions.
-  // The daily brief now opens the insight page, so #brief links land there.
-  route = ['home', 'sources', 'saved', 'radar', 'daily', 'trending', 'insight', 'topic'].includes(section)
+  // Preserve the existing links to news and past editions. The site now follows one
+  // topic, so the former overview, the brief and the other topics all open it. The
+  // technology radar is gone and its links land on the news.
+  route = ['home', 'sources', 'saved', 'daily', 'trending'].includes(section)
     ? section
-    : section === 'brief' ? 'insight' : section ? 'home' : 'daily';
-  if (route === 'home') sort = '最新';
-  detailId = value;
+    : ['career', 'topic', 'insight', 'brief'].includes(section)
+      ? 'topic'
+      : section ? 'home' : 'daily';
+  detailId = route === 'topic' ? cognition.career : value;
   edition = /^\d{4}-\d\d-\d\d$/.test(extra || '') ? extra : '';
   reports.navigate(route, value);
   if (section === 'source' && data.sources.some((s) => s.id === value)) {
@@ -954,12 +895,22 @@ document.addEventListener('click', (e) => {
     if (filter === 'follow') screen();
     return;
   }
-  if (d.topic)
-    return jump(
-      '#find/' +
-        encodeURIComponent(d.topic) +
-        (target.classList.contains('topic') ? '/' + (route === 'radar' ? range : 7) : ''),
-    );
+  if (d.topic) return jump('#find/' + encodeURIComponent(d.topic));
+  if (d.view) {
+    view = d.view === 'all' ? 'all' : 'worth';
+    store('view', view);
+    kind = '';
+    limit = PAGE;
+    screen();
+    root.querySelector('[data-view="' + view + '"]')?.focus({ preventScroll: true });
+    return;
+  }
+  if ('kind' in d) {
+    kind = d.kind;
+    limit = PAGE;
+    screen();
+    return;
+  }
   if (d.source) return jump('#source/' + encodeURIComponent(d.source));
   if ('new' in d) return jump('#new');
   if ('about' in d) return jump('#sources');
@@ -973,7 +924,7 @@ document.addEventListener('click', (e) => {
   }
   if (d.cat) {
     cat = d.cat;
-    limit = 12;
+    limit = PAGE;
     screen();
     return;
   }
@@ -984,18 +935,13 @@ document.addEventListener('click', (e) => {
   }
   if (d.sort) {
     sort = d.sort;
-    limit = 12;
+    limit = PAGE;
     unfolded.clear();
     screen();
     return;
   }
-  if (d.range) {
-    range = Number(d.range);
-    screen();
-    return;
-  }
   if (target.id === 'more') {
-    limit += 12;
+    limit += PAGE;
     screen();
     return;
   }
@@ -1019,7 +965,7 @@ root.addEventListener('change', (e) => {
   }
   if (e.target.id === 'filter') {
     filter = e.target.value;
-    limit = 12;
+    limit = PAGE;
     screen();
   }
 });
@@ -1104,6 +1050,8 @@ function validSnapshot(next) {
           'originalSummary',
           'impact',
           'action',
+          'why',
+          'type',
         ]) &&
         Array.isArray(i.tags) &&
         i.tags.every(text) &&
@@ -1122,7 +1070,7 @@ async function checkCognition() {
       redirect: 'error',
       signal: AbortSignal.timeout(20000),
     });
-    return cognition.update(next) && ['insight', 'topic'].includes(route);
+    return cognition.update(next) && route === 'topic';
   } catch {
     return false;
   }

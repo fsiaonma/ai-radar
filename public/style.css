@@ -1371,3 +1371,73 @@ details p {
 .fold:hover span {
   color: var(--ink);
 }
+
+/* The reading list as a dated digest, with the editor's verdict on each entry. */
+.dayhead {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  padding: 22px 0 12px;
+  font-size: 15px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--border);
+}
+.dayhead span,
+.kindhead span {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.row + .dayhead {
+  margin-top: 6px;
+  border-top: 8px solid var(--soft);
+}
+.kindhead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 16px 0 0;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--accent);
+}
+.kindhead:before {
+  content: '';
+  width: 3px;
+  height: 13px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.kindhead + .row {
+  padding-top: 11px;
+}
+.row p.why {
+  display: block;
+  margin-top: 9px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--wash);
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+.why b {
+  margin-right: 8px;
+  color: var(--accent);
+  font-size: 12px;
+}
+.outlets {
+  font-size: 12px;
+  line-height: 21px;
+  padding: 0 7px;
+  border-radius: 5px;
+  background: var(--wash);
+  color: var(--accent);
+  font-weight: 600;
+}
+.details .note:first-child {
+  border: 0;
+  padding: 0;
+}

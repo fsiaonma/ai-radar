@@ -9,6 +9,7 @@ import { runRadar, runResearch } from '../lib/run.mjs';
 import { writeDailyFiles } from '../lib/daily-files.mjs';
 import { loadManifest, saveManifest } from '../lib/cognition/state.mjs';
 import { readings } from '../lib/readings.mjs';
+import { original } from '../lib/editor.mjs';
 import meter from '../lib/meter.cjs';
 import {
   bootstrapCognition,
@@ -71,13 +72,13 @@ export async function validate(dir) {
     if (edition.analysis) {
       const { generatedAt, ...guide } = edition.analysis;
       if (!Number.isFinite(Date.parse(generatedAt))) throw new Error('程序员指南时间无效');
-      // The employment analyst cited the original excerpts before editorial translation.
-      validateAnalysis(guide, {
-        ...edition,
-        stories: edition.stories.map(s => s.originalTitle
-          ? { ...s, title: s.originalTitle, summary: s.originalSummary }
-          : s),
-      });
+      // The analyst cites the edition as published. Editions from before the editor's
+      // desk were analysed from the original excerpts and translated afterwards.
+      try {
+        validateAnalysis(guide, edition);
+      } catch {
+        validateAnalysis(guide, { ...edition, stories: edition.stories.map(original) });
+      }
     }
     const path = join(dir, 'news', edition.date.slice(0, 7), 'ai-news-' + edition.date + '.md');
     if (!(await stat(path)).size) throw new Error('缺少日报文件');
@@ -173,14 +174,15 @@ export async function makePages({
   let edited = false;
   try {
     studied = await meter.run(ledger, () => meter.scope('research', () => runResearch({
-      publishReadings: async (ask, snapshot) => {
-        await readings(state, cache, now, ask, snapshot);
+      publishReadings: async (ask) => {
+        await readings(state, cache, now, ask);
         edited = true;
       },
       dir: cognitionDir,
       out: stage,
       seedDir: join(seed, 'cognition-seed'),
-      items: state.items,
+      // Research quotes sources verbatim, so it reads the excerpts as published.
+      items: state.items.map(original),
       now,
       offline,
       ...research,
@@ -221,6 +223,8 @@ export async function makePages({
     state.sources.length +
     '，去重后资料库 ' +
     state.items.length +
+    ' 条，其中编辑判断值得看 ' +
+    state.items.filter((i) => i.worth >= 2).length +
     ' 条。\n\n' +
     (issue
       ? '今日精选 · ' +
@@ -267,7 +271,7 @@ export async function makePages({
           : '所有来源响应成功。') +
         '\n\n## 议题研究\n\n' +
         researchNote +
-        '\n\n## 北京时间 ' + date + ' Token 用量（总预算 200000，含备用 20000）\n\n' + cost +
+        '\n\n## 北京时间 ' + date + ' Token 用量（总预算 ' + meter.total + '）\n\n' + cost +
         '\n',
     );
   }
