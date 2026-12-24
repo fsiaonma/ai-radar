@@ -14,6 +14,16 @@
     "input": 62855,
     "output": 1983,
     "reserved": 0
+   },
+   "edit": {
+    "input": 7595,
+    "output": 4637,
+    "reserved": 0
+   },
+   "daily": {
+    "input": 4037,
+    "output": 1199,
+    "reserved": 0
    }
   }
  },
