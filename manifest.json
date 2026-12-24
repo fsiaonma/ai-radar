@@ -3,9 +3,9 @@
  "usage": {
   "date": "2026-12-24",
   "tokens": 0,
-  "runs": 8
+  "runs": 9
  },
- "updatedAt": "2026-12-23T23:50:00.497Z",
+ "updatedAt": "2026-12-24T04:18:05.217Z",
  "briefs": [
   "2026-12-23",
   "2026-12-22",
@@ -20,13 +20,18 @@
     "reserved": 0
    },
    "news": {
-    "input": 3713,
-    "output": 1921,
+    "input": 4610,
+    "output": 2426,
     "reserved": 0
    },
    "trending": {
     "input": 1124,
     "output": 524,
+    "reserved": 0
+   },
+   "daily": {
+    "input": 6276,
+    "output": 1639,
     "reserved": 0
    }
   }
@@ -1128,6 +1133,46 @@
    "f5afae28e1bd7e7e1cbad784753fb7e0ce7f1eacfd1401d7f7aa8c836b563362": {
     "title": "Hierarchical Conditional Flow Matching用于分层概率预测",
     "summary": "该方法结合流匹配与分层聚合约束，生成满足严格加总关系的多尺度不确定性预测分布。"
+   },
+   "bfe42b206b5346b091d4a740c5a6548f4afd29768dd338a9e817b82fa86b35af": {
+    "title": "Amazon Bedrock AgentCore 支持第三方防护栏",
+    "summary": "AgentCore 现可集成用户已使用的第三方安全服务，对 AI 代理的提示、模型响应及工具交互实施安全检查。"
+   },
+   "6f230a48dcbdc79c076d9271e6e20909f2cee9cfdb5510efa98f0fc44b77222c": {
+    "title": "HPE 基于 AWS Quick 构建多云财务语义层",
+    "summary": "HPE FinOps 团队利用 AWS Quick 构建 AI 驱动的语义层，使工程师和高管能用自然语言查询 AWS 及其他云平台成本数据。"
+   },
+   "e8fb7d22df084b8d9845e8a7e54e450accda19ab0cc70e798778298147d48a95": {
+    "title": "Palo Alto Networks 宣布收购 Terra Security",
+    "summary": "Palo Alto Networks 计划收购 Terra Security，以增强在 AI 安全威胁出现前识别并修复漏洞的能力。"
+   },
+   "d21b9c886f65be26bee16394468708d043e1421f25556bd8ad19edd2467e67db": {
+    "title": "面向未成年人对话中自残风险的自适应安全策略",
+    "summary": "研究提出一种动态更新机制，应对青少年语言、行为趋势快速变化导致的对话安全防护滞后问题。"
+   },
+   "7b406fde263ade982ae49f5a13f960855ace496ab1742f7252962a6c8566130f": {
+    "title": "通过自然语言搜索程序化策略",
+    "summary": "提出一种将自然语言指令映射为可执行程序化策略的方法，用于强化学习中的低层级环境动作生成。"
+   },
+   "cf40e004da4dbec387aaa3c5ae225f8c9d1ba5513dbb483821ee253b849eae4d": {
+    "title": "SelfBlock：面向序列建模的自阻断扩散模型",
+    "summary": "SelfBlock 提出块内并行去噪、块间顺序生成的扩散架构，并采用双流训练与缓存机制提升效率。"
+   },
+   "fe19928a14cb08f049f67957c0ea86c80b90ed08164865757ed00e14ec6a171f": {
+    "title": "面向函数调用的 LLM 后训练优化方法",
+    "summary": "该研究改进大语言模型后训练流程，提升其判断用户请求是否需调用外部工具的准确性。"
+   },
+   "113a6394da275623d23915ccc4ba758a512abffb32bdbaaccb12b4a88264c632": {
+    "title": "视频对象中心学习中时序一致性起始点学习",
+    "summary": "提出学习时序一致性应何时启动的新方法，平衡新对象发现与已有对象表征稳定性。"
+   },
+   "a148e0103555dd8b6e23780b36c4f4e4e2ae8c5b15de71ffd65eb3da8bac3daf": {
+    "title": "从自适应滤波到自然图像流形上的扩散模型",
+    "summary": "论文指出现代扩散与流匹配模型是经典自适应伪线性滤波器在弯曲图像流形上的多尺度推广。"
+   },
+   "cc0b99afe97ab15ad4b21aa0c5d19f44307267a6b6749f355e014321e37a2e16": {
+    "title": "BRIDGE：脑区身份引导的大模型图学习专家路由",
+    "summary": "BRIDGE 框架结合脑区解剖身份信息与大语言模型，实现面向精神疾病研究的自适应脑图学习。"
    }
   },
   "projects": {
@@ -1281,6 +1326,44 @@
      "summary": "Beta版stop_details类型新增schema_enforcement_failed；支持Claude Tag Bundle凭证与域名配置。",
      "why": "增强结构化输出失败诊断能力，并扩展企业级身份认证集成选项。",
      "impact": "依赖Schema强制与企业SSO的开发者可更精准处理中断场景。"
+    }
+   },
+   "2026-12-24": {
+    "1de5976d364780f055": {
+     "title": "AWS Quick Sight 推出 BI 迁移功能",
+     "summary": "用户可通过 Quick Chat 一次性将 Tableau 或 Power BI 看板迁移为 Quick Sight 分析",
+     "why": "降低企业 BI 工具切换门槛，减少手动重建成本",
+     "impact": "开发者可跳过 API 对接与模板配置，直接复用现有看板逻辑"
+    },
+    "1bb30b28eafc8a80bd": {
+     "title": "智子芯元开源 DeepSeek × 昇腾 950DT 推理方案",
+     "summary": "基于 KernelCAT 底座优化 DeepSeek-V4.1-Flash，在昇腾 950DT 上实测吞吐提升 26.2%",
+     "why": "验证国产 AI 芯片与大模型推理框架协同优化的可行性",
+     "impact": "AI 系统工程师可参考特化 kernel 设计方法适配昇腾硬件"
+    },
+    "6f3ebbc6d897931cd7": {
+     "title": "Codex CLI 发布 0.180.0 版本",
+     "summary": "新增 `--effort` 控制推理强度，`--verbosity` 和 `--reasoning-summary` 支持本地运行调试",
+     "why": "增强开发者对 CLI 内部推理过程的可控性与可观测性",
+     "impact": "命令行用户能按需调节资源消耗与输出粒度"
+    },
+    "c3f46f883547fa8f0e": {
+     "title": "OpenAI Python SDK 发布 v3.76.0",
+     "summary": "API 响应中明确标识项目级速率限制继承组织默认值的来源",
+     "why": "提升多项目环境下的配额管理透明度",
+     "impact": "平台开发者可据此自动识别并同步组织级限流策略变更"
+    },
+    "fc71b1b8f3afe7dffa": {
+     "title": "MiniSkydive 开源实时双工桌面交互代理框架",
+     "summary": "提供轻量级开源实现，支持 AI 代理与人类在桌面环境实时双向操作与响应",
+     "why": "填补开源社区对低延迟、全双工计算机使用代理的实现空白",
+     "impact": "研究者可基于其构建人机协同桌面自动化原型"
+    },
+    "5dc670b75ac5d77a66": {
+     "title": "马斯克因芯片价格分歧暂停英伟达采购，推进自研芯片工厂",
+     "summary": "SpaceX 曾数周暂停采购英伟达芯片，同时布局自有芯片制造设施",
+     "why": "反映头部科技公司对算力供应链自主可控的战略转向",
+     "impact": "硬件采购与架构团队需评估替代 GPU 供应商及定制芯片接入路径"
     }
    }
   },
