@@ -206,7 +206,7 @@ Research limits are set in [config/research.json](config/research.json).
 | Setting | Default | Meaning |
 |---|---|---|
 | `maxTopicsPerRun` | 1 | Topics researched per run. The rest wait for the next one |
-| `dailyTokenBudget` | 100000 | Token limit per Beijing calendar day. Research stops for the day once it is used |
+| `dailyTokenBudget` | 80000 | Token limit per Beijing calendar day. Research stops for the day once it is used |
 | `minRunTokens` | 60000 | No new round starts when less than this is left for the day. It waits for the next day |
 | `maxSteps` | 10 | Planning steps per agent |
 | `maxToolCalls` / `maxReads` / `maxExternalSearches` | 14 / 3 / 2 | Tool calls, full-text reads and external searches per round |
@@ -214,7 +214,7 @@ Research limits are set in [config/research.json](config/research.json).
 | `maxFailuresPerDay` | 2 | A topic pauses for the day after this many failures |
 | `minIndependentForRevision` | 2 | Independent sources needed to overturn a judgment |
 
-**Budget on Pages.** The hosted site accounts for 200,000 tokens per Beijing calendar day: 30,000 for the job reading, 40,000 for the editor's verdicts on news, 100,000 for topic research, 20,000 for the brief and 10,000 for the trending board. Each call reserves an estimated token count plus the output limit, then settles on the reported usage. Running out of budget is an ordinary skip. It is not recorded as a failure, does not count toward the daily failure limit, and work resumes the next day. The Actions summary lists the figures per item. An interrupted workflow can lose the usage of that round, so set a spending limit with your provider as well.
+**Budget on Pages.** The hosted site accounts for 200,000 tokens per Beijing calendar day: 30,000 for the job reading, 60,000 for the editor's verdicts on news, 80,000 for topic research, 20,000 for the brief and 10,000 for the trending board. Each call reserves an estimated token count plus the output limit, then settles on the reported usage. Running out of budget is an ordinary skip. It is not recorded as a failure, does not count toward the daily failure limit, and work resumes the next day. The Actions summary lists the figures per item. An interrupted workflow can lose the usage of that round, so set a spending limit with your provider as well.
 
 ## Deployment
 
