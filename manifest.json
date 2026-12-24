@@ -1,37 +1,27 @@
 {
  "schema": 1,
  "usage": {
-  "date": "2026-12-24",
-  "tokens": 0,
-  "runs": 12
+  "date": "2026-12-25",
+  "tokens": 60520,
+  "runs": 2
  },
- "updatedAt": "2026-12-24T12:02:19.612Z",
+ "updatedAt": "2026-12-24T19:21:06.600Z",
  "briefs": [
   "2026-12-23",
   "2026-12-22",
   "2026-12-21"
  ],
  "ledger": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "modules": {
    "research": {
-    "input": 79180,
-    "output": 1660,
+    "input": 62855,
+    "output": 1983,
     "reserved": 0
    },
    "news": {
-    "input": 9308,
-    "output": 4852,
-    "reserved": 0
-   },
-   "trending": {
-    "input": 2089,
-    "output": 826,
-    "reserved": 0
-   },
-   "daily": {
-    "input": 6276,
-    "output": 1639,
+    "input": 885,
+    "output": 462,
     "reserved": 0
    }
   }
@@ -1373,6 +1363,46 @@
    "fe223345d113b63b814ff777ee3d0cc797d9fa4800c956484dd954bc5e7ec866": {
     "title": "EverMem支持长视频生成中的世界状态在线更新",
     "summary": "EverMem实现已生成变化的持久化保存与未观测动态过程的持续演化。"
+   },
+   "dd19ece8473d84d24951d1fb2a385a55fc824d98bcf90fd8ed6e75f88f93e317": {
+    "title": "Rabbit发布R1设备OS3软件更新",
+    "summary": "Rabbit为R1 AI硬件推出OS3操作系统，自称“重生”，定位为“代理式操作系统”。"
+   },
+   "b6ea3616129f5d4c958528456191313d985f439aaf87a5f6caed83338ae2e3e7": {
+    "title": "MIT团队参与COP31气候谈判并推动实际进展",
+    "summary": "MIT在COP31中就气候金融、碳市场与清洁能源创新提出观点，促成现实层面进展。"
+   },
+   "4c4cdb5ed6516d7e1c7b4393dbe4c950e78a18950b1c218c93461495dae10a5a": {
+    "title": "科技行业行为加剧公众认知不适感",
+    "summary": "随着AI加速渗透线下场景，科技业日益凸显的怪异现象正降低其娱乐性，引发普遍不安。"
+   },
+   "dcb5926be27c467d066a30ae9996411d95a9d6dffd4c9ef1414e3f62edba581a": {
+    "title": "待办应用Things集成ChatGPT与Claude",
+    "summary": "Things新增支持用户通过ChatGPT和Claude创建任务、整理项目及管理日程。"
+   },
+   "d8dc97f2aaed24dff483cfc1ba7fac2dc1422ee91f967c68503ee6c5aa8fa804": {
+    "title": "基础编码器对体积电镜细胞器分割标注量的影响存疑",
+    "summary": "研究探讨基础编码器能否减少体积电镜（vEM）中细胞器分割所需的切片级标注量。"
+   },
+   "f321586c673c425c25cb9cbc8ece9362dd0475042a33781f0184f8ccf9c0a56e": {
+    "title": "推理过程使大语言模型更倾向功利主义道德判断",
+    "summary": "实验显示，LLM在执行推理任务时，其道德判断比直觉模式更趋功利主义。"
+   },
+   "a1889c37871d0c69f1e0a16868ede1764d108c6feec7d131b628986a263c5740": {
+    "title": "金融领域大语言模型计算资源应优先投入提示工程还是微调",
+    "summary": "研究对比提示优化与权重微调两种适配方式在金融文本分类任务中的计算分配效率。"
+   },
+   "25a02bf24f58458ee4fd5ef0a971b4f9a9b771486e96a5e21f2504a554cb8a99": {
+    "title": "扩散语言模型中的揭示策略属于解码器固有组成部分",
+    "summary": "研究指出，掩码扩散语言模型（DLM）中决定token揭示顺序的策略内置于解码器规范中。"
+   },
+   "4a0c1f2e9b8c33b8a75c2e874e7e0611ba4cc834c66f7b12b5273fb3a23a9b1b": {
+    "title": "SAM 3适配植物分割时微调与融合方法的对照实验",
+    "summary": "在少量标注图像条件下，比较微调SAM 3与保持冻结后融合的植物分割效果。"
+   },
+   "74c1c0afff7bb86e29693aece7526a10f14bc516716a708344424b864f2ae8f6": {
+    "title": "构建证据支撑型科学问答的数据生成流程",
+    "summary": "提出一种数据生成管道，以缓解大语言模型在证据不足时生成无依据科学答案的问题。"
    }
   },
   "projects": {

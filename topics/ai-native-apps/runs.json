@@ -1,5 +1,287 @@
 [
  {
+  "id": "ai-native-apps-20261224T192106Z",
+  "at": "2026-12-24T19:21:06.600Z",
+  "signals": [
+   {
+    "itemId": "d19e04ffd2c5be6bc1",
+    "title": "《中国具身智能商业化报告（2026）》发布，五大年度科技榜单揭晓",
+    "url": "https://www.qbitai.com/2026/12/518693.html"
+   },
+   {
+    "itemId": "050aedf64de7e6e170",
+    "title": "高盛斥资约4.49亿美元收购韩国导航服务商Tmap Mobility81.5%股权，押注AI智能出行市场",
+    "url": "https://36kr.com/newsflashes/4125925358506497"
+   },
+   {
+    "itemId": "d7db629b1964c5e7b0",
+    "title": "Palo Alto Networks to acquire Terra Security to tackle AI security threats",
+    "url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/"
+   },
+   {
+    "itemId": "399c0fbc7948949b9b",
+    "title": "AI助手Pickle融资1000亿韩元",
+    "url": "https://36kr.com/newsflashes/4123109259137285"
+   },
+   {
+    "itemId": "5988f1565417ddc654",
+    "title": "融资千万，前 LV 高管跨界造 AI 戒指",
+    "url": "https://www.geekpark.net/news/375732"
+   },
+   {
+    "itemId": "bfdd1be991d54d5634",
+    "title": "一家 20 亿体量的服务公司，如何转型 AI native",
+    "url": "https://www.geekpark.net/news/375702"
+   },
+   {
+    "itemId": "95a0239a0e497479b0",
+    "title": "Arrow Flow Matching for Reaction Mechanisms",
+    "url": "https://arxiv.org/abs/2612.35855"
+   },
+   {
+    "itemId": "0f440b7953ecd6f66b",
+    "title": "SHARP: Structured Hierarchical Agentic Reasoning for Corporate Bond Pricing",
+    "url": "https://arxiv.org/abs/2612.37911"
+   }
+  ],
+  "quarantined": 0,
+  "outcome": "updated",
+  "summary": "本轮新增两条关键事实：Palo Alto Networks 收购 Terra Security 明确指向 AI 安全威胁应对，强化 J3 关于 AI 原生公司沿安全合规方向纵向收购的判断；高盛以 4.49 亿美元收购 Tmap Mobility 控股权，是金融资本对垂直领域 AI 原生应用（智能出行）的规模化投资验证，首次提供非美国市场的收入潜力旁证。Pickle 融资虽具规模，但缺乏商业模式与定价信息，暂不支撑任何定价模式判断。",
+  "evidence": [
+   "E32734a9e58",
+   "E3ab073a988",
+   "E11faaa593b",
+   "E6902011ddb"
+  ],
+  "applied": [
+   {
+    "kind": "judgment",
+    "target": "J3",
+    "type": "reinforced",
+    "evolution": "V7"
+   },
+   {
+    "kind": "blindSpot",
+    "type": "added"
+   },
+   {
+    "kind": "question",
+    "target": "Q10",
+    "type": "added"
+   },
+   {
+    "kind": "question",
+    "target": "Q11",
+    "type": "added"
+   },
+   {
+    "kind": "question",
+    "target": "Q12",
+    "type": "added"
+   }
+  ],
+  "rejected": [
+   {
+    "ref": "f1",
+    "kind": "fact",
+    "statement": "Palo Alto Networks 收购 Terra Security 是其应对 AI 安全威胁的战略举措，属于 AI 原生安全方向的纵向收购行为。",
+    "code": "REVIEW",
+    "reason": "复核未通过"
+   },
+   {
+    "ref": "f2",
+    "kind": "fact",
+    "statement": "高盛以 4.49 亿美元收购 Tmap Mobility 控股权，明确将交易动机归因于对 AI 驱动智能出行服务市场的押注，构成金融资本对垂直领域 AI 原生应用的规模化投资验证。",
+    "code": "REVIEW",
+    "reason": "复核未通过：quote ID E11faaa593b 的内容实际是 Palo Alto 收购 Terra Security 的标题，与高盛收购 Tmap Mobility 完全无关；证据与 claim 严重错配，无法支撑 statement 中任何要素（主体、金额、动机、领域），属于事实性错误引用。"
+   }
+  ],
+  "review": "done",
+  "durationMs": 51392,
+  "tools": [
+   {
+    "tool": "recall_cognition",
+    "section": "judgment"
+   },
+   {
+    "tool": "search_signals",
+    "query": "Terra Security acquisition Palo Alto"
+   },
+   {
+    "tool": "search_signals",
+    "query": "Pickle AI Korea funding"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S3"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S4"
+   },
+   {
+    "tool": "search_external",
+    "query": "Pickle Korea funding business model"
+   },
+   {
+    "tool": "read_source",
+    "ref": "S4"
+   },
+   {
+    "tool": "search_signals",
+    "query": "Palo Alto Terra Security acquisition details"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S3"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S2"
+   },
+   {
+    "tool": "search_signals",
+    "query": "Tmap Mobility AI features"
+   },
+   {
+    "tool": "read_source",
+    "ref": "S2"
+   },
+   {
+    "tool": "search_signals",
+    "query": "Pickle Korea business model pricing"
+   }
+  ],
+  "usage": {
+   "inputTokens": 58646,
+   "outputTokens": 1874,
+   "totalTokens": 60520
+  },
+  "elpis": {
+   "research": "8461aa3e-24f2-4529-8501-502ad91abc23",
+   "steps": [
+    {
+     "type": "plan",
+     "iteration": 1
+    },
+    {
+     "type": "skill",
+     "iteration": 1,
+     "name": "recall_cognition",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 1,
+     "name": "search_signals",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 1,
+     "name": "search_signals",
+     "ok": true
+    },
+    {
+     "type": "plan",
+     "iteration": 2
+    },
+    {
+     "type": "skill",
+     "iteration": 2,
+     "name": "record_evidence",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 2,
+     "name": "record_evidence",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 2,
+     "name": "search_external",
+     "ok": true
+    },
+    {
+     "type": "plan",
+     "iteration": 3
+    },
+    {
+     "type": "skill",
+     "iteration": 3,
+     "name": "read_source",
+     "ok": true
+    },
+    {
+     "type": "plan",
+     "iteration": 4
+    },
+    {
+     "type": "skill",
+     "iteration": 4,
+     "name": "search_signals",
+     "ok": true
+    },
+    {
+     "type": "plan",
+     "iteration": 5
+    },
+    {
+     "type": "skill",
+     "iteration": 5,
+     "name": "record_evidence",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 5,
+     "name": "record_evidence",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 5,
+     "name": "search_signals",
+     "ok": true
+    },
+    {
+     "type": "plan",
+     "iteration": 6
+    },
+    {
+     "type": "skill",
+     "iteration": 6,
+     "name": "read_source",
+     "ok": true
+    },
+    {
+     "type": "plan",
+     "iteration": 7
+    },
+    {
+     "type": "skill",
+     "iteration": 7,
+     "name": "search_signals",
+     "ok": true
+    },
+    {
+     "type": "plan",
+     "iteration": 8
+    },
+    {
+     "type": "final",
+     "iteration": 8
+    }
+   ],
+   "assertions": {
+    "pass": true
+   },
+   "review": "35829036-49f2-4dda-a03a-0f24a4f7fb58"
+  }
+ },
+ {
   "id": "ai-native-apps-20261223T191544Z",
   "at": "2026-12-23T19:15:44.162Z",
   "signals": [

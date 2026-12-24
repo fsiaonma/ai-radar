@@ -352,5 +352,108 @@
    "ageDays": 4,
    "stale": false
   }
+ },
+ {
+  "id": "E32734a9e58",
+  "url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
+  "title": "Palo Alto Networks to acquire Terra Security to tackle AI security threats",
+  "sourceName": "TechCrunch AI",
+  "tier": "media",
+  "independence": "techcrunch.com",
+  "publishedAt": "2026-12-23T18:12:10.000Z",
+  "quote": "Palo Alto Networks said the purchase will help organizations patch security flaws before AI attackers can exploit them.",
+  "claim": "Palo Alto Networks 收购 Terra Security 是为了增强其在 AI 安全威胁领域的响应能力，属于 AI 原生安全方向的纵向收购行为。",
+  "kind": "fact",
+  "relations": [
+   {
+    "judgment": "J3",
+    "stance": "supports"
+   }
+  ],
+  "via": "signal",
+  "itemId": "d7db629b1964c5e7b0",
+  "recordedAt": "2026-12-24T19:21:06.600Z",
+  "runId": "ai-native-apps-20261224T192106Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 1,
+   "stale": false
+  }
+ },
+ {
+  "id": "E3ab073a988",
+  "url": "https://36kr.com/newsflashes/4123109259137285",
+  "title": "AI助手Pickle融资1000亿韩元",
+  "sourceName": "36氪",
+  "tier": "media",
+  "independence": "36kr.com",
+  "publishedAt": "2026-12-22T08:03:37.000Z",
+  "quote": "个人AI智能体Pickle已从包括Altos Ventures在内的国内外投资者处获得约1000亿韩元投资。目前，Pickle在韩国国内的月活跃用户约为100万人，较两个月前的测试服务阶段增长约25倍。",
+  "claim": "Pickle 作为韩国个人 AI 智能体产品，在未披露具体商业模式的情况下已实现百万级 MAU 和 1000 亿韩元融资，构成 AI 原生应用在非英语市场的独立验证案例。",
+  "kind": "fact",
+  "relations": [
+   {
+    "judgment": "J3",
+    "stance": "supports"
+   }
+  ],
+  "via": "signal",
+  "itemId": "399c0fbc7948949b9b",
+  "recordedAt": "2026-12-24T19:21:06.600Z",
+  "runId": "ai-native-apps-20261224T192106Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 2,
+   "stale": false
+  }
+ },
+ {
+  "id": "E11faaa593b",
+  "url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
+  "title": "Palo Alto Networks to acquire Terra Security to tackle AI security threats",
+  "sourceName": "TechCrunch AI",
+  "tier": "media",
+  "independence": "techcrunch.com",
+  "publishedAt": "2026-12-23T18:12:10.000Z",
+  "quote": "Palo Alto Networks to acquire Terra Security to tackle AI security threats",
+  "claim": "Palo Alto Networks 收购 Terra Security 是其应对 AI 安全威胁的战略举措，属于 AI 原生安全方向的纵向收购行为。",
+  "kind": "fact",
+  "relations": [
+   {
+    "judgment": "J3",
+    "stance": "supports"
+   }
+  ],
+  "via": "signal",
+  "itemId": "d7db629b1964c5e7b0",
+  "recordedAt": "2026-12-24T19:21:06.600Z",
+  "runId": "ai-native-apps-20261224T192106Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 1,
+   "stale": false
+  }
+ },
+ {
+  "id": "E6902011ddb",
+  "url": "https://36kr.com/newsflashes/4125925358506497",
+  "title": "高盛斥资约4.49亿美元收购韩国导航服务商Tmap Mobility81.5%股权，押注AI智能出行市场",
+  "sourceName": "36氪",
+  "tier": "media",
+  "independence": "36kr.com",
+  "publishedAt": "2026-12-24T08:22:06.000Z",
+  "quote": "高盛集团同意收购韩国领先导航服务提供商Tmap Mobility Co.的控股权，交易金额约为6000亿韩元（约合4.49亿美元），押注人工智能驱动的智能出行服务市场增长。",
+  "claim": "高盛以 4.49 亿美元收购 Tmap Mobility 控股权，明确将交易动机归因于对 AI 驱动智能出行服务市场的押注，构成金融资本对垂直领域 AI 原生应用的规模化投资验证。",
+  "kind": "fact",
+  "relations": [],
+  "via": "signal",
+  "itemId": "050aedf64de7e6e170",
+  "recordedAt": "2026-12-24T19:21:06.600Z",
+  "runId": "ai-native-apps-20261224T192106Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 0,
+   "stale": false
+  }
  }
 ]

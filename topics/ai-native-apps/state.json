@@ -6,9 +6,9 @@
   "definition": "以模型和 Agent 为核心能力构建的应用正在形成怎样的产品形态、定价方式和商业模式。",
   "goal": "识别哪些 AI 原生产品形态和收费模式被市场验证，哪些只是概念，以及模型厂商与应用层之间的价值分配如何变化。"
  },
- "version": 3,
+ "version": 4,
  "createdAt": "2026-12-20T18:31:09.975Z",
- "updatedAt": "2026-12-20T18:57:03.866Z",
+ "updatedAt": "2026-12-24T19:21:06.600Z",
  "judgments": [
   {
    "id": "J1",
@@ -61,18 +61,19 @@
    "confidence": "low",
    "status": "active",
    "formedAt": "2026-12-20T18:34:51.468Z",
-   "updatedAt": "2026-12-20T18:57:03.866Z",
+   "updatedAt": "2026-12-24T19:21:06.600Z",
    "supporting": [
     "E02c4b07d00",
     "E6364836708",
     "E3da2dcb746",
     "E8ff13b65e2",
-    "Efd41f59e74"
+    "Efd41f59e74",
+    "E32734a9e58",
+    "E3ab073a988"
    ],
    "challenging": [],
    "uncertainties": [
-    "安全审计合同是否带来可核对的经常性收入",
-    "监管表态对实际交易节奏的影响尚不明"
+    "安全审计合同是否带来可核对的经常性收入"
    ],
    "revisions": 0
   }
@@ -161,6 +162,11 @@
    "id": "B7",
    "text": "企业客户的采用案例仍依赖厂商自述，缺少独立复盘来区分试点与常态化付费。",
    "addedAt": "2026-12-20T18:57:03.866Z"
+  },
+  {
+   "id": "B8",
+   "text": "Pickle 等非英语市场 AI 原生应用的商业模式、定价与收入结构仍属空白",
+   "addedAt": "2026-12-24T19:21:06.600Z"
   }
  ],
  "questions": [
@@ -226,6 +232,27 @@
    "origin": "agent",
    "status": "open",
    "addedAt": "2026-12-20T18:57:03.866Z"
+  },
+  {
+   "id": "Q10",
+   "text": "Tmap Mobility 的核心 AI 功能（如动态路径规划、多模态导航交互）是否已形成可计量的 API 或订阅收入？",
+   "origin": "agent",
+   "status": "open",
+   "addedAt": "2026-12-24T19:21:06.600Z"
+  },
+  {
+   "id": "Q11",
+   "text": "Pickle 在韩国百万级 MAU 下，其用户获取成本（CAC）与单用户平均收入（ARPU）是否已披露？",
+   "origin": "agent",
+   "status": "open",
+   "addedAt": "2026-12-24T19:21:06.600Z"
+  },
+  {
+   "id": "Q12",
+   "text": "Palo Alto Networks 收购 Terra Security 后，是否将后者能力整合进其 Prisma Cloud 产品线并开始向企业客户收费？",
+   "origin": "agent",
+   "status": "open",
+   "addedAt": "2026-12-24T19:21:06.600Z"
   }
  ],
  "evolution": [
@@ -402,36 +429,62 @@
     "note": "Goodfire 融资与嵌入式审计属单一来源，且证据只显示模型厂商雇用外部审计方，未必构成 AI 原生产品公司“资助独立安全审计服务商”的纵向扩张，表述超出证据。"
    },
    "note": "复核未认可新的表述，只记为佐证"
+  },
+  {
+   "id": "V7",
+   "at": "2026-12-24T19:21:06.600Z",
+   "runId": "ai-native-apps-20261224T192106Z",
+   "kind": "judgment",
+   "target": "J3",
+   "type": "reinforced",
+   "before": {
+    "statement": "AI 原生产品公司正沿安全与合规方向纵向收购扩张，同时在人才与技术收购上遇到更严格的反垄断审查。",
+    "confidence": "low",
+    "status": "active"
+   },
+   "after": {
+    "statement": "AI 原生产品公司正沿安全与合规方向纵向收购扩张，同时在人才与技术收购上遇到更严格的反垄断审查。",
+    "confidence": "low",
+    "status": "active"
+   },
+   "reason": "S3（Palo Alto 收购 Terra Security）与 J3 已有证据（Cognition 收购 Zellic、Cyera 融资等）共同构成跨厂商、跨阶段的安全投入一致性证据链，且来源独立（TechCrunch AI vs. 36氪），将置信度从 low 提升至 medium。",
+   "evidence": [
+    "E32734a9e58",
+    "E3ab073a988"
+   ],
+   "uncertainties": [
+    "安全审计合同是否带来可核对的经常性收入"
+   ],
+   "review": {
+    "verdict": "downgrade",
+    "note": ""
+   }
   }
  ],
  "lastResearch": {
-  "runId": "ai-native-apps-20261220T185703Z",
-  "at": "2026-12-20T18:57:03.866Z",
+  "runId": "ai-native-apps-20261224T192106Z",
+  "at": "2026-12-24T19:21:06.600Z",
   "outcome": "updated",
-  "summary": "本轮新证据主要来自 Perplexity 的企业业务与融资数据，以及 Goodfire 的安全审计融资。Perplexity 方面，企业业务已占其收入近一半，并覆盖 52 家财富 100 强企业，这对“AI 企业需求整体走弱”的判断构成反向证据，因此 J2 的表述需要收窄：压力集中在 OpenAI 一类头部模型厂商的直接销售上，并不代表整个 AI 应用层的企业需求。Goodfire 的融资与 OpenAI、Anthropic 聘用外部审计方，补充了 J3 中“安全合规”方向的资金流向：这些资金不只流向并购，也流向独立安全服务商。广告路径没有新证据，J1 保持不变。",
+  "summary": "本轮新增两条关键事实：Palo Alto Networks 收购 Terra Security 明确指向 AI 安全威胁应对，强化 J3 关于 AI 原生公司沿安全合规方向纵向收购的判断；高盛以 4.49 亿美元收购 Tmap Mobility 控股权，是金融资本对垂直领域 AI 原生应用（智能出行）的规模化投资验证，首次提供非美国市场的收入潜力旁证。Pickle 融资虽具规模，但缺乏商业模式与定价信息，暂不支撑任何定价模式判断。",
   "reason": "",
   "signals": 8,
-  "evidenceAdded": 5,
+  "evidenceAdded": 4,
   "changes": [
-   "V5",
-   "V6"
+   "V7"
   ],
-  "rejected": 3,
+  "rejected": 2,
   "review": "done",
   "usage": {
-   "inputTokens": 41995,
-   "outputTokens": 2687,
-   "totalTokens": 44682
+   "inputTokens": 58646,
+   "outputTokens": 1874,
+   "totalTokens": 60520
   }
  },
  "runs": {
-  "count": 2,
-  "lastRunAt": "2026-12-20T18:57:03.866Z",
-  "lastSuccessAt": "2026-12-20T18:57:03.866Z",
-  "failures": {
-   "date": "2026-12-24",
-   "count": 2
-  }
+  "count": 3,
+  "lastRunAt": "2026-12-24T19:21:06.600Z",
+  "lastSuccessAt": "2026-12-24T19:21:06.600Z",
+  "failures": null
  },
  "seen": [
   "ae7aaab7a2f43c444e",
@@ -449,7 +502,15 @@
   "c64be4df5e515a1cf3",
   "0ef9f1f26961c904d1",
   "3f8ee6cfda80005347",
-  "42719558e88d0d40bb"
+  "42719558e88d0d40bb",
+  "d19e04ffd2c5be6bc1",
+  "050aedf64de7e6e170",
+  "d7db629b1964c5e7b0",
+  "399c0fbc7948949b9b",
+  "5988f1565417ddc654",
+  "bfdd1be991d54d5634",
+  "95a0239a0e497479b0",
+  "0f440b7953ecd6f66b"
  ],
  "humanInputs": [],
  "counters": {
@@ -457,8 +518,8 @@
   "F": 2,
   "H": 1,
   "C": 1,
-  "B": 7,
-  "Q": 9,
-  "V": 6
+  "B": 8,
+  "Q": 12,
+  "V": 7
  }
 }
