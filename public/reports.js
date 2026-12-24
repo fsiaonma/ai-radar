@@ -105,7 +105,11 @@ const reports = (() => {
     return `<section class="panel empty"><h1>${title}</h1><p>${hint}</p><a class="original" href="${link}">${label} ${icon('arrow', 16)}</a></section>`;
   }
   // The mirror can also be read straight from snapshot.js, without a network request.
-  const roleLabels = ['前端', '后端', '客户端', '测试', '架构', 'AI 应用'];
+  const roleLabels = ['前端', '后端', '客户端', '测试', '架构', 'AI 应用', 'FDE'];
+  const knownRoles = (roles) =>
+    Array.isArray(roles) &&
+    (roles.length === roleLabels.length || roles.length === roleLabels.length - 1) &&
+    roles.every((r, i) => r?.name === roleLabels[i]);
   const boardURL = (v) => typeof v === 'string' && /^https:\/\/jobs\.ashbyhq\.com\/[\w-]+(?:\/[\w-]+)?\/?$/.test(v);
   const cnBoardURL = (v) =>
     typeof v === 'string' &&
@@ -155,8 +159,7 @@ const reports = (() => {
   function hiringFigure(hiring, day) {
     if (!hiring || !validTime(hiring.asOf)) return '';
     const { roles, sources, examples, week, previous, month } = hiring;
-    if (!Array.isArray(roles) || roles.length !== roleLabels.length ||
-        !roles.every((r, i) => r?.name === roleLabels[i]) ||
+    if (!knownRoles(roles) ||
         !['week', 'previous', 'month'].every((key) =>
           roles.every((r) => Number.isSafeInteger(r[key]) && r[key] >= 0) &&
           roles.reduce((total, r) => total + r[key], 0) === hiring[key]) ||
@@ -192,8 +195,7 @@ const reports = (() => {
   function hiringCnFigure(hiring, day) {
     if (!hiring || !validTime(hiring.asOf)) return '';
     const { roles, sources, examples, week, previous, month } = hiring;
-    if (!Array.isArray(roles) || roles.length !== roleLabels.length ||
-        !roles.every((r, i) => r?.name === roleLabels[i]) ||
+    if (!knownRoles(roles) ||
         !['week', 'previous', 'month'].every((key) =>
           roles.every((r) => Number.isSafeInteger(r[key]) && r[key] >= 0) &&
           roles.reduce((total, r) => total + r[key], 0) === hiring[key]) ||
@@ -244,7 +246,7 @@ const reports = (() => {
       ${hiring || '<p class="employment-note">本期未取得有效的海外企业招聘样本。</p>'}
       ${hiringCn || '<p class="employment-note">本期未取得有效的国内企业招聘样本。</p>'}
       ${career ? `<div class="career-roles" id="roles">
-        <div class="employment-title"><h3>六类岗位的影响与实践</h3><span>点击岗位展开建议</span></div>
+        <div class="employment-title"><h3>${career.roles.length > 6 ? '七类' : '六类'}岗位的影响与实践</h3><span>点击岗位展开建议</span></div>
         ${career.roles.map((r, i) => `<details class="role-reading"${i ? '' : ' open'}>
           <summary>${esc(r.name)}${icon('down', 17)}</summary>
           <p><strong>工作变化</strong>${esc(r.impact)} ${links(r.refs)}</p>
@@ -277,9 +279,8 @@ const reports = (() => {
       report.skills &&
       report.plan &&
       cited(report.refs) &&
-      Array.isArray(report.roles) &&
-      report.roles.length === roleLabels.length &&
-      report.roles.every((r, i) => r?.name === roleLabels[i] && r.impact && r.project && cited(r.refs))
+      knownRoles(report.roles) &&
+      report.roles.every((r) => r.impact && r.project && cited(r.refs))
         ? report
         : null;
     return career ? { career, links } : {};

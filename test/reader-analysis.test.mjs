@@ -166,6 +166,8 @@ test('employment report exposes navigable sections, dated evidence, roles and jo
   assert.ok(markdown.indexOf('程序员就业趋势') > markdown.indexOf('## 1.'));
   assert.ok(html.indexOf('程序员就业趋势') > html.indexOf('构建工具'));
   assert.equal((html.match(/class="role-reading"/g) || []).length, 6);
+  assert.match(html, /六类岗位的影响与实践/);
+  assert.match(html, /近 30 天/);
   assert.equal((html.match(/class="market-point"/g) || []).length, 31);
   for (const anchor of ['career', 'roles', 'stories']) assert.ok(html.includes('id="' + anchor + '"'));
   // The edition keeps one line that leads to the report, and the report links back.
@@ -192,4 +194,24 @@ test('data-only editions stay readable when the AI provider is unavailable', asy
   assert.match(html, /近 30 天/);
   assert.match(markdown, /在招公告样本/);
   assert.doesNotMatch(html, /AI 解读|程序员指南/);
+});
+
+test('new editions can add an FDE row without dropping the earlier six-role layout', async (t) => {
+  const names = [...career.roles.map((role) => role.name), 'FDE'];
+  const nextCareer = {
+    ...career,
+    roles: names.map((name) => ({ name, impact: '验证失败路径。', project: '交付独立用例。', refs: [stories[0].id] })),
+  };
+  const nextHiring = {
+    ...hiring,
+    roles: names.map((name, i) => ({ name, week: i, previous: 0, month: i })),
+    week: 21,
+    previous: 0,
+    month: 21,
+  };
+  const { html, markdown } = await render(t, { ...analysis, career: nextCareer }, { ...issue, hiring: nextHiring });
+  assert.match(html, /七类岗位的影响与实践/);
+  assert.equal((html.match(/class="role-reading"/g) || []).length, 7);
+  assert.match(html, /<th scope="row">FDE<\/th>/);
+  assert.match(markdown, /\| FDE \|/);
 });

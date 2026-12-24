@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { collectHiring, validHiring } from '../lib/hiring.mjs';
+import { collectHiring, currentHiring, validHiring } from '../lib/hiring.mjs';
 
 const date = '2026-12-17';
 const now = Date.parse('2026-12-18T00:00:00Z');
@@ -38,15 +38,18 @@ test('current listings use last publication time, three Beijing windows and one 
     posting(11, 'Manager, Applied AI Architect'),
     posting(12, 'Engineering Manager, Data API'),
     posting(13, 'Software Engineer'),
+    posting(14, 'Forward Deployed Engineer'),
+    posting(15, 'FDE, Applied AI'),
   ]);
   assert.ok(validHiring(result, date));
+  assert.ok(currentHiring(result, date));
   assert.equal(result.asOf, new Date(now).toISOString());
   assert.deepEqual(
     result.sources.filter((s) => s.ok).map((s) => s.name),
     ['OpenAI'],
   );
   assert.ok(result.sources.some((s) => s.ok === false));
-  assert.deepEqual([result.week, result.previous, result.month], [2, 2, 6]);
+  assert.deepEqual([result.week, result.previous, result.month], [4, 2, 8]);
   assert.deepEqual(
     result.roles.map(({ name, week, previous, month }) => [name, week, previous, month]),
     [
@@ -56,10 +59,11 @@ test('current listings use last publication time, three Beijing windows and one 
       ['测试', 0, 1, 1],
       ['架构', 0, 0, 1],
       ['AI 应用', 0, 0, 1],
+      ['FDE', 2, 0, 2],
     ],
   );
   assert.equal(result.examples.length, 6);
-  assert.equal(result.examples.at(-1).date, '2026-11-18');
+  assert.ok(result.examples.some((example) => example.role === 'FDE'));
 });
 
 test('unlisted, malformed and redirected postings are excluded and archives cannot inject links or corrupt counts', async () => {
@@ -75,6 +79,10 @@ test('unlisted, malformed and redirected postings are excluded and archives cann
   assert.equal(result.month, 1);
   assert.equal(result.examples.length, 1);
   assert.equal(validHiring(result, date), true);
+  const legacy = structuredClone(result);
+  legacy.roles = legacy.roles.filter((role) => role.name !== 'FDE');
+  assert.equal(validHiring(legacy, date), true);
+  assert.equal(currentHiring(legacy, date), false);
   for (const damage of [
     (d) => (d.sources[0].url = 'https://bad.invalid'),
     (d) => (d.sources[0].ok = false),

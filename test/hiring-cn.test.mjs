@@ -27,6 +27,18 @@ test('Chinese boards aggregate by Beijing windows and classify titles', async ()
                 LastUpdateTime: '2026年12月10日',
                 PostURL: 'https://careers.tencent.com/jobdesc.html?postId=2',
               },
+              {
+                PostId: '3',
+                RecruitPostName: '前线部署工程师',
+                LastUpdateTime: '2026年12月17日',
+                PostURL: 'https://careers.tencent.com/jobdesc.html?postId=3',
+              },
+              {
+                PostId: '4',
+                RecruitPostName: '驻场交付工程师',
+                LastUpdateTime: '2026年12月16日',
+                PostURL: 'https://careers.tencent.com/jobdesc.html?postId=4',
+              },
             ],
           },
         });
@@ -48,11 +60,20 @@ test('Chinese boards aggregate by Beijing windows and classify titles', async ()
     },
   });
   assert.ok(validHiringCn(result, date));
-  assert.equal(result.month, 3);
+  assert.equal(result.month, 5);
   assert.ok(result.sources.some((s) => s.name === '腾讯' && s.ok));
   assert.ok(result.sources.some((s) => s.name === '阿里巴巴' && s.ok));
   assert.equal(result.roles.find((r) => r.name === '前端').month, 1);
   assert.equal(result.roles.find((r) => r.name === 'AI 应用').month, 1);
+  assert.equal(result.roles.find((r) => r.name === 'FDE').month, 2);
+  const legacy = structuredClone(result);
+  legacy.roles = legacy.roles.filter((role) => role.name !== 'FDE');
+  legacy.examples = legacy.examples.filter((example) => example.role !== 'FDE');
+  legacy.month = legacy.roles.reduce((n, r) => n + r.month, 0);
+  legacy.week = legacy.roles.reduce((n, r) => n + r.week, 0);
+  legacy.previous = legacy.roles.reduce((n, r) => n + r.previous, 0);
+  assert.equal(validHiringCn(legacy, date), true);
+  assert.equal(currentHiringCn(legacy, date), false);
 });
 
 test('invalid archives and mismatched job links are rejected', async () => {

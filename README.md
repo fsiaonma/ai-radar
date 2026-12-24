@@ -47,7 +47,7 @@ An AI news feed tells you what happened today and forgets it tomorrow. AI Radar 
 - **Insights.** Six long-running topics, each with current conclusions, confidence, supporting and opposing evidence, and the full record of how the judgment changed.
 - **Daily research brief.** Generated at most once a day after 08:00 Beijing time from the changes that really happened. Every sentence must cite a material id or it is dropped.
 - **Today's picks.** Up to 8 items from the previous 24 hours, chosen by topic, source diversity and score, at most 2 per source. 30 issues are kept and each can be downloaded as Markdown.
-- **Programmer job trends.** Open roles at 8 overseas and 6 Chinese companies sorted into six directions, the Indeed Hiring Lab software development index, and per-role advice.
+- **Programmer job trends.** Open roles at 8 overseas and 6 Chinese companies sorted into seven directions, the Indeed Hiring Lab software development index, and per-role advice.
 - **Open source trending.** The GitHub Trending daily list recorded every hour, 24 records kept, with the star change since the previous record.
 - **Tech radar.** How many collected articles mention each tracked term per day, plus a weekly stage observation.
 - **Reader.** Search with `/`, bookmarks, followed sources, "new since last visit", and dark mode. All of it is stored in the browser only.

@@ -943,7 +943,8 @@ footer {
   justify-content: space-between;
 }
 .role-counts {
-  width: 100%;
+  width: max-content;
+  max-width: 100%;
   margin-top: 8px;
   border-collapse: collapse;
   text-align: right;
@@ -973,11 +974,11 @@ footer {
   border-bottom: 0;
 }
 .role-counts th:last-child {
-  width: 36%;
+  width: 12.5rem;
 }
 .month-cell {
   display: grid;
-  grid-template-columns: 1fr minmax(3ch, auto);
+  grid-template-columns: minmax(7rem, 9rem) minmax(3ch, auto);
   align-items: center;
   gap: 8px;
 }
@@ -1081,7 +1082,7 @@ footer {
     padding: 8px 3px;
   }
   .role-counts th:last-child {
-    width: 28%;
+    width: 8.5rem;
   }
   .month-cell {
     gap: 4px;

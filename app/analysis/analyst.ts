@@ -78,7 +78,7 @@ const guideFields = ['summary', 'refs', 'actions', 'watch', 'career'];
 // employer links and comparisons. The model gets only the types of work listed.
 function hiringExamples(hiring: Issue['hiring']) {
   return (hiring?.examples ?? [])
-    .slice(0, careerRoles.length)
+    .slice(0, 6)
     .filter((item) => careerRoles.some((role) => role === item.role))
     .map(({ role, title }) => ({ role, title: excerpt(title, 90) }))
     .filter(({ title }) => title);
@@ -151,10 +151,20 @@ function readAnalysis(raw: unknown, issue: Issue, filterCareer: boolean) {
     const skills = paragraph(value.skills, 280, ids);
     const plan = paragraph(value.plan, 280, ids);
     checkNumbers([outlook, skills, plan].join(' '), ids);
-    check(Array.isArray(value.roles) && value.roles.length === careerRoles.length);
-    const roles = value.roles.map((row) => {
+    const listed = value.roles;
+    const expected =
+      Array.isArray(listed) && listed.length === careerRoles.length
+        ? careerRoles
+        : Array.isArray(listed) &&
+            !issue.careerRequested &&
+            listed.length === careerRoles.length - 1
+          ? careerRoles.slice(0, -1)
+          : null;
+    check(expected);
+    check(Array.isArray(listed));
+    const roles = listed.map((row) => {
       fields(row, ['name', 'impact', 'project', 'refs']);
-      const name = careerRoles.find((role) => role === row.name || (role === 'AI 应用' && row.name === 'AI应用'));
+      const name = expected.find((role) => role === row.name || (role === 'AI 应用' && row.name === 'AI应用'));
       check(name);
       const refs = references(row.refs);
       const impact = paragraph(row.impact, 180, refs);
@@ -162,7 +172,7 @@ function readAnalysis(raw: unknown, issue: Issue, filterCareer: boolean) {
       checkNumbers([impact, project].join(' '), refs);
       return { name, impact, project, refs };
     });
-    check(new Set(roles.map((role) => role.name)).size === careerRoles.length);
+    check(new Set(roles.map((role) => role.name)).size === expected.length);
     roles.sort((a, b) => careerRoles.indexOf(a.name) - careerRoles.indexOf(b.name));
     return { outlook, skills, plan, refs: ids, roles };
   }
@@ -258,7 +268,7 @@ export async function analyzeIssue({ issue, history = [], orchestrator, signal }
       historyAvailable: radarHistory.length > 0,
       careerRequested,
       ...(issue.retryGuide ? {
-        revision: '上次解读未通过检查。先核对每一个引用，再写完整的六个岗位。使用纯文字描述，除 refs 编号外不要出现任何阿拉伯数字、具体日期、指标、版本、时长或数值。不要输出开场白。',
+        revision: '上次解读未通过检查。先核对每一个引用，再写完整的七个岗位。使用纯文字描述，除 refs 编号外不要出现任何阿拉伯数字、具体日期、指标、版本、时长或数值。不要输出开场白。',
       } : {}),
       ...(examples.length ? { hiringExamples: examples } : {}),
       ...(market ? { marketContext: market } : {}),

@@ -196,7 +196,7 @@ const career = {
   skills: '把反复抄录结果的时间用于设计可复现的失败场景。',
   plan: '准备一组自动化回归案例，在作品集中展示修改前后的测试结果和调用轨迹。',
   refs: ['aaa', 'bbb'],
-  roles: ['前端', '后端', '客户端', '测试', '架构', 'AI 应用'].map((name, i) => ({
+  roles: ['前端', '后端', '客户端', '测试', '架构', 'AI 应用', 'FDE'].map((name, i) => ({
     name,
     impact: name + '工作可以关注自动化记录。',
     project: '从' + name + '视角设计一个失败案例并展示复现方法。',
@@ -263,7 +263,7 @@ test('the analyst skips incomplete or future index windows and keeps the career 
   }
 });
 
-test('career sections require complete, safe text and specific current-story citations for all six roles', () => {
+test('career sections require complete, safe text and specific current-story citations for all seven roles', () => {
   const roles = career.roles;
   const editRole = (change) => ({ roles: roles.with(0, { ...roles[0], ...change }) });
   const read = (edit) => validateAnalysis({ ...advice, career: { ...career, ...edit } }, careerIssue);
@@ -286,6 +286,9 @@ test('career sections require complete, safe text and specific current-story cit
     editRole({ url: 'https://example.org' }),
   ]) assert.throws(() => read(edit));
   assert.deepEqual(read({ roles: roles.toReversed() }).career, career);
+  const legacy = { ...career, roles: career.roles.filter((role) => role.name !== 'FDE') };
+  assert.deepEqual(validateAnalysis({ ...advice, career: legacy }, issue).career, legacy);
+  assert.throws(() => validateAnalysis({ ...advice, career: legacy }, careerIssue));
 });
 
 test('retry keeps only whole supported career sentences and strictly checks the complete result again', async () => {
