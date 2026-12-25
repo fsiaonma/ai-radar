@@ -1214,3 +1214,23 @@ footer {
 .edition-releases span {
   color: var(--muted);
 }
+/* A pick that can be read on the site: the article first, the original beside it. */
+.story-links {
+  display: flex;
+  gap: 18px;
+  margin-top: 10px;
+  font-size: 13px;
+}
+.brief-text .story-links a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+}
+.brief-text .story-links a:first-child {
+  color: var(--accent);
+  font-weight: 600;
+}
+.brief-text .story-links a:hover {
+  color: var(--accent);
+}

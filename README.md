@@ -49,6 +49,8 @@ An AI news feed tells you what happened today and forgets it tomorrow. AI Radar 
 - **Job trends.** The current conclusions of the long-running topic "programmer careers in the AI era", with confidence, supporting and opposing evidence, and the full record of how the judgment changed.
 - **Programmer job trends.** Open roles at 8 overseas and 6 Chinese companies sorted into seven directions, the Indeed Hiring Lab software development index, and per-role advice.
 - **Open source trending.** The GitHub Trending daily list recorded every hour, 24 records kept, with the star change since the previous record.
+- **Articles.** After the morning issue is made, a model reads the original page of each pick and writes a short Chinese article from it, published as a static page under `read/`. Sentences with figures the page does not contain are cut, copied passages are dropped, and a pick whose page cannot be read keeps linking to the original.
+- **Sharing.** An issue or a single article can be turned into a poster with a QR code that leads back to it. For the site's owner, an issue can also be copied as a WeChat Official Account layout (inline styles, titles linked to their articles): open the site once with `?owner=1` to show the button in that browser, `?owner=0` to hide it. Both are made in the browser and call no model.
 - **Reader.** Search with `/`, bookmarks, followed sources, "new since last visit", and dark mode. All of it is stored in the browser only.
 
 | Today's picks | Open source trending |
@@ -214,7 +216,7 @@ Research limits are set in [config/research.json](config/research.json).
 | `maxFailuresPerDay` | 2 | A topic pauses for the day after this many failures |
 | `minIndependentForRevision` | 2 | Independent sources needed to overturn a judgment |
 
-**Budget on Pages.** The hosted site accounts for 200,000 tokens per Beijing calendar day: 30,000 for the job reading, 60,000 for the editor's verdicts on news, 80,000 for topic research, 20,000 for the brief and 10,000 for the trending board. Each call reserves an estimated token count plus the output limit, then settles on the reported usage. Running out of budget is an ordinary skip. It is not recorded as a failure, does not count toward the daily failure limit, and work resumes the next day. The Actions summary lists the figures per item. An interrupted workflow can lose the usage of that round, so set a spending limit with your provider as well.
+**Budget on Pages.** The hosted site accounts for 280,000 tokens per Beijing calendar day: 30,000 for the job reading, 60,000 for the editor's verdicts on news, 80,000 for the articles written from each pick's original page, 80,000 for topic research, 20,000 for the brief and 10,000 for the trending board. Each call reserves an estimated token count plus the output limit, then settles on the reported usage. Running out of budget is an ordinary skip. It is not recorded as a failure, does not count toward the daily failure limit, and work resumes the next day. The Actions summary lists the figures per item. An interrupted workflow can lose the usage of that round, so set a spending limit with your provider as well.
 
 ## Deployment
 

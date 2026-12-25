@@ -13,6 +13,9 @@ export interface BuildOptions {
   trendingCollector?:
     | ((options: { previous?: unknown; now: number; signal?: AbortSignal }) => Promise<unknown>)
     | null;
+  pageReader?:
+    | ((url: string, options: { signal?: AbortSignal }) => Promise<{ text: string }>)
+    | null;
 }
 
 export function build(
@@ -21,5 +24,6 @@ export function build(
     signal: AbortSignal;
     analyze?: (issue: Request['issue'], history: Request['history']) => ReturnType<typeof analyzeIssue>;
     edit?: (packet: Record<string, unknown>) => Promise<string>;
+    compose?: (packet: Record<string, unknown>) => Promise<string>;
   },
 ): Promise<unknown>;

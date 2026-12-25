@@ -1,0 +1,124 @@
+/* One article, read on a phone more often than not: a single narrow column of text. */
+.read-top {
+  justify-content: space-between;
+  gap: 16px;
+}
+.read-back {
+  color: var(--body);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.read-back:hover {
+  color: var(--accent);
+}
+.read {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 34px 40px 38px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  overflow-wrap: anywhere;
+}
+.read-meta {
+  color: var(--muted);
+  font-size: 13px;
+}
+.read h1 {
+  display: block;
+  margin-top: 10px;
+  font-size: 28px;
+  line-height: 1.4;
+}
+.read-lede {
+  margin-top: 18px;
+  padding: 14px 18px;
+  border-left: 4px solid var(--green);
+  background: var(--wash);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.85;
+}
+.read section {
+  margin-top: 32px;
+}
+.read h2 {
+  display: block;
+  font-size: 19px;
+}
+.read section p,
+.read li {
+  margin-top: 12px;
+  color: var(--body);
+  font-size: 16px;
+  line-height: 1.9;
+}
+.read ul {
+  margin: 0;
+  padding-left: 1.3em;
+}
+.read li::marker {
+  color: var(--green);
+}
+.read-origin,
+.read-tip {
+  margin-top: 34px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.read-tip {
+  margin-top: 18px;
+  color: var(--accent);
+}
+.read-origin a {
+  color: var(--accent);
+  white-space: nowrap;
+}
+.read-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 22px;
+}
+.read-share {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 600;
+}
+.read-share:hover {
+  filter: brightness(1.1);
+}
+.read-actions a {
+  color: var(--body);
+  font-size: 13px;
+}
+.read-actions a:hover,
+.read-origin a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 640px) {
+  .read-top {
+    height: 56px;
+  }
+  main.wrap {
+    width: 100%;
+    padding-top: 0;
+  }
+  .read {
+    padding: 24px 20px 30px;
+    border-width: 0 0 1px;
+    border-radius: 0;
+  }
+  .read h1 {
+    font-size: 23px;
+  }
+}

@@ -330,6 +330,7 @@ const reports = (() => {
         <h1>今日精选</h1>
         <div class="report-actions">
           ${picker('edition', '选择精选日期', fullList, issue === editions[0] ? '' : day)}
+          ${typeof share === 'object' ? share.actions(day) : ''}
           <a href="${file}" download class="download-issue" aria-label="下载 Markdown 精选" title="下载 Markdown 精选">${icon('download', 17)}<span>下载精选</span></a>
         </div>
       </div>
@@ -349,10 +350,11 @@ const reports = (() => {
               <b class="brief-index">${rankText(index + 1)}</b>
               <div class="brief-text">
                 <div class="brief-meta">${source(i)}<span>${esc(i.type || i.category)}</span>${i.outlets > 1 ? `<span class="outlets">${i.outlets} 家报道</span>` : ''}${find(i.id) ? bookmark(i) : ''}</div>
-                <h2><a href="${esc(i.url)}" ${external}>${esc(i.title)} ${icon('external', 16)}</a></h2>
+                <h2>${i.article ? `<a href="read/${i.id}.html">${esc(i.title)}</a>` : `<a href="${esc(i.url)}" ${external}>${esc(i.title)} ${icon('external', 16)}</a>`}</h2>
                 ${i.summary ? `<p>${esc(i.summary)}</p>` : ''}
                 ${i.why ? `<p class="angle"><b>${i.section ? '为什么值得看' : '为何关注'}</b> ${esc(i.why)}</p>` : ''}
                 ${i.impact ? `<p class="angle"><b>开发者影响</b> ${esc(i.impact)}</p>` : ''}
+                ${i.article ? `<p class="story-links"><a href="read/${i.id}.html">阅读解读</a><a href="${esc(i.url)}" ${external}>原文 ${icon('external', 13)}</a></p>` : ''}
               </div>
             </section>`,
               )
@@ -377,7 +379,7 @@ const reports = (() => {
           }
           <section class="panel issue-info">
             <h2>${icon('clock', 18)}出刊时间</h2>
-            <p>${issue.cutoff ? (stories[0].section ? '北京时间每天 08:00 截稿。AI 编辑逐条读过过去 24 小时的资讯，只留下对转向 AI 的程序员有用的内容，没有值得看的就少选。' : '北京时间每天 08:00 截稿，精选过去 24 小时的要闻。') : '历史日报按北京时间自然日汇总。'}点击标题可阅读原文。</p>
+            <p>${issue.cutoff ? (stories[0].section ? '北京时间每天 08:00 截稿。AI 编辑逐条读过过去 24 小时的资讯，只留下对转向 AI 的程序员有用的内容，没有值得看的就少选。' : '北京时间每天 08:00 截稿，精选过去 24 小时的要闻。') : '历史日报按北京时间自然日汇总。'}${stories.some((i) => i.article) ? '有解读的条目点击标题在本站阅读，其余打开原文。' : '点击标题可阅读原文。'}</p>
             <p>本期生成于 ${stamp(issue.generatedAt)}</p>
             <a class="full" href="#trending">浏览开源热榜 ${icon('arrow', 15)}</a>
           </section>

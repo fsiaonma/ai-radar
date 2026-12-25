@@ -10,6 +10,7 @@ public/latest.json
 data/cache.json
 public/snapshot.js
 public/news/
+public/read/
 site/
 .elpis/
 logs/

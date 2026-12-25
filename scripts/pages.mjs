@@ -31,6 +31,10 @@ const assets = [
   'reports.css',
   'cognition-view.js',
   'cognition.css',
+  'share.js',
+  'share.css',
+  'read.js',
+  'read.css',
   'index.html',
   'mark.svg',
   'art',
@@ -82,6 +86,10 @@ export async function validate(dir) {
     }
     const path = join(dir, 'news', edition.date.slice(0, 7), 'ai-news-' + edition.date + '.md');
     if (!(await stat(path)).size) throw new Error('缺少日报文件');
+    // A story that says it can be read here must have its page.
+    for (const story of edition.stories)
+      if (story.article && !(await stat(join(dir, 'read', story.id + '.html'))).size)
+        throw new Error('缺少精选解读页面');
   }
   for (const chart of [object.trending, ...object.trendHistory]) {
     if (!chart) continue;
