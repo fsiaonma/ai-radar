@@ -43,6 +43,10 @@ test('a reply becomes an article only when it is plain Chinese prose with enough
   assert.deepEqual(Object.keys(article), ['title', 'lede', 'sections', 'points']);
   assert.equal(article.sections.length, 2);
   assert.equal(article.points.length, 2);
+  // Unescaped quotes and line breaks in the prose do not cost the reader an article.
+  const loose = reply({ lede: '这次更新重写了缓存，官方称之为QUOTE。' }).replace('QUOTE', '"增量构建"\n的起点');
+  assert.throws(() => JSON.parse(loose));
+  assert.equal(shape(loose, page).lede, '这次更新重写了缓存，官方称之为"增量构建" 的起点。');
   for (const raw of [
     'not json',
     '{"skip":true}',
