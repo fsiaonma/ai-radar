@@ -1,38 +1,23 @@
 {
  "schema": 1,
  "usage": {
-  "date": "2026-12-25",
-  "tokens": 60520,
-  "runs": 2
+  "date": "2026-12-26",
+  "tokens": 71805,
+  "runs": 1
  },
- "updatedAt": "2026-12-24T19:21:06.600Z",
+ "updatedAt": "2026-12-25T16:47:28.018Z",
  "briefs": [],
  "ledger": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "modules": {
-   "research": {
-    "input": 62855,
-    "output": 1983,
-    "reserved": 0
-   },
    "edit": {
-    "input": 37382,
-    "output": 14325,
+    "input": 2130,
+    "output": 555,
     "reserved": 0
    },
-   "daily": {
-    "input": 17654,
-    "output": 5501,
-    "reserved": 0
-   },
-   "article": {
-    "input": 84668,
-    "output": 32190,
-    "reserved": 0
-   },
-   "trending": {
-    "input": 1468,
-    "output": 317,
+   "research": {
+    "input": 67482,
+    "output": 4323,
     "reserved": 0
    }
   }
