@@ -31,8 +31,8 @@
     "reserved": 0
    },
    "trending": {
-    "input": 857,
-    "output": 283,
+    "input": 1468,
+    "output": 317,
     "reserved": 0
    }
   }
@@ -102,7 +102,8 @@
    "ccch1mneyyy/dsh-TUI": "dsh-TUI 是 DSH 官方推荐的终端 UI 插件，支持鼠标交互和像素风格界面，npm 一键安装，适合需要快速搭建 CLI 工具界面的前端或全栈程序员",
    "armanlife/arman-vpn-client": "arman-vpn-client 是非官方 Firefox VPN 客户端，支持多平台和 Mozilla 账号，与 AI 开发无直接关联",
    "thesysdev/openui": "openui 提出生成式 UI 的开放标准草案，定义组件、状态、渲染协议，适合关注 AI 前端架构演进的工程师",
-   "0x0funky/agent-sprite-forge": "agent-sprite-forge 把自然语言请求转成可运行的 2D 游戏，含角色、地图、动作，适合想探索 AI 生成可执行内容边界的图形或游戏开发程序员"
+   "0x0funky/agent-sprite-forge": "agent-sprite-forge 把自然语言请求转成可运行的 2D 游戏，含角色、地图、动作，适合想探索 AI 生成可执行内容边界的图形或游戏开发程序员",
+   "Gamer92000/echo-dot-assist": "帮 Home Assistant 用户用旧款 Echo Dot 实现本地化语音控制，不依赖 Alexa 云服务。"
   }
  }
 }
