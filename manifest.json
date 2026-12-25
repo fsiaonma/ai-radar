@@ -16,8 +16,8 @@
     "reserved": 0
    },
    "edit": {
-    "input": 35161,
-    "output": 13575,
+    "input": 37382,
+    "output": 14325,
     "reserved": 0
    },
    "daily": {
@@ -28,6 +28,11 @@
    "article": {
     "input": 84668,
     "output": 32190,
+    "reserved": 0
+   },
+   "trending": {
+    "input": 857,
+    "output": 283,
     "reserved": 0
    }
   }
@@ -92,7 +97,12 @@
    "anthropics/sandbox-runtime": "Sandbox-runtime 帮系统开发者在无容器环境下对进程实施文件与网络级沙箱隔离",
    "pydantic/monty": "Monty 帮 Python 应用安全执行 AI 生成代码，基于 Rust 实现轻量级沙箱",
    "x119/OpenIHU": "OpenIHU 帮沃尔沃车主自主控制车辆功能，绕过原厂限制",
-   "Thysrael/Horizon": "帮开发者快速生成中英文双语新闻简报，解决个性化资讯聚合与多语言内容生成问题。"
+   "Thysrael/Horizon": "帮开发者快速生成中英文双语新闻简报，解决个性化资讯聚合与多语言内容生成问题。",
+   "ccch1mneyyy/dsh-Go": "dsh-go 让程序员在手机本地运行 DeepSeek、Claude 等 Agent，还能遥控电脑，适合想离线用轻量 AI 工具的开发者",
+   "ccch1mneyyy/dsh-TUI": "dsh-TUI 是 DSH 官方推荐的终端 UI 插件，支持鼠标交互和像素风格界面，npm 一键安装，适合需要快速搭建 CLI 工具界面的前端或全栈程序员",
+   "armanlife/arman-vpn-client": "arman-vpn-client 是非官方 Firefox VPN 客户端，支持多平台和 Mozilla 账号，与 AI 开发无直接关联",
+   "thesysdev/openui": "openui 提出生成式 UI 的开放标准草案，定义组件、状态、渲染协议，适合关注 AI 前端架构演进的工程师",
+   "0x0funky/agent-sprite-forge": "agent-sprite-forge 把自然语言请求转成可运行的 2D 游戏，含角色、地图、动作，适合想探索 AI 生成可执行内容边界的图形或游戏开发程序员"
   }
  }
 }
