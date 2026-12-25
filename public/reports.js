@@ -9,6 +9,13 @@ const reports = (() => {
   const fullDate = (d) =>
     d.slice(0, 4) + ' 年 ' + Number(d.slice(5, 7)) + ' 月 ' + Number(d.slice(8, 10)) + ' 日';
   const shortDate = (d) => d.slice(5, 10).replace('-', '/');
+  const when = (value) => {
+    const at = Date.parse(value);
+    if (!Number.isFinite(at)) return '';
+    const t = new Date(at + 8 * 3600_000).toISOString();
+    const day = `${Number(t.slice(5, 7))} 月 ${Number(t.slice(8, 10))} 日`;
+    return /^\d{4}-\d\d-\d\d(?:T00:00:00(?:\.000)?Z)?$/.test(value) ? day : `${day} ${t.slice(11, 16)}`;
+  };
   const rankText = (n) => String(n).padStart(2, '0');
   const external = 'target="_blank" rel="noopener noreferrer"';
   const github = '<img width="20" height="20" class="mono" alt="" src="logos/github.svg">';
@@ -349,7 +356,7 @@ const reports = (() => {
             <section class="brief-item${i.section === '头条' ? ' brief-lead' : ''}">
               <b class="brief-index">${rankText(index + 1)}</b>
               <div class="brief-text">
-                <div class="brief-meta">${source(i)}<span>${esc(i.type || i.category)}</span>${i.outlets > 1 ? `<span class="outlets">${i.outlets} 家报道</span>` : ''}${find(i.id) ? bookmark(i) : ''}</div>
+                <div class="brief-meta">${source(i)}<span>${esc(i.type || i.category)}</span>${when(i.publishedAt) ? `<time datetime="${esc(i.publishedAt)}">${when(i.publishedAt)}</time>` : ''}${i.outlets > 1 ? `<span class="outlets">${i.outlets} 家报道</span>` : ''}${find(i.id) ? bookmark(i) : ''}</div>
                 <h2>${i.page ? `<a href="read/${i.id}.html">${esc(i.title)}</a>` : `<a href="${esc(i.url)}" ${external}>${esc(i.title)} ${icon('external', 16)}</a>`}</h2>
                 ${i.summary ? `<p>${esc(i.summary)}</p>` : ''}
                 ${i.why ? `<p class="angle"><b>${i.section ? '为什么值得看' : '为何关注'}</b> ${esc(i.why)}</p>` : ''}

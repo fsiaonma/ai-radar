@@ -18,8 +18,8 @@ export class RadarService {
     const enabled = Boolean(this.config.get('ai.llm.models.daily.apiKey'));
     const orchestrator = () => this.modules.get(LangGraphOrchestratorService, { strict: false });
     // One call per request, no tools. The reply is checked by the caller.
-    const ask = (agent: string, unfinished: string) => async (packet: Record<string, unknown>) => {
-      const limit = AbortSignal.any([signal, AbortSignal.timeout(90_000)]);
+    const ask = (agent: string, unfinished: string, wait = 90_000) => async (packet: Record<string, unknown>) => {
+      const limit = AbortSignal.any([signal, AbortSignal.timeout(wait)]);
       const run = await orchestrator().run(agent, packet, { signal: limit });
       signal.throwIfAborted();
       if (!run.steps.some((step) => step.type === 'final' && step.node !== 'observe'))
@@ -43,7 +43,7 @@ export class RadarService {
           : undefined,
       // The news editor judges a batch of items. The article writer reads one original page.
       edit: news ? ask(editor.name, '编辑判断未完成') : undefined,
-      compose: news ? ask(writer.name, '精选解读未完成') : undefined,
+      compose: news ? ask(writer.name, '精选解读未完成', 150_000) : undefined,
     });
   }
 }

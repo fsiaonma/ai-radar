@@ -102,7 +102,7 @@ test('the desk writes the latest edition a few stories at a time and gives up on
   // The model sees the page and the title, and nothing that could steer where a link goes.
   assert.deepEqual(Object.keys(asked[0]), ['task', 'title', 'source', 'text']);
   assert.equal(cache.articles[story(1).id].at, '2026-12-15T00:17:00.000Z');
-  // Failures recorded by an earlier way of reading do not count against a page.
+  // Failures recorded before the latest version do not count against a page.
   cache.articles[story(2).id] = { x: 2 };
   // Articles of editions no longer kept are removed, and older editions keep theirs.
   assert.deepEqual(Object.keys(cache.articles).sort(), [story(1).id, story(2).id, story(4).id]);
@@ -143,7 +143,7 @@ test('an article is a page of its own, with a title and description a forwarded 
   const html = articlePage(pick, shape(reply(), page), '2026-12-15');
   assert.match(html, /<title>构建工具重写缓存，冷启动明显变快 · AI 智探<\/title>/);
   assert.match(html, /<meta property="og:description" content="这次更新重写了缓存/);
-  assert.match(html, /<article class="read" data-id="000000000000000001" data-date="2026-12-15" data-meta="A&amp;B &lt;日志&gt; · 编程工具">/);
+  assert.match(html, /<article class="read" data-id="000000000000000001" data-date="2026-12-15" data-meta="A&amp;B &lt;日志&gt; · 编程工具" data-time="">/);
   assert.ok(html.includes('href="https://example.org/posts/1?a=1&amp;b=2" target="_blank" rel="noopener noreferrer">阅读 A&amp;B &lt;日志&gt; 原文</a>'));
   assert.ok(html.includes('href="../#daily/2026-12-15"'));
   assert.ok(html.includes('data-share="article"'));
@@ -232,4 +232,16 @@ test('a build publishes the articles it wrote and keeps them when a later run ca
   const again = await build({ ...settings, compose, pageReader: () => assert.fail('already written') });
   assert.ok(again.daily[0].stories[0].article);
   assert.equal(calls, 1);
+});
+
+test('an article from an earlier version is written again, and stays published until then', async () => {
+  const old = { ...draft(), title: '旧版解读', at: 'x' };
+  const cache = { daily: [edition('2026-12-15', story(1))], articles: { [story(1).id]: old } };
+  const readPage = async () => ({ text: page });
+  const run = (write) => writeArticles({ cache, now: 0, write, readPage });
+  await run(async () => 'broken');
+  assert.equal(cache.articles[story(1).id].title, '旧版解读');
+  assert.equal(await run(async () => reply()), 1);
+  assert.equal(cache.articles[story(1).id].title, draft().title);
+  assert.equal(await run(() => assert.fail('already current')), 0);
 });

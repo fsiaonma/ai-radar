@@ -30,8 +30,17 @@ const share = (() => {
     `从 ${issue.sourceCount} 个来源的 ${issue.total} 条资讯中精选 ${issue.stories.length} 条`;
   // Some archives carry a link prompt in place of the actual source excerpt.
   const blurb = (s) => (s.summary && !/^点击查看原文[>＞]*$/.test(s.summary) ? s.summary : '');
+  const when = (value) => {
+    const at = Date.parse(value);
+    if (!Number.isFinite(at)) return '';
+    const t = new Date(at + 8 * 3600_000).toISOString();
+    const day = `${Number(t.slice(5, 7))} 月 ${Number(t.slice(8, 10))} 日`;
+    return /^\d{4}-\d\d-\d\d(?:T00:00:00(?:\.000)?Z)?$/.test(value) ? day : `${day} ${t.slice(11, 16)}`;
+  };
   const meta = (s) =>
-    [s.sourceName, s.type || s.category, s.outlets > 1 && s.outlets + ' 家报道'].filter(Boolean).join(' · ');
+    [s.sourceName, s.type || s.category, when(s.publishedAt), s.outlets > 1 && s.outlets + ' 家报道']
+      .filter(Boolean)
+      .join(' · ');
   const angle = (s) => (s.section ? '为什么值得看' : '为何关注');
   const releases = (issue) =>
     (Array.isArray(issue.releases) ? issue.releases : []).filter((r) => r && typeof r.title === 'string');
@@ -45,28 +54,29 @@ const share = (() => {
   const page = (base, id) => base + 'read/' + id + '.html';
   const points = (s) => (Array.isArray(s.article?.points) ? s.article.points : []);
 
-  // The editor keeps inline styles and drops style sheets, classes and scripts. A title
-  // links to its article on the site. Accounts that may not link out lose the link on
-  // paste and keep the text, so the address of the edition is also written at the end.
-  function wechat(issue, base) {
+  // The editor keeps inline styles and drops style sheets, classes and scripts. An Official
+  // Account article has to stand on its own: the site's domain is not one WeChat lets readers
+  // reach smoothly, so nothing here links to it, and originals are given as text.
+  const p = (style, html) => `<p style="margin:0;${style}">${html}</p>`;
+  const part = (title) =>
+    `<section style="margin:32px 0 18px;"><span style="display:inline-block;padding:2px 12px;border-radius:4px;background:#008962;color:#ffffff;font-size:14px;line-height:1.7;font-weight:bold;">${esc(title)}</span></section>`;
+  const note = (label, text) =>
+    `<section style="margin-top:10px;padding:10px 14px;border-left:3px solid #09ae78;background:#f1faf6;font-size:15px;line-height:1.8;color:#505968;"><strong style="color:#008962;">${label}</strong>　${esc(text)}</section>`;
+  // Only an address may break inside a word.
+  const address = (value) => `<span style="word-break:break-all;">${esc(value)}</span>`;
+  const bullet = (text) =>
+    p('margin-top:6px;padding-left:1em;text-indent:-1em;font-size:15px;line-height:1.8;color:#505968;', `<span style="color:#09ae78;">·</span> ${esc(text)}`);
+  const wrapped = (inner) =>
+    `<section style="font-size:16px;line-height:1.8;color:#505968;letter-spacing:0.3px;">${inner}</section>`;
+  const signature = () =>
+    '<section style="margin-top:32px;padding-top:16px;border-top:1px solid #e4e8ed;text-align:center;font-size:13px;line-height:1.8;color:#747f8e;">' +
+    p('', `<strong style="color:#008962;">AI 智探</strong> · ${tagline}`) +
+    '</section>';
+
+  function wechat(issue) {
     const { date, stories } = issue;
-    const url = edition(base, date);
-    const here = (s) => s.page || s.article;
-    const unread = stories.filter((s) => !here(s));
-    const headline = (s) =>
-      here(s)
-        ? `<a href="${esc(page(base, s.id))}" style="color:#141b25;text-decoration:none;">${esc(s.title)}</a>`
-        : esc(s.title);
-    const p = (style, html) => `<p style="margin:0;${style}">${html}</p>`;
-    const part = (title) =>
-      `<section style="margin:32px 0 18px;"><span style="display:inline-block;padding:2px 12px;border-radius:4px;background:#008962;color:#ffffff;font-size:14px;line-height:1.7;font-weight:bold;">${esc(title)}</span></section>`;
-    const note = (label, text) =>
-      `<section style="margin-top:10px;padding:10px 14px;border-left:3px solid #09ae78;background:#f1faf6;font-size:15px;line-height:1.8;color:#505968;"><strong style="color:#008962;">${label}</strong>　${esc(text)}</section>`;
-    // Only an address may break inside a word.
-    const address = (value) => `<span style="word-break:break-all;">${esc(value)}</span>`;
     const list = releases(issue);
-    return (
-      '<section style="font-size:16px;line-height:1.8;color:#505968;letter-spacing:0.3px;">' +
+    return wrapped(
       '<section style="padding:14px 16px;border-left:4px solid #09ae78;background:#f1faf6;">' +
       p('font-size:15px;line-height:1.6;font-weight:bold;color:#008962;', 'AI 智探 · 今日精选') +
       p('margin-top:4px;font-size:13px;line-height:1.6;color:#747f8e;', `${fullDate(date)} ${weekday(date)} · ${count(issue)}`) +
@@ -79,13 +89,11 @@ const share = (() => {
             heading +
             `<section style="margin:${heading ? 0 : 26}px 0 0;">` +
             p('font-size:13px;line-height:1.6;color:#747f8e;', `<strong style="font-size:15px;color:#09ae78;">${rank(i + 1)}</strong>　${esc(meta(s))}`) +
-            p('margin-top:4px;font-size:18px;line-height:1.5;font-weight:bold;color:#141b25;', headline(s)) +
+            p('margin-top:4px;font-size:18px;line-height:1.5;font-weight:bold;color:#141b25;', esc(s.title)) +
             (s.article?.lede || blurb(s)
               ? p('margin-top:8px;font-size:15px;line-height:1.8;color:#505968;', esc(s.article?.lede || blurb(s)))
               : '') +
-            points(s)
-              .map((point) => p('margin-top:6px;padding-left:1em;text-indent:-1em;font-size:15px;line-height:1.8;color:#505968;', `<span style="color:#09ae78;">·</span> ${esc(point)}`))
-              .join('') +
+            points(s).map(bullet).join('') +
             (s.why ? note(angle(s), s.why) : '') +
             (s.impact ? note('开发者影响', s.impact) : '') +
             '</section>',
@@ -94,20 +102,42 @@ const share = (() => {
       (list.length
         ? part('版本速览') + p('font-size:14px;line-height:1.8;color:#505968;', list.map((r) => esc(r.title)).join(' · '))
         : '') +
-      (unread.length
-        ? part('原文链接') +
-          '<section style="font-size:13px;line-height:1.7;color:#747f8e;">' +
-          unread.map((s) => p('margin-bottom:8px;', `[${rank(stories.indexOf(s) + 1)}] ${esc(s.title)}<br>${address(s.url)}`)).join('') +
+      part('原文链接') +
+      '<section style="font-size:13px;line-height:1.7;color:#747f8e;">' +
+      stories.map((s, i) => p('margin-bottom:8px;', `[${rank(i + 1)}] ${esc(s.title)}<br>${address(s.url)}`)).join('') +
+      '</section>' +
+      signature(),
+    );
+  }
+  // One article by itself, for an Official Account post of its own. The title goes in the
+  // editor's title field, so the body starts with the opening.
+  function wechatArticle(piece) {
+    return wrapped(
+      p('font-size:13px;line-height:1.6;color:#747f8e;', esc([piece.meta, piece.time].filter(Boolean).join(' · '))) +
+      (piece.lede
+        ? `<section style="margin-top:14px;padding:12px 16px;border-left:4px solid #09ae78;background:#f1faf6;font-size:16px;line-height:1.8;color:#141b25;">${esc(piece.lede)}</section>`
+        : '') +
+      piece.sections
+        .map(
+          (part) =>
+            '<section style="margin-top:28px;">' +
+            p('font-size:18px;line-height:1.5;font-weight:bold;color:#141b25;', esc(part.heading)) +
+            part.paragraphs.map((text) => p('margin-top:12px;font-size:16px;line-height:1.9;color:#505968;', esc(text))).join('') +
+            '</section>',
+        )
+        .join('') +
+      (piece.points.length
+        ? '<section style="margin-top:28px;">' +
+          p('font-size:18px;line-height:1.5;font-weight:bold;color:#141b25;', '读完可以带走的') +
+          piece.points.map(bullet).join('') +
           '</section>'
         : '') +
-      '<section style="margin-top:32px;padding-top:16px;border-top:1px solid #e4e8ed;text-align:center;font-size:13px;line-height:1.8;color:#747f8e;">' +
-      p('', `<strong style="color:#008962;">AI 智探</strong> · ${tagline}`) +
-      p('', `${unread.length < stories.length ? '点标题或文末「阅读原文」，读每条的解读' : '完整版与往期精选'}<br>${address(url)}`) +
-      '</section></section>'
+      p('margin-top:28px;font-size:13px;line-height:1.7;color:#747f8e;', `本文由 AI 编辑读过原文后整理，细节和数字以原文为准。<br>原文（${esc(piece.source)}）：${address(piece.url)}`) +
+      signature(),
     );
   }
   // What an editor without rich text receives.
-  function plain(issue, base) {
+  function plain(issue) {
     const { date, stories } = issue;
     const list = releases(issue);
     return [
@@ -122,13 +152,13 @@ const share = (() => {
           ...points(s).map((point) => '· ' + point),
           s.why && `${angle(s)}：${s.why}`,
           s.impact && `开发者影响：${s.impact}`,
-          s.page || s.article ? page(base, s.id) : s.url,
+          s.url,
         ]
           .filter(Boolean)
           .join('\n'),
       ),
       list.length && '版本速览：' + list.map((r) => r.title).join(' · '),
-      `完整版与往期精选　${edition(base, date)}`,
+      `AI 智探 · ${tagline}`,
     ]
       .filter(Boolean)
       .join('\n\n');
@@ -451,7 +481,15 @@ const share = (() => {
     const el = document.querySelector('article.read');
     if (!el) return null;
     const text = (selector) => el.querySelector(selector)?.textContent.trim() || '';
+    const source = el.querySelector('.read-source');
     return {
+      sections: [...el.querySelectorAll('section:not(.read-points)')].map((part) => ({
+        heading: part.querySelector('h2')?.textContent.trim() || '',
+        paragraphs: [...part.querySelectorAll('p')].map((node) => node.textContent.trim()),
+      })),
+      url: source?.href || '',
+      source: el.dataset.meta.split(' · ')[0],
+      time: el.dataset.time,
       id: el.dataset.id,
       date: el.dataset.date,
       meta: el.dataset.meta,
@@ -490,9 +528,8 @@ const share = (() => {
     dialog.showModal();
     dialog.scrollTop = 0;
   }
-  async function copyWechat(issue) {
-    const base = home();
-    const html = wechat(issue, base);
+  // Copies rich text, with plain text beside it for editors that take nothing else.
+  async function copy(html, text, done) {
     // Copying a selection carries the formatting too, and works where the clipboard API
     // is missing: pages opened over plain HTTP or from a file, and in-app browsers.
     const select = () => {
@@ -515,10 +552,10 @@ const share = (() => {
     // no longer count as a user action, so the choice is made up front.
     if (navigator.clipboard?.write && typeof ClipboardItem === 'function' && document.hasFocus()) {
       const blob = (type, body) => new Blob([body], { type });
-      const item = { 'text/html': blob('text/html', html), 'text/plain': blob('text/plain', plain(issue, base)) };
+      const item = { 'text/html': blob('text/html', html), 'text/plain': blob('text/plain', text) };
       copied = await navigator.clipboard.write([new ClipboardItem(item)]).then(() => true, select);
     } else copied = select();
-    say(copied ? '已复制公众号排版，到公众号编辑器里粘贴' : '浏览器不允许复制，请改用下载精选');
+    say(copied ? done : '浏览器不允许复制');
   }
   if (typeof document !== 'undefined') {
     document.addEventListener('click', (e) => {
@@ -531,6 +568,17 @@ const share = (() => {
       if (!button) return;
       const { share: action, date } = button.dataset;
       if (action === 'close') return dialog.close();
+      if (action === 'wechat-title' || action === 'wechat-body') {
+        const piece = current();
+        if (!piece) return;
+        if (action === 'wechat-title')
+          void copy(`<span>${esc(piece.title)}</span>`, piece.title, '标题已复制');
+        else {
+          const text = [piece.lede, ...piece.sections.flatMap((s) => [s.heading, ...s.paragraphs]), ...piece.points, piece.url];
+          void copy(wechatArticle(piece), text.filter(Boolean).join('\n\n'), '正文已复制，到公众号编辑器里粘贴');
+        }
+        return;
+      }
       if (action === 'article') {
         const piece = current();
         if (piece)
@@ -549,12 +597,20 @@ const share = (() => {
           file: 'ai-radar-' + issue.date,
           hint: '下载后可发到朋友圈或微信群，扫码回到本期精选',
         });
-      else if (action === 'wechat') void copyWechat(issue);
+      else if (action === 'wechat') void copy(wechat(issue), plain(issue), '已复制公众号排版，到公众号编辑器里粘贴');
     });
     window.addEventListener('hashchange', () => dialog?.open && dialog.close());
+    // On an article page the owner can take the article to the Official Account.
+    const actions = owner && document.querySelector('.read-actions');
+    if (actions && !document.querySelector('[data-brief]'))
+      actions.insertAdjacentHTML(
+        'beforeend',
+        '<button class="share-action" data-share="wechat-title">复制标题</button><button class="share-action" data-share="wechat-body">复制公众号正文</button>',
+      );
   }
   return {
     wechat,
+    wechatArticle,
     plain,
     qr,
     wrap,

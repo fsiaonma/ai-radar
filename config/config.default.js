@@ -24,6 +24,14 @@ module.exports = {
           model: 'qwen-plus',
           apiKey: process.env.RADAR_DAILY_API_KEY?.trim(),
         },
+        // Writes the article for each pick. Everything else stays on the cheaper model.
+        writer: {
+          ...metered,
+          provider: 'openai-compatible',
+          baseURL: dashscope,
+          model: process.env.RADAR_ARTICLE_MODEL?.trim() || 'qwen4-max',
+          apiKey: process.env.RADAR_DAILY_API_KEY?.trim(),
+        },
         research: {
           ...metered,
           provider: 'openai-compatible',

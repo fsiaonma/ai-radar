@@ -39,7 +39,7 @@ Topic Agent 的研究与采集在同一条工作流中运行，步骤顺序是�
 - **密钥** 研究步骤读取 `RADAR_RESEARCH_API_KEY`，取自仓库密钥 `RADAR_RESEARCH_API_KEY`，只有未指定自定义服务地址时才回退到 `DASHSCOPE_API_KEY`。两者都没有时不调用模型，网站继续展示上次保存的认知。
 - **模型** 默认是百炼北京地域的 `qwen-plus`。要换服务，在 **Settings → Secrets and variables → Actions → Variables** 新建 `RADAR_RESEARCH_BASE_URL` 和 `RADAR_RESEARCH_MODEL`，服务需兼容 Chat Completions 和工具调用。密钥只放在 Secrets 里。
 - **首次运行** `radar-cognition` 分支不存在时，从仓库里的 `data/cognition-seed/` 开始，之后每次运行都从分支恢复。想从空白开始可以删除该目录。
-- **节奏与费用** 每次运行最多研究 1 个到期议题。按重要新资讯、人工输入或周一复查触发。研究预算每天 8 万 Token，当日剩余不足 6 万时不再开始新一轮；额度用完记为跳过，不算失败。Pages 全部模块合计预算 28 万，详见 README。
+- **节奏与费用** 每次运行最多研究 1 个到期议题。按重要新资讯、人工输入或周一复查触发。研究预算每天 8 万 Token，当日剩余不足 6 万时不再开始新一轮；额度用完记为跳过，不算失败。Pages 全部模块合计预算 35 万，详见 README。
 - **失败时** 单个议题研究失败只影响该议题当轮，认知保持不变，Actions 中出现一条只含失败类别的警告。整个研究任务异常时，网站用已保存的认知照常发布资讯。保存认知分支失败时工作流失败，上一版网站继续可用，下一轮从分支上的状态重做。
 - **查看结果** 每次运行的 Summary 列出各议题的结果和当日 Token 用量。`radar-cognition` 分支的提交历史是认知的版本记录，可以用 `git show radar-cognition~1:topics/programmer-career/state.json` 查看任一旧版本。
 - **回滚** 认知分支只接受快进推送。需要回到旧版本时，由仓库管理员把分支重置到目标提交后再强制推送，工作流自身不会这样做。

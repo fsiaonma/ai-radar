@@ -100,22 +100,33 @@ test('an edited issue leads with the most important story, fills fixed parts and
   const [issue] = updateDaily({ items, now });
   // Several outlets on one event outweigh an equally rated single report.
   assert.equal(issue.headline, '第 2 条');
+  // Three lead whatever their kind, then the trade, then releases and practice.
+  // 第 9 条 is the third from one source, which is one too many.
   assert.deepEqual(
     issue.stories.map((s) => [s.title, s.section]),
     [
       ['第 2 条', '头条'],
-      ['第 3 条', '工具与模型更新'],
-      ['第 1 条', '工具与模型更新'],
-      ['第 4 条', '工程实践'],
-      ['第 5 条', '工程实践'],
+      ['第 3 条', '头条'],
+      ['第 1 条', '头条'],
       ['第 7 条', '行业与职业'],
       ['第 8 条', '行业与职业'],
+      ['第 4 条', '工具与模型更新'],
+      ['第 5 条', '工具与模型更新'],
+      ['第 6 条', '工具与模型更新'],
     ],
   );
+  assert.ok(issue.stories.every((s) => s.publishedAt));
   assert.ok(issue.stories.every((s) => s.why && s.type));
   assert.equal(issue.stories[0].outlets, 3);
   assert.deepEqual(issue.releases.map((r) => r.title), ['Sample CLI 发布 v2.1.0']);
-  assert.equal(issue.overview, '头条：第 2 条。另有 2 条工具与模型更新、2 条工程实践、2 条行业与职业、1 个版本更新。');
+  assert.equal(issue.overview, '头条：第 2 条；第 3 条；第 1 条。另有 2 条行业与职业、3 条工具与模型更新、1 个版本更新。');
+  // Today's edition in the old four parts is picked again and keeps what was gathered for it.
+  const old = { ...issue, stories: [{ ...issue.stories[0], section: '工程实践' }], market: { kept: true } };
+  const [again] = updateDaily({ items, now, previous: [old] });
+  assert.equal(again.stories.length, 8);
+  assert.deepEqual(again.market, { kept: true });
+  // Without that news it is left as it was.
+  assert.deepEqual(updateDaily({ items: [], now, previous: [old] }), [old]);
   // A day on which the editor found nothing worth reading has no issue at all.
   const dull = items.filter((i) => !(i.worth >= 2) || i.background);
   assert.deepEqual(updateDaily({ items: dull, now }), []);

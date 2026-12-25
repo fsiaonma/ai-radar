@@ -45,6 +45,7 @@ jobs:
       - name: Collect news, update hourly GitHub trends and publish a daily digest after 08:00 Beijing time
         env:
           RADAR_DAILY_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
+          RADAR_ARTICLE_MODEL: ${{ vars.RADAR_ARTICLE_MODEL }}
           # Topic research is skipped, and the last saved cognition republished, when no key is set.
           RADAR_RESEARCH_API_KEY: ${{ secrets.RADAR_RESEARCH_API_KEY || (vars.RADAR_RESEARCH_BASE_URL == '' && secrets.DASHSCOPE_API_KEY) || '' }}
           RADAR_RESEARCH_BASE_URL: ${{ vars.RADAR_RESEARCH_BASE_URL }}

@@ -50,7 +50,7 @@ const issue = {
 };
 
 test('the Official Account layout is inline-styled text that the editor keeps', () => {
-  const html = share.wechat(issue, site);
+  const html = share.wechat(issue);
   // The editor drops style sheets, classes and scripts. Without articles there is nothing to link.
   assert.doesNotMatch(html, /<(?:a|script|style|img|link)\b|\sclass=|\sid=|var\(/);
   assert.doesNotMatch(html, /<(?!\/?(?:section|p|span|strong|br)\b)/);
@@ -65,43 +65,51 @@ test('the Official Account layout is inline-styled text that the editor keeps', 
   // One heading per section, and every original listed by its number.
   assert.equal(html.split('>工程实践<').length - 1, 1);
   assert.ok(html.includes('[03] 构建工具 3<br><span style="word-break:break-all;">https://example.org/posts/3?a=1&#38;b=2</span>'));
-  assert.ok(html.includes(`完整版与往期精选<br><span style="word-break:break-all;">${site}#daily/2026-12-15</span>`));
+  assert.ok(!html.includes(site));
 });
 
-test('a pick with an article is laid out as title, opening and takeaways, and its title leads to the site', () => {
+test('a pick with an article is laid out with its opening and takeaways, and nothing links back', () => {
   const read = {
     ...issue,
     stories: [
-      { ...issue.stories[0], article: { lede: '新版本把回归测试放进了构建。', points: ['升级前先跑一遍 <测试>', '旧插件需要重写'] } },
+      { ...issue.stories[0], page: true, publishedAt: '2026-12-14T06:38:00.000Z', article: { lede: '新版本把回归测试放进了构建。', points: ['升级前先跑一遍 <测试>', '旧插件需要重写'] } },
       ...issue.stories.slice(1),
     ],
   };
-  const html = share.wechat(read, site);
-  const id = read.stories[0].id;
-  assert.ok(html.includes(`<a href="${site}read/${id}.html" style="color:#141b25;text-decoration:none;">构建工具 1</a>`));
-  // The only links are titles of articles on the site.
-  assert.equal(html.split('<a ').length - 1, 1);
-  assert.doesNotMatch(html, /<(?!\/?(?:section|p|span|strong|br|a)\b)/);
-  // The opening stands in for the feed excerpt, and the takeaways follow as text.
+  const html = share.wechat(read);
+  assert.doesNotMatch(html, /<a\b|radar\.example\.org|github\.io|read\//);
+  // Times are Beijing times.
+  assert.ok(html.includes('开发日志 · 发布 · 12 月 14 日 14:38 · 3 家报道'));
   assert.ok(html.includes('新版本把回归测试放进了构建。'));
   assert.ok(!html.includes('第 1 条的摘要。'));
   assert.ok(html.includes('升级前先跑一遍 &#60;测试&#62;'));
-  assert.ok(html.includes('旧插件需要重写'));
-  // Only stories without an article still list their original address.
-  assert.ok(!html.includes('https://example.org/posts/1?'));
-  assert.ok(html.includes('[03] 构建工具 3<br>'));
-  assert.ok(html.includes('点标题或文末「阅读原文」，读每条的解读<br>'));
-  const text = share.plain(read, site);
+  // Every original is still credited.
+  assert.ok(html.includes('[01] 构建工具 1<br>'));
+  const text = share.plain(read);
   assert.match(text, /新版本把回归测试放进了构建。\n· 升级前先跑一遍 <测试>\n· 旧插件需要重写\n/);
-  assert.ok(text.includes(`${site}read/${id}.html`));
-  assert.ok(!text.includes('https://example.org/posts/1?'));
+  assert.ok(!text.includes('read/'));
+});
+
+test('one article becomes a post of its own, with its source and no link to the site', () => {
+  const html = share.wechatArticle({
+    meta: '开发日志 · 发布',
+    time: '12 月 14 日 14:38',
+    lede: '开头 <b>。',
+    sections: [{ heading: '改了什么', paragraphs: ['第一段。', '第二段。'] }],
+    points: ['先试一遍'],
+    source: '开发日志',
+    url: 'https://example.org/posts/1?a=1&b=2',
+  });
+  assert.doesNotMatch(html, /<(?!\/?(?:section|p|span|strong|br)\b)/);
+  for (const part of ['开发日志 · 发布 · 12 月 14 日 14:38', '开头 &#60;b&#62;。', '改了什么', '第二段。', '先试一遍', 'https://example.org/posts/1?a=1&#38;b=2'])
+    assert.ok(html.includes(part), part);
 });
 
 test('the plain text fallback carries the same edition', () => {
-  const text = share.plain(issue, site);
+  const text = share.plain(issue);
   assert.match(text, /^AI 智探 · 今日精选 · 2026 年 12 月 15 日 星期二\n\n从 6 个来源/);
   assert.match(text, /01 构建工具 1\n开发日志 · 发布 · 3 家报道\n第 1 条的摘要。\n为什么值得看：回归测试可以放进同一环境。\nhttps:\/\/example\.org\/posts\/1\?a=1&b=2/);
-  assert.ok(text.endsWith('完整版与往期精选　' + site + '#daily/2026-12-15'));
+  assert.ok(text.endsWith('AI 智探 · 给程序员的 AI 资讯与职业洞察'));
 });
 
 test('the poster QR code is a valid symbol for an edition link', () => {
