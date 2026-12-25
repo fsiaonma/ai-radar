@@ -16,8 +16,8 @@
     "reserved": 0
    },
    "edit": {
-    "input": 31816,
-    "output": 12936,
+    "input": 33403,
+    "output": 13211,
     "reserved": 0
    },
    "daily": {
@@ -26,8 +26,8 @@
     "reserved": 0
    },
    "article": {
-    "input": 66940,
-    "output": 23938,
+    "input": 73905,
+    "output": 27871,
     "reserved": 0
    }
   }
