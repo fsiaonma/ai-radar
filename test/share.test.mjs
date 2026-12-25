@@ -91,15 +91,15 @@ test('a pick with an article is laid out with its opening and takeaways, and not
 });
 
 test('a push has a post for each headline and industry story, and one for the tool updates', () => {
-  const stories = ['头条', '头条', '头条', '行业与职业', '行业与职业', '行业与职业', '工具与模型更新', '工具与模型更新', '工具与模型更新', '工具与模型更新']
+  const stories = ['头条', '头条', '头条', '行业与职业', '行业与职业', '行业与职业', '工程与技术', '工程与技术', '模型', '模型']
     .map((section, i) => story(i + 1, { section }));
   const posts = share.plan({ ...issue, stories });
   assert.equal(posts.length, 7);
   assert.equal(posts[0].title, stories[0].title);
-  assert.equal(posts[6].title, '12 月 15 日工具与模型更新：4 条值得看');
+  assert.equal(posts[6].title, '12 月 15 日工程与模型：4 条值得看');
   assert.deepEqual(posts[6].stories, stories.slice(6));
-  const roundup = share.wechat({ ...issue, stories: posts[6].stories }, '工具与模型更新');
-  assert.ok(roundup.includes('AI 智探 · 工具与模型更新'));
+  const roundup = share.wechat({ ...issue, stories: posts[6].stories }, '工程与模型');
+  assert.ok(roundup.includes('AI 智探 · 工程与模型'));
   assert.ok(roundup.includes('4 条'));
   assert.doesNotMatch(roundup, /<a\b|从 \d+ 个来源/);
 });

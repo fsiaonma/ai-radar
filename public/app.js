@@ -96,7 +96,7 @@ const news = (items) => items.filter((i) => !(i.background ?? routine(i)));
 // From 2 upward the editor marked an item as worth a programmer's time.
 const worthy = (i) => i.worth >= 2;
 const edited = () => data.items.some((i) => Number.isInteger(i.worth));
-const kinds = ['发布', '实践', '观点', '行业', '招聘'];
+const kinds = ['发布', '模型', '实践', '观点', '行业', '招聘'];
 function headline(i) {
   if (!routine(i)) return i.title;
   const version = String(i.version).replace(/^v/, '');
@@ -357,7 +357,7 @@ function groupBy(items, key) {
   }
   return groups;
 }
-// One heading per day, and inside a day the editor's five kinds in a fixed order.
+// One heading per day, and inside a day the editor's six kinds in a fixed order.
 function digestRows(items) {
   const today = day(Date.now());
   const label = (d) =>

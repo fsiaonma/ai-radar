@@ -96,27 +96,36 @@ test('an edited issue leads with the most important story, fills fixed parts and
     judged(12, 3, '发布', { background: true }),
     judged(13, 2, '发布', { version: 'v2.1.0', title: 'Sample CLI v2.1.0' }),
     row(14, { title: '尚未判断的一条' }),
+    judged(15, 2, '实践'),
+    judged(16, 2, '模型'),
+    judged(17, 2, '发布', { title: '某团队开源世界模型' }),
   ].map((item, i) => ({ id: String(i).padStart(18, '0'), score: 50, ...item }));
   const [issue] = updateDaily({ items, now });
   // Several outlets on one event outweigh an equally rated single report.
   assert.equal(issue.headline, '第 2 条');
-  // Three lead whatever their kind, then the trade. Releases and practice only make headlines.
-  // 第 9 条 is the third from one source, which is one too many.
+  // Five lead whatever their kind, then the trade, engineering and models. A model judged
+  // before that was a type is told by its title. 第 9 条 is one too many from its source.
   assert.deepEqual(
     issue.stories.map((s) => [s.title, s.section]),
     [
       ['第 2 条', '头条'],
       ['第 3 条', '头条'],
       ['第 1 条', '头条'],
+      ['第 4 条', '头条'],
+      ['第 5 条', '头条'],
       ['第 7 条', '行业与职业'],
       ['第 8 条', '行业与职业'],
+      ['第 6 条', '工程与技术'],
+      ['第 15 条', '工程与技术'],
+      ['第 16 条', '模型'],
+      ['某团队开源世界模型', '模型'],
     ],
   );
   assert.ok(issue.stories.every((s) => s.publishedAt));
   assert.ok(issue.stories.every((s) => s.why && s.type));
   assert.equal(issue.stories[0].outlets, 3);
   assert.deepEqual(issue.releases.map((r) => r.title), ['Sample CLI 发布 v2.1.0']);
-  assert.equal(issue.overview, '头条：第 2 条；第 3 条；第 1 条。另有 2 条行业与职业、1 个版本更新。');
+  assert.equal(issue.overview, '头条：第 2 条；第 3 条；第 1 条；第 4 条；第 5 条。另有 2 条行业与职业、2 条工程与技术、2 条模型、1 个版本更新。');
   // A pick that cannot be written up gives its place to the next of its part; the rest stay.
   const third = issue.stories.findIndex((s) => s.title === '第 8 条');
   const without = { ...issue, stories: issue.stories.filter((_, i) => i !== third) };
@@ -136,9 +145,9 @@ test('an edited issue leads with the most important story, fills fixed parts and
   // it. A story already found impossible to write up is not picked a second time.
   const old = { ...issue, stories: [{ ...issue.stories[0], section: '工具与模型更新' }], market: { kept: true }, replaced: [lost.id] };
   const [again] = updateDaily({ items, now, previous: [old] });
-  assert.equal(again.stories.length, 5);
+  assert.equal(again.stories.length, issue.stories.length);
   assert.ok(!again.stories.some((s) => s.id === lost.id));
-  assert.equal(again.stories.at(-1).title, '第 9 条');
+  assert.ok(again.stories.some((s) => s.title === '第 9 条'));
   assert.deepEqual(again.market, { kept: true });
   // Without that news it is left as it was.
   assert.deepEqual(updateDaily({ items: [], now, previous: [old] }), [old]);

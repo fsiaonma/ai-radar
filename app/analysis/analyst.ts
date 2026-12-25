@@ -47,7 +47,7 @@ function excerpt(value: string | undefined, limit: number) {
 }
 
 function evidence(issue: Issue) {
-  check(/^\d{4}-\d{2}-\d{2}$/.test(issue.date) && issue.stories.length > 0 && issue.stories.length <= 8);
+  check(/^\d{4}-\d{2}-\d{2}$/.test(issue.date) && issue.stories.length > 0 && issue.stories.length <= 20);
   const stories = issue.stories.map(({ id, title, summary, sourceName }) => ({
     id,
     title: excerpt(title, 240),

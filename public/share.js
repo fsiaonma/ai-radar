@@ -78,16 +78,17 @@ const share = (() => {
     p('', `<strong style="color:#008962;">AI 智探</strong> · ${tagline}`) +
     '</section>';
 
-  // One push of the Official Account holds eight articles at most: the headlines and the
-  // industry stories each get one, and the tool updates share one.
+  // One push of the Official Account holds eight articles at most: the first three headlines
+  // and industry stories each get one, and engineering and models share one.
   function plan(issue) {
-    const alone = issue.stories.filter((s) => s.section === '头条' || s.section === '行业与职业');
-    const rest = issue.stories.filter((s) => !alone.includes(s));
+    const of = (name) => issue.stories.filter((s) => s.section === name);
+    const alone = [...of('头条').slice(0, 3), ...of('行业与职业').slice(0, 3)];
+    const rest = issue.stories.filter((s) => s.section !== '头条' && s.section !== '行业与职业');
     const day = `${Number(issue.date.slice(5, 7))} 月 ${Number(issue.date.slice(8, 10))} 日`;
     return [
       ...alone.map((story) => ({ title: story.title, label: story.section, story })),
       ...(rest.length
-        ? [{ title: `${day}工具与模型更新：${rest.length} 条值得看`, label: '合集 · ' + rest.length + ' 条', stories: rest }]
+        ? [{ title: `${day}工程与模型：${rest.length} 条值得看`, label: '合集 · ' + rest.length + ' 条', stories: rest }]
         : []),
     ];
   }
@@ -566,7 +567,7 @@ const share = (() => {
   async function prepare(issue, post) {
     if (post.stories) {
       const part = { ...issue, stories: post.stories };
-      return { title: post.title, body: [wechat(part, '工具与模型更新'), plain(part)] };
+      return { title: post.title, body: [wechat(part, '工程与模型'), plain(part)] };
     }
     const s = post.story;
     let piece = null;

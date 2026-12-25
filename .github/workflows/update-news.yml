@@ -22,7 +22,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     # Up to two Topic Agents research per run, each with its own time limit.
-    timeout-minutes: 35
+    timeout-minutes: 50
     permissions:
       contents: write
     steps:
