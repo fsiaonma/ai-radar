@@ -40,7 +40,7 @@ const edition = (date, ...stories) => ({ date, stories });
 
 test('a reply becomes an article only when it is plain Chinese prose with enough to read', () => {
   const article = shape('```json\n' + reply() + '\n```', page);
-  assert.deepEqual(Object.keys(article), ['title', 'lede', 'sections', 'points']);
+  assert.deepEqual(Object.keys(article), ['title', 'lede', 'why', 'sections', 'points']);
   assert.equal(article.sections.length, 2);
   assert.equal(article.points.length, 2);
   // Unescaped quotes and line breaks in the prose do not cost the reader an article.
@@ -116,7 +116,20 @@ test('the desk writes the latest edition a few stories at a time and gives up on
   assert.equal(await writeArticles({ cache, now: 0 }), 0);
   assert.ok(cache.articles[story(1).id].title);
 
+  cache.daily[0] = { ...cache.daily[0], overview: '头条：构建工具 1。另有 2 条。', headline: '构建工具 1' };
+  cache.daily[0].stories[0] = story(1, { why: '按摘录写的理由', impact: '按摘录写的影响' });
   const [latest, older] = withArticles(cache.daily, cache.articles);
+  // What was written from the whole page replaces what was judged from an excerpt.
+  const [rewritten, untouched] = latest.stories;
+  assert.equal(rewritten.title, draft().title);
+  assert.equal(rewritten.summary, draft().lede);
+  assert.equal(rewritten.why, undefined);
+  assert.equal(rewritten.impact, undefined);
+  assert.equal(untouched.title, '构建工具 2');
+  assert.equal(latest.overview, `头条：${draft().title}。另有 2 条。`);
+  assert.equal(latest.headline, draft().title);
+  // The archive itself keeps what the editor wrote.
+  assert.equal(cache.daily[0].stories[0].title, '构建工具 1');
   assert.deepEqual(latest.stories.map((s) => !!s.article), [true, false, false]);
   assert.deepEqual(latest.stories.map((s) => s.page), [true, true, true]);
   assert.deepEqual(Object.keys(latest.stories[0].article), ['lede', 'points']);
