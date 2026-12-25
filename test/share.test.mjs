@@ -90,7 +90,7 @@ test('a pick with an article is laid out as title, opening and takeaways, and it
   // Only stories without an article still list their original address.
   assert.ok(!html.includes('https://example.org/posts/1?'));
   assert.ok(html.includes('[03] 构建工具 3<br>'));
-  assert.ok(html.includes('点标题或文末「阅读原文」，读每条的完整解读<br>'));
+  assert.ok(html.includes('点标题或文末「阅读原文」，读每条的解读<br>'));
   const text = share.plain(read, site);
   assert.match(text, /新版本把回归测试放进了构建。\n· 升级前先跑一遍 <测试>\n· 旧插件需要重写\n/);
   assert.ok(text.includes(`${site}read/${id}.html`));
@@ -163,13 +163,18 @@ test('readers get the poster, and the Official Account layout is switched on by 
   assert.equal(compact(without), compact(withShare.replace(/<button class="share-action[\s\S]*?<\/button>/g, '')));
 });
 
-test('a pick with an article opens on the site and keeps a link to the original', () => {
-  const stories = [{ ...issue.stories[0], article: { lede: '开头。', points: [] } }, ...issue.stories.slice(1)];
+test('a pick opens on the site and keeps a link to the original', () => {
+  const stories = [
+    { ...issue.stories[0], page: true, article: { lede: '开头。', points: [] } },
+    { ...issue.stories[1], page: true },
+    issue.stories[2],
+  ];
   const html = runInNewContext(`${reportsCode}\nreports.daily()`, { ...globals, data: { daily: [{ ...issue, stories }] } });
   const id = stories[0].id;
   assert.ok(html.includes(`<h2><a href="read/${id}.html">构建工具 1</a></h2>`));
   assert.ok(html.includes(`<a href="read/${id}.html">阅读解读</a><a href="https://example.org/posts/1?a=1&amp;b=2" target="_blank" rel="noopener noreferrer">原文 </a>`));
-  // The other stories still open the original, as before.
-  assert.equal(html.split('class="story-links"').length - 1, 1);
+  // A pick without an article opens its summary on the site. Without a page it opens the original.
+  assert.ok(html.includes(`<a href="read/${stories[1].id}.html">查看摘要</a>`));
+  assert.equal(html.split('class="story-links"').length - 1, 2);
   assert.ok(html.includes('<h2><a href="https://example.org/posts/3?a=1&amp;b=2" target="_blank" rel="noopener noreferrer">构建工具 3 </a></h2>'));
 });

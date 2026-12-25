@@ -5,6 +5,8 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { shape, withArticles, writeArticles } from '../lib/articles.mjs';
 import { articlePage, writeArticleFiles } from '../lib/article-files.mjs';
+import { fetchPage } from '../lib/cognition/tools.mjs';
+import { articleElement, readStory } from '../lib/page-reader.mjs';
 import { build } from '../lib/store.mjs';
 
 // An English page of a realistic length, with the two figures the article may quote.
@@ -96,13 +98,15 @@ test('the desk writes the latest edition a few stories at a time and gives up on
   // The model sees the page and the title, and nothing that could steer where a link goes.
   assert.deepEqual(Object.keys(asked[0]), ['task', 'title', 'source', 'text']);
   assert.equal(cache.articles[story(1).id].at, '2026-12-15T00:17:00.000Z');
+  // Failures recorded by an earlier way of reading do not count against a page.
+  cache.articles[story(2).id] = { x: 2 };
   // Articles of editions no longer kept are removed, and older editions keep theirs.
   assert.deepEqual(Object.keys(cache.articles).sort(), [story(1).id, story(2).id, story(4).id]);
   assert.equal(await run(), 0);
   assert.equal(await run(), 0);
   assert.equal(await run(), 0);
   // The blocked page and the login wall were each tried twice, and the model was asked once.
-  assert.deepEqual(read, ['1', '2', '2', '3', '3']);
+  assert.deepEqual(read, ['1', '2', '2', '3', '2', '3']);
   assert.equal(asked.length, 1);
   // Without a model or a reader nothing is attempted and nothing is lost.
   assert.equal(await writeArticles({ cache, now: 0 }), 0);
@@ -110,6 +114,7 @@ test('the desk writes the latest edition a few stories at a time and gives up on
 
   const [latest, older] = withArticles(cache.daily, cache.articles);
   assert.deepEqual(latest.stories.map((s) => !!s.article), [true, false, false]);
+  assert.deepEqual(latest.stories.map((s) => s.page), [true, true, true]);
   assert.deepEqual(Object.keys(latest.stories[0].article), ['lede', 'points']);
   assert.ok(older.stories[0].article);
 });
@@ -129,13 +134,46 @@ test('an article is a page of its own, with a title and description a forwarded 
   assert.doesNotMatch(html, /<script(?![^>]*\ssrc=)|\son[a-z]+=|javascript:/i);
   assert.throws(() => articlePage({ ...pick, url: 'javascript:alert(1)' }, shape(reply(), page), '2026-12-15'));
 
+  // A story without an article still has a page: its summary and the way to the original.
   const articles = { [story(1).id]: shape(reply(), page), [story(2).id]: { x: 2 } };
-  assert.equal(await writeArticleFiles(dir, [edition('2026-12-15', story(1), story(2))], articles), 1);
-  assert.deepEqual(await readdir(join(dir, 'read')), [story(1).id + '.html']);
-  // An edition without articles leaves no empty folder behind.
+  const second = story(2, { why: '可以据此决定是否升级。' });
+  const unsafe = story(3, { url: 'javascript:alert(1)' });
+  assert.equal(await writeArticleFiles(dir, [edition('2026-12-15', story(1), second, unsafe)], articles), 2);
+  assert.deepEqual((await readdir(join(dir, 'read'))).sort(), [story(1).id + '.html', story(2).id + '.html']);
+  const brief = await readFile(join(dir, 'read', second.id + '.html'), 'utf8');
+  assert.match(brief, /data-brief>/);
+  assert.match(brief, /<h1>构建工具 2<\/h1>\s*<p class="read-lede">摘要<\/p>/);
+  assert.match(brief, /<h2>为何关注<\/h2>\s*<p>可以据此决定是否升级。<\/p>/);
+  assert.match(brief, /本站暂时没有这条的完整解读/);
+  assert.doesNotMatch(brief, /AI 编辑读过原文/);
+  // Nothing to publish leaves no empty folder behind.
   const empty = join(dir, 'empty');
-  assert.equal(await writeArticleFiles(empty, [edition('2026-12-15', story(2))], articles), 0);
+  assert.equal(await writeArticleFiles(empty, [edition('2026-12-15', unsafe)], articles), 0);
   await assert.rejects(readdir(empty));
+});
+
+test('the story is read from the article on its page, or from the JSON behind a scripted site', async () => {
+  const body = '正文内容。'.repeat(150);
+  const html = `<html><title>t</title><body><div>菜单 菜单</div><article><p>${body}</p></article><div>相关推荐</div></body></html>`;
+  assert.ok(!articleElement(html).includes('相关推荐'));
+  // A card in <article> is not the story, so the whole page is kept.
+  assert.ok(articleElement('<article>卡片</article><p>别处的正文</p>').includes('别处的正文'));
+  const asked = [];
+  const options = {
+    resolve: async () => [{ address: '93.184.216.34' }],
+    fetchImpl: async (url) => {
+      asked.push(url.href);
+      return url.pathname.endsWith('.json')
+        ? new Response(JSON.stringify({ content: `<p>${body}</p><p>第二段</p>` }), { headers: { 'content-type': 'application/json' } })
+        : new Response(html, { headers: { 'content-type': 'text/html' } });
+    },
+  };
+  assert.equal((await readStory('https://example.org/posts/1', options)).text, body);
+  const scripted = await readStory('https://www.jiqizhixin.com/articles/2026-12-24-4', options);
+  assert.equal(scripted.text, body + '\n第二段');
+  assert.equal(asked[1], 'https://www.jiqizhixin.com/api/article_library/articles/2026-12-24-4.json');
+  // Research reads pages as before.
+  assert.ok((await fetchPage('https://example.org/posts/1', options)).text.includes('相关推荐'));
 });
 
 test('a build publishes the articles it wrote and keeps them when a later run cannot write', async (t) => {
@@ -161,6 +199,8 @@ test('a build publishes the articles it wrote and keeps them when a later run ca
   const plain = await build({ ...settings, compose });
   assert.equal(plain.daily[0].stories[0].article, undefined);
   assert.equal(calls, 0);
+  assert.equal(plain.daily[0].stories[0].page, true);
+  assert.match(await readFile(join(dir, 'read', plain.daily[0].stories[0].id + '.html'), 'utf8'), /data-brief>/);
 
   const first = await build({ ...settings, compose, pageReader: async () => ({ text: page }) });
   const pick = first.daily[0].stories[0];

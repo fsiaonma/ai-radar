@@ -51,9 +51,10 @@ const share = (() => {
   function wechat(issue, base) {
     const { date, stories } = issue;
     const url = edition(base, date);
-    const unread = stories.filter((s) => !s.article);
+    const here = (s) => s.page || s.article;
+    const unread = stories.filter((s) => !here(s));
     const headline = (s) =>
-      s.article
+      here(s)
         ? `<a href="${esc(page(base, s.id))}" style="color:#141b25;text-decoration:none;">${esc(s.title)}</a>`
         : esc(s.title);
     const p = (style, html) => `<p style="margin:0;${style}">${html}</p>`;
@@ -101,7 +102,7 @@ const share = (() => {
         : '') +
       '<section style="margin-top:32px;padding-top:16px;border-top:1px solid #e4e8ed;text-align:center;font-size:13px;line-height:1.8;color:#747f8e;">' +
       p('', `<strong style="color:#008962;">AI 智探</strong> · ${tagline}`) +
-      p('', `${unread.length < stories.length ? '点标题或文末「阅读原文」，读每条的完整解读' : '完整版与往期精选'}<br>${address(url)}`) +
+      p('', `${unread.length < stories.length ? '点标题或文末「阅读原文」，读每条的解读' : '完整版与往期精选'}<br>${address(url)}`) +
       '</section></section>'
     );
   }
@@ -121,7 +122,7 @@ const share = (() => {
           ...points(s).map((point) => '· ' + point),
           s.why && `${angle(s)}：${s.why}`,
           s.impact && `开发者影响：${s.impact}`,
-          s.article ? page(base, s.id) : s.url,
+          s.page || s.article ? page(base, s.id) : s.url,
         ]
           .filter(Boolean)
           .join('\n'),
@@ -409,7 +410,7 @@ const share = (() => {
   }
   function paintArticle(ctx, piece, code, font) {
     const room = width - left * 2;
-    const kit = sheet(ctx, font, '精选解读');
+    const kit = sheet(ctx, font, piece.brief ? '今日精选' : '精选解读');
     const { type, write } = kit;
     type(28);
     let y = write(wrap(ctx, [piece.meta, piece.date].filter(Boolean).join(' · '), room, 1), left, 196, 40, muted);
@@ -430,7 +431,10 @@ const share = (() => {
         y = write(lines, left + 30, y, 48, ink) + 26;
       }
     }
-    return footer(ctx, kit, y + 46, code, '在 AI 智探阅读全文', 'AI 智探 · 精选解读', '读过原文后整理，几分钟看完一条要闻');
+    const [invite, name, line] = piece.brief
+      ? ['在 AI 智探查看这条资讯', 'AI 智探 · 今日精选', '每天早上 8 点，AI 编辑挑出值得看的资讯']
+      : ['在 AI 智探阅读全文', 'AI 智探 · 精选解读', '读过原文后整理，几分钟看完一条要闻'];
+    return footer(ctx, kit, y + 46, code, invite, name, line);
   }
   function poster(draw, subject, address) {
     const font = getComputedStyle(document.documentElement).getPropertyValue('--font').trim() || 'sans-serif';
@@ -451,6 +455,7 @@ const share = (() => {
       id: el.dataset.id,
       date: el.dataset.date,
       meta: el.dataset.meta,
+      brief: 'brief' in el.dataset,
       title: text('h1'),
       lede: text('.read-lede'),
       points: [...el.querySelectorAll('.read-points li')].map((li) => li.textContent.trim()),
@@ -530,9 +535,9 @@ const share = (() => {
         const piece = current();
         if (piece)
           showPoster(paintArticle, piece, page(home(), piece.id), {
-            alt: `AI 智探 精选解读海报：${piece.title}`,
+            alt: `AI 智探 海报：${piece.title}`,
             file: 'ai-radar-' + piece.id,
-            hint: '下载后可发给朋友或朋友圈，扫码阅读全文',
+            hint: '下载后可发给朋友或朋友圈，扫码回到这一页',
           });
         return;
       }

@@ -88,8 +88,8 @@ export async function validate(dir) {
     if (!(await stat(path)).size) throw new Error('缺少日报文件');
     // A story that says it can be read here must have its page.
     for (const story of edition.stories)
-      if (story.article && !(await stat(join(dir, 'read', story.id + '.html'))).size)
-        throw new Error('缺少精选解读页面');
+      if (story.page && !(await stat(join(dir, 'read', story.id + '.html'))).size)
+        throw new Error('缺少精选站内页面');
   }
   for (const chart of [object.trending, ...object.trendHistory]) {
     if (!chart) continue;

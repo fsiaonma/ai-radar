@@ -151,6 +151,7 @@ test('all feeds failed or empty records leave previous deployment unchanged', as
     'logos',
     'mark.svg',
     'news',
+    'read',
     'read.css',
     'read.js',
     'reports.css',
