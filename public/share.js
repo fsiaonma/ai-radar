@@ -8,7 +8,12 @@ const share = (() => {
   const esc = (value) =>
     String(value ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
   const glyph = (name, size) => (typeof icon === 'function' ? icon(name, size) : '');
-  const say = (text) => (typeof toast === 'function' ? toast(text) : alert(text));
+  const say = (text) => {
+    const foot = typeof document !== 'undefined' && document.querySelector('#share-dialog[open].publish .share-foot span');
+    if (foot) foot.textContent = text;
+    else if (typeof toast === 'function') toast(text);
+    else alert(text);
+  };
   // Laying an edition out for an Official Account is the owner's chore, not a reader's.
   // Opening the site once with ?owner=1 turns the button on in that browser, ?owner=0 off.
   // It only reformats what the page already shows, so it is a switch and not a lock.
@@ -73,21 +78,36 @@ const share = (() => {
     p('', `<strong style="color:#008962;">AI 智探</strong> · ${tagline}`) +
     '</section>';
 
-  function wechat(issue) {
+  // One push of the Official Account holds eight articles at most: the headlines and the
+  // industry stories each get one, and the tool updates share one.
+  function plan(issue) {
+    const alone = issue.stories.filter((s) => s.section === '头条' || s.section === '行业与职业');
+    const rest = issue.stories.filter((s) => !alone.includes(s));
+    const day = `${Number(issue.date.slice(5, 7))} 月 ${Number(issue.date.slice(8, 10))} 日`;
+    return [
+      ...alone.map((story) => ({ title: story.title, label: story.section, story })),
+      ...(rest.length
+        ? [{ title: `${day}工具与模型更新：${rest.length} 条值得看`, label: '合集 · ' + rest.length + ' 条', stories: rest }]
+        : []),
+    ];
+  }
+
+  // With a heading the layout is a roundup of one part, otherwise the whole edition.
+  function wechat(issue, heading) {
     const { date, stories } = issue;
     const list = releases(issue);
     return wrapped(
       '<section style="padding:14px 16px;border-left:4px solid #09ae78;background:#f1faf6;">' +
-      p('font-size:15px;line-height:1.6;font-weight:bold;color:#008962;', 'AI 智探 · 今日精选') +
-      p('margin-top:4px;font-size:13px;line-height:1.6;color:#747f8e;', `${fullDate(date)} ${weekday(date)} · ${count(issue)}`) +
+      p('font-size:15px;line-height:1.6;font-weight:bold;color:#008962;', 'AI 智探 · ' + esc(heading || '今日精选')) +
+      p('margin-top:4px;font-size:13px;line-height:1.6;color:#747f8e;', `${fullDate(date)} ${weekday(date)} · ${heading ? stories.length + ' 条' : count(issue)}`) +
       '</section>' +
-      (issue.overview ? p('margin-top:18px;font-size:15px;line-height:1.8;color:#505968;', esc(issue.overview)) : '') +
+      (issue.overview && !heading ? p('margin-top:18px;font-size:15px;line-height:1.8;color:#505968;', esc(issue.overview)) : '') +
       stories
-        .map((s, i) => [s, i, s.section && s.section !== stories[i - 1]?.section ? part(s.section) : ''])
+        .map((s, i) => [s, i, !heading && s.section && s.section !== stories[i - 1]?.section ? part(s.section) : ''])
         .map(
-          ([s, i, heading]) =>
-            heading +
-            `<section style="margin:${heading ? 0 : 26}px 0 0;">` +
+          ([s, i, label]) =>
+            label +
+            `<section style="margin:${label ? 0 : 26}px 0 0;">` +
             p('font-size:13px;line-height:1.6;color:#747f8e;', `<strong style="font-size:15px;color:#09ae78;">${rank(i + 1)}</strong>　${esc(meta(s))}`) +
             p('margin-top:4px;font-size:18px;line-height:1.5;font-weight:bold;color:#141b25;', esc(s.title)) +
             (s.article?.lede || blurb(s)
@@ -132,7 +152,7 @@ const share = (() => {
           piece.points.map(bullet).join('') +
           '</section>'
         : '') +
-      p('margin-top:28px;font-size:13px;line-height:1.7;color:#747f8e;', `本文由 AI 编辑读过原文后整理，细节和数字以原文为准。<br>原文（${esc(piece.source)}）：${address(piece.url)}`) +
+      p('margin-top:28px;font-size:13px;line-height:1.7;color:#747f8e;', `${piece.brief ? '' : '本文由 AI 编辑读过原文后整理，细节和数字以原文为准。<br>'}原文（${esc(piece.source)}）：${address(piece.url)}`) +
       signature(),
     );
   }
@@ -476,9 +496,9 @@ const share = (() => {
     draw(canvas.getContext('2d'), subject, code, font);
     return canvas;
   }
-  // What the article page says about itself.
-  function current() {
-    const el = document.querySelector('article.read');
+  // What an article page says about itself.
+  function current(root = document) {
+    const el = root.querySelector('article.read');
     if (!el) return null;
     const text = (selector) => el.querySelector(selector)?.textContent.trim() || '';
     const source = el.querySelector('.read-source');
@@ -501,6 +521,19 @@ const share = (() => {
   }
 
   let dialog;
+  function frame(title, content, kind) {
+    if (!dialog) {
+      dialog = document.createElement('dialog');
+      dialog.id = 'share-dialog';
+      dialog.setAttribute('aria-labelledby', 'share-title');
+      document.body.append(dialog);
+    }
+    dialog.className = kind || '';
+    dialog.innerHTML = `<div class="share-bar"><h2 id="share-title">${esc(title)}</h2>
+        <button class="iconbtn" data-share="close" aria-label="关闭">${glyph('close') || '✕'}</button></div>${content}`;
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+  }
   function showPoster(draw, subject, address, { alt, file, hint }) {
     let canvas, image;
     try {
@@ -510,24 +543,67 @@ const share = (() => {
       say('当前浏览器无法生成海报');
       return;
     }
-    if (!dialog) {
-      dialog = document.createElement('dialog');
-      dialog.id = 'share-dialog';
-      dialog.setAttribute('aria-labelledby', 'share-title');
-      document.body.append(dialog);
-    }
     // Phones save an image by a long press. A download link does nothing inside WeChat.
     const touch = matchMedia('(hover: none)').matches;
-    dialog.innerHTML = `<div class="share-bar"><h2 id="share-title">分享海报</h2>
-        <button class="iconbtn" data-share="close" aria-label="关闭">${glyph('close') || '✕'}</button></div>
-      <div class="share-body"><img width="${canvas.width}" height="${canvas.height}" alt="${esc(alt)}"></div>
+    frame(
+      '分享海报',
+      `<div class="share-body"><img width="${canvas.width}" height="${canvas.height}" alt="${esc(alt)}"></div>
       <div class="share-foot"><span>${touch ? '长按图片保存，或直接转发给朋友' : hint}</span>
-        ${touch ? '' : `<a class="share-save" download="${esc(file)}.png">${glyph('download', 17)}下载海报</a>`}</div>`;
+        ${touch ? '' : `<a class="share-save" download="${esc(file)}.png">${glyph('download', 17)}下载海报</a>`}</div>`,
+    );
     dialog.querySelector('img').src = image;
     if (!touch) dialog.querySelector('a').href = image;
-    dialog.showModal();
-    dialog.scrollTop = 0;
   }
+  const clip = (piece) => [
+    wechatArticle(piece),
+    [piece.lede, ...piece.sections.flatMap((s) => [s.heading, ...s.paragraphs]), ...piece.points, piece.url]
+      .filter(Boolean)
+      .join('\n\n'),
+  ];
+  // What gets copied for each post. It is made ready before any button is pressed: a browser
+  // only allows copying straight from a click.
+  let posts = [];
+  async function prepare(issue, post) {
+    if (post.stories) {
+      const part = { ...issue, stories: post.stories };
+      return { title: post.title, body: [wechat(part, '工具与模型更新'), plain(part)] };
+    }
+    const s = post.story;
+    let piece = null;
+    if (s.page)
+      try {
+        const response = await fetch(page('', s.id), { cache: 'no-cache' });
+        if (response.ok) piece = current(new DOMParser().parseFromString(await response.text(), 'text/html'));
+      } catch {}
+    if (!piece || piece.brief)
+      piece = { brief: true, meta: meta(s), lede: blurb(s), sections: [], points: [], source: s.sourceName, url: s.url };
+    return { title: post.title, body: clip(piece), brief: piece.brief };
+  }
+
+  async function showPublisher(issue) {
+    const list = plan(issue);
+    posts = [];
+    frame(
+      `发公众号 · ${list.length} 篇`,
+      `<div class="share-body publish-body"><ol class="publish-list">${list
+        .map(
+          (post, i) => `<li><div><small>${esc(post.label)}</small><b>${esc(post.title)}</b></div>
+            <button class="share-action" data-share="post-title" data-index="${i}" disabled>标题</button>
+            <button class="share-action" data-share="post-body" data-index="${i}" disabled>正文</button></li>`,
+        )
+        .join('')}</ol></div>
+      <div class="share-foot"><span>在公众号后台新建多图文，按顺序逐篇粘贴</span>
+        <button class="share-action" data-share="digest" data-date="${esc(issue.date)}">复制整期长文</button></div>`,
+      'publish',
+    );
+    const ready = await Promise.all(list.map((post) => prepare(issue, post)));
+    posts = ready;
+    for (const button of dialog.querySelectorAll('[data-index]')) button.disabled = false;
+    ready.forEach((post, i) => {
+      if (post.brief) dialog.querySelectorAll('.publish-list small')[i].append(' · 只有摘要');
+    });
+  }
+
   // Copies rich text, with plain text beside it for editors that take nothing else.
   async function copy(html, text, done) {
     // Copying a selection carries the formatting too, and works where the clipboard API
@@ -536,7 +612,7 @@ const share = (() => {
       const box = document.createElement('div');
       box.style.cssText = 'position:fixed;left:-9999px;top:0;width:600px;background:#fff';
       box.innerHTML = html;
-      document.body.append(box);
+      (dialog?.open ? dialog : document.body).append(box);
       const selection = getSelection();
       selection.selectAllChildren(box);
       let copied = false;
@@ -573,10 +649,15 @@ const share = (() => {
         if (!piece) return;
         if (action === 'wechat-title')
           void copy(`<span>${esc(piece.title)}</span>`, piece.title, '标题已复制');
-        else {
-          const text = [piece.lede, ...piece.sections.flatMap((s) => [s.heading, ...s.paragraphs]), ...piece.points, piece.url];
-          void copy(wechatArticle(piece), text.filter(Boolean).join('\n\n'), '正文已复制，到公众号编辑器里粘贴');
-        }
+        else void copy(...clip(piece), '正文已复制，到公众号编辑器里粘贴');
+        return;
+      }
+      if (action === 'post-title' || action === 'post-body') {
+        const post = posts[button.dataset.index];
+        if (!post) return;
+        button.classList.add('done');
+        if (action === 'post-title') void copy(`<span>${esc(post.title)}</span>`, post.title, '标题已复制');
+        else void copy(...post.body, '正文已复制，到公众号编辑器里粘贴');
         return;
       }
       if (action === 'article') {
@@ -597,7 +678,8 @@ const share = (() => {
           file: 'ai-radar-' + issue.date,
           hint: '下载后可发到朋友圈或微信群，扫码回到本期精选',
         });
-      else if (action === 'wechat') void copy(wechat(issue), plain(issue), '已复制公众号排版，到公众号编辑器里粘贴');
+      else if (action === 'wechat') void showPublisher(issue);
+      else if (action === 'digest') void copy(wechat(issue), plain(issue), '已复制整期长文，到公众号编辑器里粘贴');
     });
     window.addEventListener('hashchange', () => dialog?.open && dialog.close());
     // On an article page the owner can take the article to the Official Account.
@@ -611,12 +693,13 @@ const share = (() => {
   return {
     wechat,
     wechatArticle,
+    plan,
     plain,
     qr,
     wrap,
     // The buttons shown beside the edition picker. Readers get the poster.
     actions(date) {
-      return `${owner ? `<button class="share-action share-wechat" data-share="wechat" data-date="${esc(date)}" aria-label="复制为公众号排版" title="复制为公众号排版，粘贴到公众号编辑器">${glyph('copy', 17)}<span>公众号排版</span></button>` : ''}
+      return `${owner ? `<button class="share-action share-wechat" data-share="wechat" data-date="${esc(date)}" aria-label="发公众号" title="按篇复制，粘贴到公众号编辑器">${glyph('copy', 17)}<span>发公众号</span></button>` : ''}
           <button class="share-action" data-share="poster" data-date="${esc(date)}" aria-label="生成分享海报" title="生成分享海报">${glyph('image', 17)}<span>分享海报</span></button>`;
     },
   };

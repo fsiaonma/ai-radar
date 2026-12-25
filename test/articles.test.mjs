@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { shape, withArticles, writeArticles } from '../lib/articles.mjs';
+import { retryable, shape, unwritable, withArticles, writeArticles } from '../lib/articles.mjs';
 import { articlePage, writeArticleFiles } from '../lib/article-files.mjs';
 import { fetchPage } from '../lib/cognition/tools.mjs';
 import { articleElement, readStory } from '../lib/page-reader.mjs';
@@ -244,4 +244,19 @@ test('an article from an earlier version is written again, and stays published u
   assert.equal(await run(async () => reply()), 1);
   assert.equal(cache.articles[story(1).id].title, draft().title);
   assert.equal(await run(() => assert.fail('already current')), 0);
+});
+
+test('only a page that keeps failing gives up its place, never a failure of the model', async () => {
+  const cache = { daily: [edition('2026-12-15', story(1), story(2))], articles: {} };
+  const readPage = async (url) => ({ text: url.endsWith('1') ? '请登录后查看' : page });
+  const write = async () => {
+    throw Object.assign(new Error('down'), { status: 500 });
+  };
+  const run = () => writeArticles({ cache, now: 0, write, readPage });
+  await run();
+  assert.ok(retryable(cache.articles, story(1).id));
+  assert.ok(!retryable(cache.articles, story(2).id));
+  await run();
+  assert.ok(unwritable(cache.articles, story(1).id));
+  assert.ok(!unwritable(cache.articles, story(2).id));
 });

@@ -69,6 +69,51 @@
 .share-save:hover {
   filter: brightness(1.1);
 }
+#share-dialog.publish {
+  width: min(620px, 94%);
+}
+.publish-body {
+  padding: 4px 18px;
+}
+.publish-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.publish-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+}
+.publish-list li:last-child {
+  border: 0;
+}
+.publish-list div {
+  flex: 1;
+  min-width: 0;
+}
+.publish-list small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.publish-list b {
+  font-size: 14px;
+  font-weight: 560;
+}
+.publish-list .share-action {
+  flex: none;
+}
+.publish-list .share-action:disabled {
+  opacity: 0.5;
+}
+/* A tick on what has been copied, to keep one's place across seven posts. */
+.publish-list .share-action.done::after {
+  content: '✓';
+  color: var(--accent);
+}
 /* Icons alone keep the title and its actions on one row, as they were before. */
 @media (max-width: 900px) {
   .share-action span {

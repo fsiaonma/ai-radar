@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { updateDaily } from '../lib/daily.mjs';
+import { replaceStories, updateDaily } from '../lib/daily.mjs';
 import { rank } from '../lib/rank.mjs';
 
 const now = Date.parse('2026-12-16T08:00:00+08:00');
@@ -120,6 +120,21 @@ test('an edited issue leads with the most important story, fills fixed parts and
   assert.equal(issue.stories[0].outlets, 3);
   assert.deepEqual(issue.releases.map((r) => r.title), ['Sample CLI 发布 v2.1.0']);
   assert.equal(issue.overview, '头条：第 2 条；第 3 条；第 1 条。另有 2 条行业与职业、3 条工具与模型更新、1 个版本更新。');
+  // A pick that cannot be written up gives its place to the next of its part; the rest stay.
+  const third = issue.stories.findIndex((s) => s.title === '第 8 条');
+  const without = { ...issue, stories: issue.stories.filter((_, i) => i !== third) };
+  const lost = without.stories.find((s) => s.title === '第 7 条');
+  const swapped = replaceStories(without, items, (id) => id === lost.id);
+  assert.deepEqual(
+    swapped.stories.map((s) => s.title),
+    without.stories.map((s) => (s === lost ? '第 8 条' : s.title)),
+  );
+  assert.deepEqual(swapped.replaced, [lost.id]);
+  // It is not brought back, and with nothing left to offer the pick stays.
+  const eighth = swapped.stories.find((s) => s.title === '第 8 条').id;
+  const after = replaceStories(swapped, items, (id) => id === eighth);
+  assert.equal(after.stories.find((s) => s.section === '行业与职业').title, '第 9 条');
+  assert.equal(replaceStories(after, items, () => false), null);
   // Today's edition in the old four parts is picked again and keeps what was gathered for it.
   const old = { ...issue, stories: [{ ...issue.stories[0], section: '工程实践' }], market: { kept: true } };
   const [again] = updateDaily({ items, now, previous: [old] });
