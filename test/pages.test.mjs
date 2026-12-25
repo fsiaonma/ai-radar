@@ -76,6 +76,24 @@ test('separate runners recover data, preserve IDs, and skip duplicate commits', 
   assert.equal(git(third.runner, 'ls-remote', '--refs', 'origin', 'refs/heads/main'), '');
 });
 
+test('an article written while the news stayed the same is still saved', async (t) => {
+  const runner = await fixture(t);
+  const first = await runner('first');
+  archive('restore', first.runner);
+  await makePages({ ...first, collector: feed(1) });
+  archive('save', first.runner);
+  const second = await runner('second');
+  archive('restore', second.runner);
+  const file = join(second.dir, 'cache.json');
+  const cache = JSON.parse(await readFile(file, 'utf8'));
+  const articles = { [cache.daily[0].stories[0].id]: { x: 1, v: 2 } };
+  await writeFile(file, JSON.stringify({ ...cache, articles }));
+  archive('save', second.runner);
+  const third = await runner('third');
+  archive('restore', third.runner);
+  assert.deepEqual(JSON.parse(await readFile(join(third.dir, 'cache.json'), 'utf8')).articles, articles);
+});
+
 test('fresh runners persist the Beijing morning issue and hourly charts even with unchanged news', async (t) => {
   const runner = await fixture(t);
   const collector = feed(1, '2026-12-15');

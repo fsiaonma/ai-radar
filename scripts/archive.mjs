@@ -70,6 +70,7 @@ export function archive(command, dir = process.cwd()) {
     if (
       JSON.stringify(old.items) === JSON.stringify(state.items) &&
       JSON.stringify(old.daily) === JSON.stringify(state.daily) &&
+      JSON.stringify(old.articles) === JSON.stringify(state.articles) &&
       JSON.stringify(old.judgments) === JSON.stringify(state.judgments) &&
       JSON.stringify(old.employmentAttempts) === JSON.stringify(state.employmentAttempts) &&
       JSON.stringify(old.guideFailures) === JSON.stringify(state.guideFailures) &&
