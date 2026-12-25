@@ -44,7 +44,7 @@ AI Radar 基于 [Elpis](https://github.com/fsiaonma/elpis) 构建，面向开发
 
 - **今日精选。** 每天北京时间 08:00 从过去 24 小时里编辑判断值得看的资讯中选出。结构固定：一条头条，最多 3 条工具与模型更新、2 条工程实践、2 条行业与职业，版本更新合并成一行「版本速览」。每条都写明为什么值得看，同一来源最多 2 条，没有值得看的就少选。保留 30 期，每期可下载 Markdown。
 - **最新资讯。** 默认只显示值得看的内容，按日期和类型（发布、实践、观点、行业、招聘）分组，标题和摘要统一为中文，多家报道同一件事时合并成一条并标出家数。点「全部」可以看到其余内容。论文列表、逐提交构建和补丁版本只在搜索和来源页里出现。
-- **程序员出路。** 长期议题「AI 时代程序员的职业出路」的当前结论、置信度、正反两面的证据，以及判断变化的完整记录。
+- **就业趋势。** 长期议题「AI 时代程序员的职业出路」的当前结论、置信度、正反两面的证据，以及判断变化的完整记录。
 - **程序员就业趋势。** 8 家海外公司和 6 家国内公司的在招职位按七类方向归类，加上 Indeed Hiring Lab 的软件开发招聘指数和分岗建议。
 - **开源热榜。** 每小时记录一次 GitHub Trending 日榜，保留 24 次记录，显示与上次记录相比的星标变化。
 - **阅读器。** 按 `/` 搜索，支持收藏、关注来源、「上次访问后新增」和深色模式。这些数据只保存在浏览器里。
@@ -61,7 +61,7 @@ AI Radar 基于 [Elpis](https://github.com/fsiaonma/elpis) 构建，面向开发
 |---|---|
 | [今日精选](https://fsiaonma.github.io/elpis-radar/#daily) | 每日精选和往期 |
 | [最新资讯](https://fsiaonma.github.io/elpis-radar/#home) | 编辑判断值得看的资讯，按日期和类型分组，可切换到全部 |
-| [程序员出路](https://fsiaonma.github.io/elpis-radar/#career) | 职业议题的结论与证据，含招聘数据和分岗建议 |
+| [就业趋势](https://fsiaonma.github.io/elpis-radar/#career) | 职业议题的结论与证据，含招聘数据和分岗建议 |
 | [开源热榜](https://fsiaonma.github.io/elpis-radar/#trending) | 每小时的 GitHub Trending 记录 |
 | [认知快照](https://fsiaonma.github.io/elpis-radar/cognition.json) · [Markdown 索引](https://fsiaonma.github.io/elpis-radar/news/index.md) | 同一份结果的 JSON 和 Markdown |
 
@@ -145,7 +145,7 @@ flowchart LR
 
 ### 议题
 
-当前只研究一个议题：AI 时代程序员的职业出路。[config/topics](config/topics) 里还有五个已停用的议题（AI Coding、AI Agent、大模型格局、AI 原生应用、AI 基础设施），配置里标了 `"enabled": false`，不参与研究，也不在站点上显示。去掉这一行就能重新启用，站点的「程序员出路」页面只展示职业议题。
+当前只研究一个议题：AI 时代程序员的职业出路。[config/topics](config/topics) 里还有五个已停用的议题（AI Coding、AI Agent、大模型格局、AI 原生应用、AI 基础设施），配置里标了 `"enabled": false`，不参与研究，也不在站点上显示。去掉这一行就能重新启用，站点的「就业趋势」页面只展示职业议题。
 
 新增议题只需要加一个 JSON 文件，不改代码。构建时 [topic-agents.mjs](scripts/topic-agents.mjs) 为每个文件生成一个 Elpis Agent。
 

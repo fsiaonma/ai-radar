@@ -46,7 +46,7 @@ An AI news feed tells you what happened today and forgets it tomorrow. AI Radar 
 
 - **Today's picks.** Chosen every day at 08:00 Beijing time from what the editor found worth reading in the previous 24 hours. The structure is fixed: one lead story, up to 3 tool and model updates, 2 engineering practices and 2 industry and career items, with version updates folded into one line. Each item says why it is worth reading, a source appears at most twice, and a quiet day gets a shorter issue. 30 issues are kept and each can be downloaded as Markdown.
 - **Latest news.** Shows only what is worth reading by default, grouped by date and kind (release, practice, opinion, industry, hiring). Titles and summaries are in Chinese, and several outlets covering one event become one entry with the number of outlets. "All" shows the rest. Paper listings, per-commit builds and patch releases appear only in search and on source pages.
-- **Programmer careers.** The current conclusions of the long-running topic "programmer careers in the AI era", with confidence, supporting and opposing evidence, and the full record of how the judgment changed.
+- **Job trends.** The current conclusions of the long-running topic "programmer careers in the AI era", with confidence, supporting and opposing evidence, and the full record of how the judgment changed.
 - **Programmer job trends.** Open roles at 8 overseas and 6 Chinese companies sorted into seven directions, the Indeed Hiring Lab software development index, and per-role advice.
 - **Open source trending.** The GitHub Trending daily list recorded every hour, 24 records kept, with the star change since the previous record.
 - **Reader.** Search with `/`, bookmarks, followed sources, "new since last visit", and dark mode. All of it is stored in the browser only.
@@ -63,7 +63,7 @@ An AI news feed tells you what happened today and forgets it tomorrow. AI Radar 
 |---|---|
 | [Today's picks](https://fsiaonma.github.io/elpis-radar/#daily) | The daily digest and past issues |
 | [Latest news](https://fsiaonma.github.io/elpis-radar/#home) | What the editor found worth reading, grouped by date and kind, with a switch to everything |
-| [Programmer careers](https://fsiaonma.github.io/elpis-radar/#career) | The career topic's conclusions and evidence, with hiring data and per-role advice |
+| [Job trends](https://fsiaonma.github.io/elpis-radar/#career) | The career topic's conclusions and evidence, with hiring data and per-role advice |
 | [Open source trending](https://fsiaonma.github.io/elpis-radar/#trending) | The hourly GitHub Trending record |
 | [Cognition snapshot](https://fsiaonma.github.io/elpis-radar/cognition.json) · [Markdown index](https://fsiaonma.github.io/elpis-radar/news/index.md) | The same results as JSON and Markdown |
 
@@ -147,7 +147,7 @@ flowchart LR
 
 ### Topics
 
-One topic is researched at present: programmer careers in the AI era. [config/topics](config/topics) also holds five paused topics (AI coding, AI agents, the model landscape, AI-native applications and AI infrastructure). They carry `"enabled": false`, so they are neither researched nor shown on the site. Removing that line turns a topic back on. The site's career page shows the career topic only.
+One topic is researched at present: programmer careers in the AI era. [config/topics](config/topics) also holds five paused topics (AI coding, AI agents, the model landscape, AI-native applications and AI infrastructure). They carry `"enabled": false`, so they are neither researched nor shown on the site. Removing that line turns a topic back on. The site's job trends page shows the career topic only.
 
 Adding a topic is one JSON file and no code change. At build time [topic-agents.mjs](scripts/topic-agents.mjs) generates one Elpis agent per file.
 
