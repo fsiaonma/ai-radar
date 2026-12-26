@@ -11,8 +11,8 @@
   "date": "2026-12-26",
   "modules": {
    "edit": {
-    "input": 11492,
-    "output": 2999,
+    "input": 13028,
+    "output": 3185,
     "reserved": 0
    },
    "research": {
@@ -28,6 +28,11 @@
    "article": {
     "input": 48122,
     "output": 23787,
+    "reserved": 0
+   },
+   "trending": {
+    "input": 821,
+    "output": 153,
     "reserved": 0
    }
   }
@@ -98,7 +103,13 @@
    "armanlife/arman-vpn-client": "arman-vpn-client 是非官方 Firefox VPN 客户端，支持多平台和 Mozilla 账号，与 AI 开发无直接关联",
    "thesysdev/openui": "openui 提出生成式 UI 的开放标准草案，定义组件、状态、渲染协议，适合关注 AI 前端架构演进的工程师",
    "0x0funky/agent-sprite-forge": "agent-sprite-forge 把自然语言请求转成可运行的 2D 游戏，含角色、地图、动作，适合想探索 AI 生成可执行内容边界的图形或游戏开发程序员",
-   "Gamer92000/echo-dot-assist": "帮 Home Assistant 用户用旧款 Echo Dot 实现本地化语音控制，不依赖 Alexa 云服务。"
+   "Gamer92000/echo-dot-assist": "帮 Home Assistant 用户用旧款 Echo Dot 实现本地化语音控制，不依赖 Alexa 云服务。",
+   "google/or-tools": "为程序员提供运筹学求解工具，解决排班、路径规划、资源分配等优化问题",
+   "future-agi/future-agi": "帮 AI 工程师自托管评估和调试 LLM 应用，覆盖追踪、评测、仿真和防护全流程",
+   "sergebulaev/linkedin-skills": "帮开发者用 Claude 在终端快速生成和运营 LinkedIn 技术内容",
+   "meta/astryx": "为构建 AI 代理界面提供可定制的开源设计系统",
+   "RxinnotRstar/Rxinns-video-museum": "与程序员转向 AI 方向无关",
+   "opendatalab/MinerU": "帮工程师将 PDF 和 Office 文档自动转成适配 AI 代理流程的 Markdown 或 JSON 格式"
   }
  }
 }
