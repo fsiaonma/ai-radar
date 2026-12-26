@@ -11,13 +11,23 @@
   "date": "2026-12-26",
   "modules": {
    "edit": {
-    "input": 2130,
-    "output": 555,
+    "input": 4037,
+    "output": 1019,
     "reserved": 0
    },
    "research": {
     "input": 67482,
     "output": 4323,
+    "reserved": 0
+   },
+   "daily": {
+    "input": 5561,
+    "output": 1213,
+    "reserved": 0
+   },
+   "article": {
+    "input": 48122,
+    "output": 23787,
     "reserved": 0
    }
   }
