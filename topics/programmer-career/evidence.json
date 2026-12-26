@@ -405,5 +405,134 @@
    "ageDays": 7,
    "stale": false
   }
+ },
+ {
+  "id": "E32d316ed2e",
+  "url": "https://www.infoq.cn/article/BJiEjvfxoyjwTNU7Lu5q",
+  "title": "当 AI 开始按结果交付：收费逻辑、岗位与组织的连锁变化",
+  "sourceName": "InfoQ 中文",
+  "tier": "media",
+  "independence": "infoq.cn",
+  "publishedAt": "2026-12-25T10:00:00.000Z",
+  "quote": "腾讯披露，CodeBuddy 已覆盖其超过 95% 的工程师，整体编码时间缩短约 40%；Anthropic 的相关报告也显示，约 90% 的组织已经使用 AI 辅助编码。国内研究同样观察到岗位融合与话语权转移：AI 开发、Agent 开发、MCP 相关人员占比明显提升，工程师的精力更多转向需求定义、规格撰写、架构设计、评审和结果判断。",
+  "claim": "国内头部企业（腾讯）和国际厂商（Anthropic）均证实AI编码工具已大规模覆盖工程师，且工程师工作重心正从执行转向需求定义、规格撰写、架构设计、评审与结果判断",
+  "kind": "fact",
+  "relations": [
+   {
+    "judgment": "J1",
+    "stance": "supports"
+   },
+   {
+    "judgment": "J2",
+    "stance": "supports"
+   }
+  ],
+  "via": "signal",
+  "itemId": "c1eda196970f13d711",
+  "recordedAt": "2026-12-26T16:44:27.732Z",
+  "runId": "programmer-career-20261226T164427Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 1,
+   "stale": false
+  }
+ },
+ {
+  "id": "E6160a4d05e",
+  "url": "https://www.infoq.cn/article/qZhIygPwtDjKYIWiKkV8",
+  "title": "2026 FDE 应用现状与人才培养实践：AI 不缺 Demo，缺把 Demo 送进生产的人",
+  "sourceName": "InfoQ 中文",
+  "tier": "media",
+  "independence": "infoq.cn",
+  "publishedAt": "2026-12-25T04:00:00.000Z",
+  "quote": "Indeed 平台上，FDE 相关职位从 2025 年 4 月的 643 个涨到 2026 年 4 月的 5330 个，一年同比增长约 729%。同一时期，OpenAI 联合 TPG 等机构发起 DeployCo，首期合计承诺出资约 40 亿美元；Anthropic 与黑石、Hellman & Friedman、高盛组建服务公司，据报道规模约 15 亿美元。",
+  "claim": "FDE 岗位在 Indeed 平台一年内增长 729%，从 643 个增至 5330 个，同时资本密集布局 AI 交付服务基础设施",
+  "kind": "fact",
+  "relations": [],
+  "via": "signal",
+  "itemId": "39f99aa784b8c9d66e",
+  "recordedAt": "2026-12-26T16:44:27.732Z",
+  "runId": "programmer-career-20261226T164427Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 1,
+   "stale": false
+  }
+ },
+ {
+  "id": "E5ace8f3d2f",
+  "url": "https://www.infoq.cn/article/qZhIygPwtDjKYIWiKkV8",
+  "title": "2026 FDE 应用现状与人才培养实践：AI 不缺 Demo，缺把 Demo 送进生产的人",
+  "sourceName": "InfoQ 中文",
+  "tier": "media",
+  "independence": "infoq.cn",
+  "publishedAt": "2026-12-25T04:00:00.000Z",
+  "quote": "Plank 的普查估算，去重后全球具备 FDE 头衔的岗位约 1500 至 2000 个，其中美国约 900 至 1300 个；在披露薪酬的 347 个在招职位里，基本工资区间中点的中位数约 20.2 万美元。国内猎聘平台的供需比约 0.28，平均招聘年薪 40.8 万元。",
+  "claim": "全球具备 FDE 头衔的岗位约 1500–2000 个，国内猎聘平台 FDE 岗位平均年薪为 40.8 万元，供需比为 0.28",
+  "kind": "fact",
+  "relations": [
+   {
+    "judgment": "J2",
+    "stance": "supports"
+   }
+  ],
+  "via": "signal",
+  "itemId": "39f99aa784b8c9d66e",
+  "recordedAt": "2026-12-26T16:44:27.732Z",
+  "runId": "programmer-career-20261226T164427Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 1,
+   "stale": false
+  }
+ },
+ {
+  "id": "E53b7ef077e",
+  "url": "https://www.infoq.cn/article/qZhIygPwtDjKYIWiKkV8",
+  "title": "2026 FDE 应用现状与人才培养实践：AI 不缺 Demo，缺把 Demo 送进生产的人",
+  "sourceName": "InfoQ 中文",
+  "tier": "media",
+  "independence": "infoq.cn",
+  "publishedAt": "2026-12-25T04:00:00.000Z",
+  "quote": "Perspective AI 在 2026 年 2 到 4 月调研了 154 家企业、约 1500 名 FDE 及相近岗位从业者。两个数字很能说明这个岗位的性质：64% 的人主要在部署和定制已有产品，以从零开发新产品为主的只有约 6%；受访者面向客户工作的工时占比中位数是 47%。",
+  "claim": "FDE 岗位中 64% 主要从事部署与定制，仅约 6% 从事从零开发；其面向客户工作的工时占比中位数为 47%",
+  "kind": "fact",
+  "relations": [],
+  "via": "signal",
+  "itemId": "39f99aa784b8c9d66e",
+  "recordedAt": "2026-12-26T16:44:27.732Z",
+  "runId": "programmer-career-20261226T164427Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 1,
+   "stale": false
+  }
+ },
+ {
+  "id": "Efbbb962677",
+  "url": "https://www.infoq.cn/article/1tObez0eIqwVvO0rCCQq",
+  "title": "一个销冠 Agent 项目，看清 FDE 怎么干活",
+  "sourceName": "InfoQ 中文",
+  "tier": "media",
+  "independence": "infoq.cn",
+  "publishedAt": "2026-12-25T07:00:00.000Z",
+  "quote": "FDE 的工作模式可以概括成七个动作： 选对目标、重设流程、理清数据、明确解法、搭工作栈、校准 AI、业务飞轮 ——飞轮一转，又回到第一步重新选目标。这七个动作是一条业务落地的闭环，不是一张打勾的清单。",
+  "claim": "FDE 的核心工作模式是围绕业务落地的闭环式七动作流程，强调目标选择、流程重设、数据梳理、解法明确、工作栈搭建、AI 校准与业务飞轮迭代",
+  "kind": "fact",
+  "relations": [
+   {
+    "judgment": "J2",
+    "stance": "supports"
+   }
+  ],
+  "via": "archive",
+  "itemId": "88611578d322f03e44",
+  "recordedAt": "2026-12-26T16:44:27.732Z",
+  "runId": "programmer-career-20261226T164427Z",
+  "verified": {
+   "quote": true,
+   "ageDays": 1,
+   "stale": false
+  }
  }
 ]

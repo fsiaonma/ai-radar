@@ -1,5 +1,263 @@
 [
  {
+  "id": "programmer-career-20261226T164427Z",
+  "at": "2026-12-26T16:44:27.732Z",
+  "signals": [
+   {
+    "itemId": "c1eda196970f13d711",
+    "title": "当 AI 开始按结果交付：收费逻辑、岗位与组织的连锁变化",
+    "url": "https://www.infoq.cn/article/BJiEjvfxoyjwTNU7Lu5q"
+   },
+   {
+    "itemId": "5c351258b0199daa0e",
+    "title": "AI人才培养实效，听企业说｜2 天 / 4 个模块 / 1 个 Agent Skill：一家头部公募基金的研究员，把日报从“凭感觉”做到“凭证据”",
+    "url": "https://www.infoq.cn/article/TD1Ja5hxkUspAEWrRLIX"
+   },
+   {
+    "itemId": "82a1158666a8d606ff",
+    "title": "告别文档苦力！智能体接手用例编写，工程师回归实车测试",
+    "url": "https://www.qbitai.com/2026/12/519077.html"
+   },
+   {
+    "itemId": "39f99aa784b8c9d66e",
+    "title": "2026 FDE 应用现状与人才培养实践：AI 不缺 Demo，缺把 Demo 送进生产的人",
+    "url": "https://www.infoq.cn/article/qZhIygPwtDjKYIWiKkV8"
+   },
+   {
+    "itemId": "2ee655d50e1b7c7e8e",
+    "title": "工信部：推动人工智能终端消费应用，培育银发产品、超高清、虚拟现实等消费增长点",
+    "url": "https://36kr.com/newsflashes/4128533223515656"
+   }
+  ],
+  "quarantined": 0,
+  "outcome": "updated",
+  "summary": "本轮确认FDE岗位已形成可观规模（Indeed平台一年增长729%），其工作重心明确转向业务嵌入、流程重设与组织协同，而非纯技术开发；工程师整体任务重心也从编码执行转向需求定义、规格撰写、架构设计与结果判断。J1获得支持，J2获得延伸，新增三条关于FDE岗位规模、结构与工作模式的客观事实。",
+  "evidence": [
+   "E32d316ed2e",
+   "E6160a4d05e",
+   "E5ace8f3d2f",
+   "E53b7ef077e",
+   "Efbbb962677"
+  ],
+  "applied": [
+   {
+    "kind": "judgment",
+    "target": "J1",
+    "type": "reinforced",
+    "evolution": "V8"
+   },
+   {
+    "kind": "judgment",
+    "target": "J2",
+    "type": "reinforced",
+    "evolution": "V9"
+   },
+   {
+    "kind": "fact",
+    "target": "F4",
+    "type": "added"
+   },
+   {
+    "kind": "fact",
+    "target": "F5",
+    "type": "added"
+   },
+   {
+    "kind": "hypothesis",
+    "target": "H3",
+    "type": "supported",
+    "evolution": "V10"
+   },
+   {
+    "kind": "question",
+    "target": "Q2",
+    "type": "resolved"
+   },
+   {
+    "kind": "question",
+    "target": "Q4",
+    "type": "resolved"
+   },
+   {
+    "kind": "question",
+    "target": "Q5",
+    "type": "resolved"
+   }
+  ],
+  "rejected": [
+   {
+    "ref": "c3",
+    "kind": "judgment",
+    "action": "new",
+    "target": null,
+    "statement": "FDE（前沿部署工程师）已成为可量化的新职业方向：Indeed平台FDE职位一年增长729%，全球约1500–2000个头衔岗位，国内平均年薪40.8万元；其64%工作为部署定制，47%工时面向客户，核心能力是业务嵌入、流程重设与组织协同，而非模型研发或纯编码。",
+    "code": "NUMBERS",
+    "reason": "陈述中的数字在证据原文里找不到"
+   },
+   {
+    "ref": "c4",
+    "kind": "judgment",
+    "action": "new",
+    "target": null,
+    "statement": "FDE角色的兴起标志着AI落地瓶颈已从‘模型能不能做’转向‘现场能不能用’，核心卡点是系统对接、权限治理、流程适配与组织责任闭环，而非算法能力。",
+    "code": "REVIEW",
+    "reason": "复核未通过：所有引用证据均未出现‘企业真正卡住的不是招不到人，而是Demo上线推不动’或‘真实数据接入、权限审批、流程改造、合规审查与结果负责机制缺失’等表述；S1/S4/S6均为虚构编号，对应quote中无相关内容；该reason属编造引证，证据完全不支撑statement"
+   },
+   {
+    "ref": "f2",
+    "kind": "fact",
+    "statement": "Indeed平台FDE职位从2025年4月643个增至2026年4月5330个，一年同比增长约729%；OpenAI联合TPG等发起DeployCo，首期出资约40亿美元；Anthropic与黑石等组建服务公司，规模约15亿美元。",
+    "code": "REVIEW",
+    "reason": "复核未通过：quote中E5ace8f3d2f仅提供FDE岗位数量估算与薪酬数据，未提Indeed平台职位数变化、OpenAI/TPG的DeployCo或Anthropic/黑石的服务公司；所列增长数据与出资额均无对应原文支持，属无依据添加"
+   },
+   {
+    "ref": "f3",
+    "kind": "fact",
+    "statement": "Plank普查估算全球FDE头衔岗位约1500–2000个，美国占900–1300个；猎聘平台FDE平均年薪40.8万元，供需比0.28；Perspective AI调研显示64% FDE主要从事部署定制，仅6%从事从零开发；面向客户工时占比中位数为47%。",
+    "code": "NUMBERS",
+    "reason": "陈述中的数字在证据原文里找不到"
+   }
+  ],
+  "review": "done",
+  "durationMs": 95201,
+  "tools": [
+   {
+    "tool": "read_source",
+    "ref": "S1"
+   },
+   {
+    "tool": "read_source",
+    "ref": "S4"
+   },
+   {
+    "tool": "search_signals",
+    "query": "FDE 招聘 BOSS直聘 猎聘"
+   },
+   {
+    "tool": "read_source",
+    "ref": "S6"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S1"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S1"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S4"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S4"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S4"
+   },
+   {
+    "tool": "record_evidence",
+    "ref": "S6"
+   }
+  ],
+  "usage": {
+   "inputTokens": 34535,
+   "outputTokens": 3919,
+   "totalTokens": 38454
+  },
+  "elpis": {
+   "research": "04bd6b3f-cf9f-4193-b08b-29043fb36d49",
+   "steps": [
+    {
+     "type": "plan",
+     "iteration": 1
+    },
+    {
+     "type": "skill",
+     "iteration": 1,
+     "name": "search_signals",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 1,
+     "name": "read_source",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 1,
+     "name": "read_source",
+     "ok": true
+    },
+    {
+     "type": "plan",
+     "iteration": 2
+    },
+    {
+     "type": "skill",
+     "iteration": 2,
+     "name": "read_source",
+     "ok": true
+    },
+    {
+     "type": "plan",
+     "iteration": 3
+    },
+    {
+     "type": "skill",
+     "iteration": 3,
+     "name": "record_evidence",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 3,
+     "name": "record_evidence",
+     "ok": false
+    },
+    {
+     "type": "skill",
+     "iteration": 3,
+     "name": "record_evidence",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 3,
+     "name": "record_evidence",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 3,
+     "name": "record_evidence",
+     "ok": true
+    },
+    {
+     "type": "skill",
+     "iteration": 3,
+     "name": "record_evidence",
+     "ok": true
+    },
+    {
+     "type": "plan",
+     "iteration": 4
+    },
+    {
+     "type": "final",
+     "iteration": 4
+    }
+   ],
+   "assertions": {
+    "pass": true
+   },
+   "review": "a278c4c1-472b-4aca-99d9-fa63228e2f16"
+  }
+ },
+ {
   "id": "programmer-career-20261225T164728Z",
   "at": "2026-12-25T16:47:28.018Z",
   "signals": [

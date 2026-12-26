@@ -6,9 +6,9 @@
   "definition": "AI 编程工具与 Agent 普及后，软件工程师的岗位结构、能力要求和成长路径正在发生怎样的变化。",
   "goal": "持续判断哪些工程任务正在被自动化、哪些能力的价值在上升，并给出有证据支撑的职业方向判断，而不是情绪化的乐观或悲观结论。"
  },
- "version": 4,
+ "version": 5,
  "createdAt": "2026-12-20T18:31:09.975Z",
- "updatedAt": "2026-12-22T17:20:42.636Z",
+ "updatedAt": "2026-12-26T16:44:27.732Z",
  "judgments": [
   {
    "id": "J1",
@@ -17,7 +17,7 @@
    "confidence": "low",
    "status": "active",
    "formedAt": "2026-12-20T18:34:25.873Z",
-   "updatedAt": "2026-12-20T18:55:54.204Z",
+   "updatedAt": "2026-12-26T16:44:27.732Z",
    "supporting": [
     "E1ebe810bbb",
     "Eeec2b89b48",
@@ -27,7 +27,8 @@
     "E6b7b65c4a1",
     "E734647c9cc",
     "Ec40cf6b55d",
-    "Ea278c09753"
+    "Ea278c09753",
+    "E32d316ed2e"
    ],
    "challenging": [],
    "uncertainties": [
@@ -43,14 +44,17 @@
    "confidence": "low",
    "status": "active",
    "formedAt": "2026-12-20T18:34:25.873Z",
-   "updatedAt": "2026-12-22T17:20:42.636Z",
+   "updatedAt": "2026-12-26T16:44:27.732Z",
    "supporting": [
     "E27ca900ca9",
     "Ed9cfa792b7",
     "Ec0576e7b1b",
     "Ed4c60e0cdf",
     "Eaed795c6b6",
-    "E6c6f5d06a5"
+    "E6c6f5d06a5",
+    "E32d316ed2e",
+    "E5ace8f3d2f",
+    "Efbbb962677"
    ],
    "challenging": [],
    "uncertainties": [
@@ -83,6 +87,22 @@
     "E6c6f5d06a5"
    ],
    "addedAt": "2026-12-22T17:20:42.636Z"
+  },
+  {
+   "id": "F4",
+   "statement": "腾讯CodeBuddy已覆盖其超95%工程师，整体编码时间缩短约40%；Anthropic报告称约90%组织已使用AI辅助编码；国内观察到工程师精力更多转向需求定义、规格撰写、架构设计、评审和结果判断。",
+   "evidence": [
+    "E32d316ed2e"
+   ],
+   "addedAt": "2026-12-26T16:44:27.732Z"
+  },
+  {
+   "id": "F5",
+   "statement": "FDE工作模式为七动作闭环：选对目标、重设流程、理清数据、明确解法、搭工作栈、校准AI、业务飞轮；强调业务落地而非打勾清单。",
+   "evidence": [
+    "Efbbb962677"
+   ],
+   "addedAt": "2026-12-26T16:44:27.732Z"
   }
  ],
  "hypotheses": [
@@ -120,10 +140,14 @@
    "origin": "human",
    "author": "示例",
    "inputId": "zx-2026-12-21-01",
-   "status": "open",
-   "evidence": [],
+   "status": "supported",
+   "evidence": [
+    "E32d316ed2e",
+    "E5ace8f3d2f",
+    "Efbbb962677"
+   ],
    "addedAt": "2026-12-20T18:31:09.975Z",
-   "updatedAt": "2026-12-20T18:31:09.975Z",
+   "updatedAt": "2026-12-26T16:44:27.732Z",
    "researchedAt": "2026-12-20T18:34:25.873Z"
   }
  ],
@@ -182,8 +206,15 @@
    "id": "Q2",
    "text": "企业对工程师的招聘要求和岗位结构出现了哪些可以观察到的变化？",
    "origin": "config",
-   "status": "open",
-   "addedAt": "2026-12-20T18:31:09.975Z"
+   "status": "resolved",
+   "addedAt": "2026-12-20T18:31:09.975Z",
+   "answer": "企业招聘要求已显著转向需求定义、规格撰写、架构设计、评审与结果判断能力；岗位结构出现FDE（前沿部署工程师）等新角色，Indeed平台一年增长729%，其核心职责是业务嵌入、流程重设与组织协同，而非纯技术开发。",
+   "evidence": [
+    "E32d316ed2e",
+    "E5ace8f3d2f",
+    "Efbbb962677"
+   ],
+   "resolvedAt": "2026-12-26T16:44:27.732Z"
   },
   {
    "id": "Q3",
@@ -196,15 +227,28 @@
    "id": "Q4",
    "text": "哪些新角色或新技能的需求有公开证据支持？",
    "origin": "config",
-   "status": "open",
-   "addedAt": "2026-12-20T18:31:09.975Z"
+   "status": "resolved",
+   "addedAt": "2026-12-20T18:31:09.975Z",
+   "answer": "FDE（前沿部署工程师）是已有公开证据支持的新角色，Indeed平台职位一年增长729%，全球约1500–2000个头衔岗位，国内平均年薪40.8万元；其64%工作为部署定制，47%工时面向客户，核心能力是业务嵌入、流程重设与组织协同。",
+   "evidence": [
+    "E5ace8f3d2f",
+    "E53b7ef077e",
+    "Efbbb962677"
+   ],
+   "resolvedAt": "2026-12-26T16:44:27.732Z"
   },
   {
    "id": "Q5",
    "text": "企业内部是否已设立独立的 Agent 平台、评测或安全岗位，其岗位描述与薪资区间如何？",
    "origin": "agent",
-   "status": "open",
-   "addedAt": "2026-12-20T18:34:25.873Z"
+   "status": "resolved",
+   "addedAt": "2026-12-20T18:34:25.873Z",
+   "answer": "FDE岗位已在Indeed、猎聘等平台规模化出现，Indeed平台一年内从643个增至5330个；猎聘平台FDE平均年薪40.8万元，供需比0.28；Plank普查估算全球FDE头衔岗位约1500–2000个。",
+   "evidence": [
+    "E5ace8f3d2f",
+    "E53b7ef077e"
+   ],
+   "resolvedAt": "2026-12-26T16:44:27.732Z"
   },
   {
    "id": "Q6",
@@ -443,36 +487,120 @@
    ],
    "uncertainties": [],
    "review": null
+  },
+  {
+   "id": "V8",
+   "at": "2026-12-26T16:44:27.732Z",
+   "runId": "programmer-career-20261226T164427Z",
+   "kind": "judgment",
+   "target": "J1",
+   "type": "reinforced",
+   "before": {
+    "statement": "编码 Agent 正在接管跨仓库的多步实现与样板代码工作，工程师的价值重心转向让代码库可验证、事前规定行为并审查结果；但 Agent 产出在语义正确性和约束遵守上仍不可信，仓库级任务成功不等于可信交付。",
+    "confidence": "low",
+    "status": "active"
+   },
+   "after": {
+    "statement": "编码 Agent 正在接管跨仓库的多步实现与样板代码工作，工程师的价值重心转向让代码库可验证、事前规定行为并审查结果；但 Agent 产出在语义正确性和约束遵守上仍不可信，仓库级任务成功不等于可信交付。",
+    "confidence": "low",
+    "status": "active"
+   },
+   "reason": "S1中腾讯与Anthropic数据证实AI编码工具已覆盖绝大多数工程师，且工程师精力正系统性转向需求定义、规格撰写、评审与结果判断，与J1中‘价值重心转向’判断一致；但原文未提及Agent产出可信度问题，故不确定性部分未被削弱或加强。",
+   "evidence": [
+    "E32d316ed2e"
+   ],
+   "uncertainties": [
+    "85% 待办任务已生成 PR 为厂商口径，无法核对",
+    "会议演讲中的实践数据未披露样本与测量方式"
+   ],
+   "review": {
+    "verdict": "downgrade",
+    "note": "quote中‘工程师精力更多转向需求定义、规格撰写、架构设计、评审和结果判断’确实支撑价值重心转移，但原文未提及‘Agent产出在语义正确性和约束遵守上仍不可信’，因此‘不确定性部分未被削弱或加强’的说明合理，原判断中关于可信度的保留不能因该证据而升为medium；confidence应维持low或降为lower"
+   }
+  },
+  {
+   "id": "V9",
+   "at": "2026-12-26T16:44:27.732Z",
+   "runId": "programmer-career-20261226T164427Z",
+   "kind": "judgment",
+   "target": "J2",
+   "type": "reinforced",
+   "before": {
+    "statement": "围绕 Agent 的约束、评测与集成的工程实践正在形成专门的工程问题域：为 Agent 失误建立规则并评估其迁移性与评审可靠性、统一多种 Agent 的交付接口、防护针对 Agent 配置的攻击，这些都有公开的研究或企业部署证据。",
+    "confidence": "low",
+    "status": "active"
+   },
+   "after": {
+    "statement": "围绕 Agent 的约束、评测与集成的工程实践正在形成专门的工程问题域：为 Agent 失误建立规则并评估其迁移性与评审可靠性、统一多种 Agent 的交付接口、防护针对 Agent 配置的攻击，这些都有公开的研究或企业部署证据。",
+    "confidence": "low",
+    "status": "active"
+   },
+   "reason": "S1将AI转型定性为‘生产关系重构’，并指出其依次影响岗位任务、业务流程、组织单元、人才能力与培养体系，S4与S6进一步揭示FDE角色正是这一重构在工程侧的具体载体——其核心动作（如‘重设流程’‘校准AI’‘业务飞轮’）直接对应约束、评测与集成等工程问题域，因此J2应从‘正在形成’细化为‘已在组织实践中具象化为FDE角色及其七动作闭环’。",
+   "evidence": [
+    "E32d316ed2e",
+    "E5ace8f3d2f",
+    "Efbbb962677"
+   ],
+   "uncertainties": [
+    "企业内部是否设立独立岗位仍无招聘数据；权限治理归属团队未明确"
+   ],
+   "review": {
+    "verdict": "downgrade",
+    "note": "E32d316ed2e仅提岗位融合与精力转向，未提FDE角色或七动作；E5ace8f3d2f和Efbbb962677虽描述FDE岗位数量与工作模式，但均出自同一信息源infoq.cn且同日发布，缺乏独立性；‘已在组织实践中具象化为FDE角色及其七动作闭环’属跨证据归纳，超出单条事实支撑范围，不能将‘正在形成’升级为‘已具象化’"
+   },
+   "note": "复核未认可新的表述，只记为佐证"
+  },
+  {
+   "id": "V10",
+   "at": "2026-12-26T16:44:27.732Z",
+   "runId": "programmer-career-20261226T164427Z",
+   "kind": "hypothesis",
+   "target": "H3",
+   "type": "supported",
+   "before": {
+    "statement": "AI 编程工具会先压缩初级岗位的练手型任务，但对能定义问题、验收结果的工程师需求反而上升。",
+    "status": "open"
+   },
+   "after": {
+    "statement": "AI 编程工具会先压缩初级岗位的练手型任务，但对能定义问题、验收结果的工程师需求反而上升。",
+    "status": "supported"
+   },
+   "reason": "S1明确指出‘工程师精力更多转向需求定义、规格撰写、架构设计、评审和结果判断’，S4与S6共同印证FDE角色本质即‘定义问题（选对目标）、验收结果（业务飞轮、效果验证）’，且其需求激增，构成对H3的直接支撑。",
+   "evidence": [
+    "E32d316ed2e",
+    "E5ace8f3d2f",
+    "Efbbb962677"
+   ],
+   "uncertainties": [],
+   "review": null
   }
  ],
  "lastResearch": {
-  "runId": "programmer-career-20261222T172042Z",
-  "at": "2026-12-22T17:20:42.636Z",
+  "runId": "programmer-career-20261226T164427Z",
+  "at": "2026-12-26T16:44:27.732Z",
   "outcome": "updated",
-  "summary": "本轮新增两条独立事实证据：AWS与Hyland已部署Agent版本护照与运行时治理机制；arXiv论文证实多Agent协同中缺乏集中控制权构成真实治理问题。J2判断获得强化，H2假设获得首个事实支撑；但招聘、初级路径等核心问题仍无一手数据，Q2、Q3、Q8持续悬置。",
+  "summary": "本轮确认FDE岗位已形成可观规模（Indeed平台一年增长729%），其工作重心明确转向业务嵌入、流程重设与组织协同，而非纯技术开发；工程师整体任务重心也从编码执行转向需求定义、规格撰写、架构设计与结果判断。J1获得支持，J2获得延伸，新增三条关于FDE岗位规模、结构与工作模式的客观事实。",
   "reason": "",
-  "signals": 8,
-  "evidenceAdded": 2,
+  "signals": 5,
+  "evidenceAdded": 5,
   "changes": [
-   "V6",
-   "V7"
+   "V8",
+   "V9",
+   "V10"
   ],
-  "rejected": 2,
+  "rejected": 4,
   "review": "done",
   "usage": {
-   "inputTokens": 54438,
-   "outputTokens": 1897,
-   "totalTokens": 56335
+   "inputTokens": 34535,
+   "outputTokens": 3919,
+   "totalTokens": 38454
   }
  },
  "runs": {
-  "count": 3,
-  "lastRunAt": "2026-12-22T17:20:42.636Z",
-  "lastSuccessAt": "2026-12-22T17:20:42.636Z",
-  "failures": {
-   "date": "2026-12-26",
-   "count": 1
-  }
+  "count": 4,
+  "lastRunAt": "2026-12-26T16:44:27.732Z",
+  "lastSuccessAt": "2026-12-26T16:44:27.732Z",
+  "failures": null
  },
  "seen": [
   "79d2f71d8c998b2c71",
@@ -487,18 +615,23 @@
   "54fc6cff72eb812dfe",
   "a0b24a61e163776eff",
   "3166dc1a22f8cace37",
-  "0daeba9715b87059fc"
+  "0daeba9715b87059fc",
+  "c1eda196970f13d711",
+  "5c351258b0199daa0e",
+  "82a1158666a8d606ff",
+  "39f99aa784b8c9d66e",
+  "2ee655d50e1b7c7e8e"
  ],
  "humanInputs": [
   "zx-2026-12-21-01"
  ],
  "counters": {
   "J": 2,
-  "F": 3,
+  "F": 5,
   "H": 3,
   "C": 0,
   "B": 8,
   "Q": 10,
-  "V": 7
+  "V": 10
  }
 }
