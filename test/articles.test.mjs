@@ -143,7 +143,7 @@ test('an article is a page of its own, with a title and description a forwarded 
   const html = articlePage(pick, shape(reply(), page), '2026-12-15');
   assert.match(html, /<title>构建工具重写缓存，冷启动明显变快 · AI 智探<\/title>/);
   assert.match(html, /<meta property="og:description" content="这次更新重写了缓存/);
-  assert.match(html, /<article class="read" data-id="000000000000000001" data-date="2026-12-15" data-meta="A&amp;B &lt;日志&gt; · 编程工具" data-time="">/);
+  assert.match(html, /<article class="read" data-id="000000000000000001" data-date="2026-12-15" data-meta="A&amp;B &lt;日志&gt; · 编程工具">/);
   assert.ok(html.includes('href="https://example.org/posts/1?a=1&amp;b=2" target="_blank" rel="noopener noreferrer">阅读 A&amp;B &lt;日志&gt; 原文</a>'));
   assert.ok(html.includes('href="../#daily/2026-12-15"'));
   assert.ok(html.includes('data-share="article"'));

@@ -50,7 +50,7 @@ An AI news feed tells you what happened today and forgets it tomorrow. AI Radar 
 - **Programmer job trends.** Open roles at 8 overseas and 6 Chinese companies sorted into seven directions, the Indeed Hiring Lab software development index, and per-role advice.
 - **Open source trending.** The GitHub Trending daily list recorded every hour, 24 records kept, with the star change since the previous record.
 - **Articles.** A pick whose original page cannot be read or written up gives its place to the next best story of the same part. After the morning issue is made, `qwen4-max` (change it with `RADAR_ARTICLE_MODEL`) reads the original page of each pick and writes a short Chinese article from it, published as a static page under `read/`. Sentences with figures the page does not contain are cut, copied passages are dropped, and a pick whose page cannot be read gets a page with its summary and a link to the original.
-- **Sharing.** An issue or a single article can be turned into a poster with a QR code that leads back to it. For the site's owner, an issue can also be laid out for one push of a WeChat Official Account (each story as a post of its own, titles and bodies copied one by one, inline styles, no links back to the site): open the site once with `?owner=1` to show the buttons in that browser, `?owner=0` to hide them. Both are made in the browser and call no model.
+- **Sharing.** Readers can generate a poster for an issue or article in their browser. Its QR code links back to the original page. No model call is needed.
 - **Reader.** Search with `/`, bookmarks, followed sources, "new since last visit", and dark mode. All of it is stored in the browser only.
 
 | Today's picks | Open source trending |

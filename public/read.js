@@ -4,7 +4,7 @@
 try {
   if (JSON.parse(localStorage.getItem('radar:dark'))) document.documentElement.classList.add('dark');
 } catch {}
-// WeChat forwards a page from its own menu, so readers there are told where it is.
+// Show the forwarding hint only in the app whose menu it describes.
 document.addEventListener('DOMContentLoaded', () => {
   const tip = document.querySelector('.read-tip');
   if (tip && /MicroMessenger/i.test(navigator.userAgent)) tip.hidden = false;

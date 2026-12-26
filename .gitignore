@@ -14,9 +14,6 @@ public/read/
 site/
 .elpis/
 logs/
-config/config.local.js
-.wechat/
-scripts/wechat.mjs
 data/cognition/
 public/cognition.json
 public/cognition.js
