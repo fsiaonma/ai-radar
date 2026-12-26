@@ -11,13 +11,18 @@
   "date": "2026-12-27",
   "modules": {
    "edit": {
-    "input": 2859,
-    "output": 179,
+    "input": 4218,
+    "output": 260,
     "reserved": 0
    },
    "research": {
     "input": 34535,
     "output": 3919,
+    "reserved": 0
+   },
+   "trending": {
+    "input": 599,
+    "output": 23,
     "reserved": 0
    }
   }
@@ -94,7 +99,8 @@
    "sergebulaev/linkedin-skills": "帮开发者用 Claude 在终端快速生成和运营 LinkedIn 技术内容",
    "meta/astryx": "为构建 AI 代理界面提供可定制的开源设计系统",
    "RxinnotRstar/Rxinns-video-museum": "与程序员转向 AI 方向无关",
-   "opendatalab/MinerU": "帮工程师将 PDF 和 Office 文档自动转成适配 AI 代理流程的 Markdown 或 JSON 格式"
+   "opendatalab/MinerU": "帮工程师将 PDF 和 Office 文档自动转成适配 AI 代理流程的 Markdown 或 JSON 格式",
+   "agegr/pi-web": "为使用 pi 编程代理的开发者提供网页界面"
   }
  }
 }
